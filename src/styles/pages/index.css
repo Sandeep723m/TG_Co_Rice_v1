@@ -2879,8 +2879,13 @@ navigationcontainer [data-framer-component-type="NavigationContainer"] > *, [dat
 @media (max-width:679.98px) {
   .framer-CWw9Z .framer-d9qrv5 {
     flex-direction: column;
+    align-items: flex-start;
     justify-content: flex-start;
     gap: 20px;
+  }
+
+  .framer-CWw9Z .framer-d9qrv5 .framer-183kcj6 {
+    width: 100%;
   }
 }
 
