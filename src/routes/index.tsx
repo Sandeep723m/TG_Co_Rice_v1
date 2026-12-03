@@ -20,7 +20,7 @@ import riceFieldFarmers from "../assets/cb2c6a6b564ede6a6739443fd943e8c8.jpg";
 import fieldsToMealsImage from "../assets/Harvest-Ready Rice Under Summer Skies.png";
 import whiteWheatEmblem from "../assets/White Stylised Wheat Emblem.png";
 import sonaMasooriRiceBag from "../assets/Telangana Sona Masoori Rice Bag.png";
-import heroRiceBag from "../assets/Telangana Sona Masoori Rice Bag23.png";
+import heroRiceBag from "../assets/telangana-sona-hero-small-logo.png";
 import premiumSonaMasooriRice from "../assets/Premium Sona Masoori Rice Bag.png";
 import ponniRiceBag from "../assets/Ponni Rice Bag with Floating Grains.png";
 import premiumIdliRice from "../assets/Premium Blue Idli Rice Packaging.png";
