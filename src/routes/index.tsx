@@ -762,24 +762,40 @@ function RiceProductionTimeline() {
     setActive((current) => (current + direction + stageCount) % stageCount);
   }
 
+  const previousStage = (
+    <button className="oi-rice-timeline-arrow" type="button" aria-label="Previous stage" onClick={() => moveStage(-1)}>
+      <ArrowLeft aria-hidden="true" size={16} />
+    </button>
+  );
+  const nextStage = (
+    <button className="oi-rice-timeline-arrow" type="button" aria-label="Next stage" onClick={() => moveStage(1)}>
+      <ArrowRight aria-hidden="true" size={16} />
+    </button>
+  );
+
   return (
     <section className="oi-rice-timeline" id="timeline" aria-labelledby="rice-timeline-title">
       <div className="oi-rice-timeline-inner">
         <h2 className="framer-text framer-styles-preset-1r1gjyr" id="rice-timeline-title">From Paddy Field to Rice Bag</h2>
-        <div className="oi-rice-timeline-panel" aria-live="polite" aria-atomic="true">
-          <div className="oi-rice-timeline-stage" key={stage.label}>
-            <img src={stage.image} alt={stage.alt} loading="lazy" decoding="async" width={640} height={400} />
-            <div className="oi-rice-timeline-copy">
-              <span className="oi-rice-timeline-tag">Stage {active + 1} of {stageCount}</span>
-              <h3 className="framer-text framer-styles-preset-1wglooe">{stage.title}</h3>
-              <p className="framer-text framer-styles-preset-1gnmur6">{stage.description}</p>
+        <div className="oi-rice-timeline-panel">
+          <div className="oi-rice-timeline-stage">
+            <img key={stage.label} src={stage.image} alt={stage.alt} loading="lazy" decoding="async" width={640} height={400} />
+            <div className="oi-rice-timeline-content">
+              <div className="oi-rice-timeline-copy" aria-live="polite" aria-atomic="true">
+                <span className="oi-rice-timeline-tag">Stage {active + 1} of {stageCount}</span>
+                <p className="oi-rice-timeline-mobile-title framer-text framer-styles-preset-1r1gjyr">{stage.label}</p>
+                <h3 className="framer-text framer-styles-preset-1wglooe">{stage.title}</h3>
+                <p className="framer-text framer-styles-preset-1gnmur6">{stage.description}</p>
+              </div>
+              <div className="oi-rice-timeline-mobile-arrows" role="group" aria-label="Timeline controls">
+                {previousStage}
+                {nextStage}
+              </div>
             </div>
           </div>
         </div>
         <div className="oi-rice-timeline-controls">
-          <button className="oi-rice-timeline-arrow" type="button" aria-label="Previous stage" onClick={() => moveStage(-1)}>
-            <ArrowLeft aria-hidden="true" size={16} />
-          </button>
+          {previousStage}
           <div className="oi-rice-timeline-ruler" style={{ "--timeline-progress": `${(active + 0.5) / stageCount * 100}%` } as CSSProperties} role="group" aria-label="Rice production stages">
             {RICE_PRODUCTION_STAGES.map(({ label }, index) => (
               <button key={label} type="button" aria-current={active === index ? "step" : undefined} onClick={() => setActive(index)}>
@@ -787,9 +803,7 @@ function RiceProductionTimeline() {
               </button>
             ))}
           </div>
-          <button className="oi-rice-timeline-arrow" type="button" aria-label="Next stage" onClick={() => moveStage(1)}>
-            <ArrowRight aria-hidden="true" size={16} />
-          </button>
+          {nextStage}
         </div>
       </div>
     </section>
