@@ -3,6 +3,12 @@ import { Link } from "@tanstack/react-router";
 import { ArrowLeft, ArrowRight, Check, ChevronRight, PackageCheck, ShoppingBag, Truck } from "lucide-react";
 import riceFarmerLogo from "../assets/Pasted 2026-12-02 at 2.34.35 PM.png";
 import basmatiRiceBag from "../assets/Forest Green Basmati Rice Packaging.png";
+import basmatiPackaging from "../assets/packaging/basmati.png";
+import kolamPackaging from "../assets/packaging/kolam.png";
+import idliPackaging from "../assets/packaging/idli.png";
+import sonaMasooriPackaging from "../assets/packaging/sona-masoori.png";
+import jeeraPackaging from "../assets/packaging/jeera.png";
+import ponniPackaging from "../assets/packaging/ponni.png";
 import { PRODUCTS, getProduct, type Product } from "../lib/products";
 import { cart, useCart } from "../lib/cart";
 import { formatMoney, priceOrder, SUBSCRIBE_DISCOUNT, unitPrice, type CartLine } from "../lib/pricing";
@@ -31,18 +37,19 @@ function RiceHomeFooter() {
   </footer>;
 }
 
-const PRODUCT_CARD_BACKGROUNDS: Record<string, string> = {
-  daily: "#c9ddce",
-  "deep-sleep": "#f1dfa9",
-  glow: "#c6dced",
-  "calm-focus": "#e8c8c4",
-  immunity: "#d6c9e1",
-  "gut-balance": "#e8cfb5",
+const PRODUCT_CARD_ART: Partial<Record<string, { image: string; background: string }>> = {
+  "daily": { image: basmatiPackaging, background: "#c9ddce" },
+  "deep-sleep": { image: kolamPackaging, background: "#f1dfa9" },
+  "glow": { image: idliPackaging, background: "#c6dced" },
+  "calm-focus": { image: sonaMasooriPackaging, background: "#e8c8c4" },
+  "immunity": { image: jeeraPackaging, background: "#d6c9e1" },
+  "gut-balance": { image: ponniPackaging, background: "#e8cfb5" },
 };
 
 function ProductCard({ product }: { product: Product }) {
   const [added, setAdded] = useState(false);
-  return <article className="product-card"><Link to="/products/$slug" params={{ slug: product.slug }} className="product-card-image" style={{ backgroundColor: PRODUCT_CARD_BACKGROUNDS[product.slug] ?? product.imageBackground }}><img src={product.image} alt={product.name} />{product.badge && <span className="product-badge">{product.badge}</span>}</Link><div className="product-card-copy"><div><span className="product-flavor">{product.flavor}</span><h3 className="product-card-title framer-text framer-styles-preset-1wglooe"><Link to="/products/$slug" params={{ slug: product.slug }}>{product.name}</Link></h3><p>{product.tagline}</p></div><div className="product-card-bottom"><div className="product-card-price"><strong>{formatMoney(product.priceCents)}</strong><small>per 5 kg bag</small></div><button className="store-icon-button" aria-label={`Add ${product.name} to bag`} onClick={() => { cart.add(product.slug, "one-time"); setAdded(true); window.setTimeout(() => setAdded(false), 1600); }}>{added ? <Check size={18} /> : <ShoppingBag size={18} />}</button></div></div></article>;
+  const art = PRODUCT_CARD_ART[product.slug];
+  return <article className="product-card"><Link to="/products/$slug" params={{ slug: product.slug }} className="product-card-image" style={{ backgroundColor: art?.background ?? product.imageBackground }}><img src={art?.image ?? product.image} alt={product.name} />{product.badge && <span className="product-badge">{product.badge}</span>}</Link><div className="product-card-copy"><div><span className="product-flavor">{product.flavor}</span><h3 className="product-card-title framer-text framer-styles-preset-1wglooe"><Link to="/products/$slug" params={{ slug: product.slug }}>{product.name}</Link></h3><p>{product.tagline}</p></div><div className="product-card-bottom"><div className="product-card-price"><strong>{formatMoney(product.priceCents)}</strong><small>per 5 kg bag</small></div><button className="store-icon-button" aria-label={`Add ${product.name} to bag`} onClick={() => { cart.add(product.slug, "one-time"); setAdded(true); window.setTimeout(() => setAdded(false), 1600); }}>{added ? <Check size={18} /> : <ShoppingBag size={18} />}</button></div></div></article>;
 }
 
 export function ProductShelf() {
