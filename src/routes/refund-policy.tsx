@@ -1,4 +1,4 @@
-import riceFarmerLogo from "../assets/Finest Rice Farmer Logo.png";
+import riceFarmerLogo from "../assets/Pasted 2026-12-02 at 2.34.35 PM.png";
 import type { CSSProperties } from "react";
 import { useEffect } from "react";
 import { createFileRoute } from "@tanstack/react-router";
@@ -179,7 +179,7 @@ function ImportedDivOfferNav() {
               <div className="framer-5m92od" style={{ opacity: "1" }}>
                 <div className="framer-10nqhn5" style={{ opacity: "1" }}>
                   <div style={{ position: "absolute", borderRadius: "inherit", cornerShape: "inherit", inset: "0px" } as CSSProperties}>
-                    <img style={{ display: "block", width: "100%", height: "100%", borderRadius: "inherit", cornerShape: "inherit", objectPosition: "center center", objectFit: "contain" } as CSSProperties} decoding="auto" width="2219" height="638" sizes="(min-width: 1200px) max(86.9514px, 118.2539px), (max-width: 679.98px) max(86.9514px, 118.2539px), (min-width: 680px) and (max-width: 1199.98px) max(86.9514px, 118.2539px)" src={riceFarmerLogo} alt="" />
+                    <img style={{ display: "block", width: "100%", height: "100%", borderRadius: "inherit", cornerShape: "inherit", objectPosition: "center center", objectFit: "contain" } as CSSProperties} decoding="auto" width="1304" height="1206" src={riceFarmerLogo} alt="" />
                   </div>
                 </div>
                 <div className="framer-hr1tzd" style={{ opacity: "1" }}>
@@ -305,7 +305,7 @@ function ImportedDivOfferNav2() {
               <div className="framer-5m92od" style={{ opacity: "1" }}>
                 <div className="framer-10nqhn5" style={{ opacity: "1" }}>
                   <div style={{ position: "absolute", borderRadius: "inherit", cornerShape: "inherit", inset: "0px" } as CSSProperties}>
-                    <img style={{ display: "block", width: "100%", height: "100%", borderRadius: "inherit", cornerShape: "inherit", objectPosition: "center center", objectFit: "contain" } as CSSProperties} decoding="auto" width="2219" height="638" sizes="(min-width: 1200px) max(86.9514px, 118.2539px), (max-width: 679.98px) max(86.9514px, 118.2539px), (min-width: 680px) and (max-width: 1199.98px) max(86.9514px, 118.2539px)" src={riceFarmerLogo} alt="" />
+                    <img style={{ display: "block", width: "100%", height: "100%", borderRadius: "inherit", cornerShape: "inherit", objectPosition: "center center", objectFit: "contain" } as CSSProperties} decoding="auto" width="1304" height="1206" src={riceFarmerLogo} alt="" />
                   </div>
                 </div>
               </div>
@@ -677,7 +677,7 @@ function ImportedFooterFooterSection() {
               <div className="ssr-variant">
                 <div className="framer-8611ol aspect-[3.47806/1] flex-none [overflow:visible]">
                   <div className="[border-radius:inherit] [corner-shape:inherit] [inset:0px]" style={{ position: "absolute" }}>
-                    <img className="[border-radius:inherit] [corner-shape:inherit] [object-position:center_center] object-contain" style={{ display: "block", width: "100%", height: "100%" }} decoding="auto" width="2219" height="638" sizes="(min-width: 1200px) max(86.9514px, 118.2539px), (max-width: 679.98px) max(86.9514px, 118.2539px), (min-width: 680px) and (max-width: 1199.98px) max(86.9514px, 118.2539px)" src={riceFarmerLogo} alt="Logo" />
+                    <img className="[border-radius:inherit] [corner-shape:inherit] [object-position:center_center] object-contain" style={{ display: "block", width: "100%", height: "100%" }} decoding="auto" width="1304" height="1206" src={riceFarmerLogo} alt="Logo" />
                   </div>
                 </div>
               </div>

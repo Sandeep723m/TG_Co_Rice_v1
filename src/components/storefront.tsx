@@ -1,7 +1,7 @@
 import { useState, type ReactNode } from "react";
 import { Link } from "@tanstack/react-router";
 import { ArrowLeft, ArrowRight, Check, ChevronRight, PackageCheck, ShoppingBag, Truck } from "lucide-react";
-import riceFarmerLogo from "../assets/Finest Rice Farmer Logo.png";
+import riceFarmerLogo from "../assets/Pasted 2026-12-02 at 2.34.35 PM.png";
 import basmatiRiceBag from "../assets/Forest Green Basmati Rice Packaging.png";
 import { PRODUCTS, getProduct, type Product } from "../lib/products";
 import { cart, useCart } from "../lib/cart";
@@ -42,7 +42,7 @@ const PRODUCT_CARD_BACKGROUNDS: Record<string, string> = {
 
 function ProductCard({ product }: { product: Product }) {
   const [added, setAdded] = useState(false);
-  return <article className="product-card"><Link to="/products/$slug" params={{ slug: product.slug }} className="product-card-image" style={{ backgroundColor: PRODUCT_CARD_BACKGROUNDS[product.slug] ?? product.imageBackground }}><img src={product.image} alt={product.name} />{product.badge && <span className="product-badge">{product.badge}</span>}</Link><div className="product-card-copy"><div><span className="product-flavor">{product.flavor}</span><h3><Link to="/products/$slug" params={{ slug: product.slug }}>{product.name}</Link></h3><p>{product.tagline}</p></div><div className="product-card-bottom"><strong>{formatMoney(product.priceCents)}<small> / 5 kg bag</small></strong><button className="store-icon-button" aria-label={`Add ${product.name} to bag`} onClick={() => { cart.add(product.slug, "one-time"); setAdded(true); window.setTimeout(() => setAdded(false), 1600); }}>{added ? <Check size={18} /> : <ShoppingBag size={18} />}</button></div></div></article>;
+  return <article className="product-card"><Link to="/products/$slug" params={{ slug: product.slug }} className="product-card-image" style={{ backgroundColor: PRODUCT_CARD_BACKGROUNDS[product.slug] ?? product.imageBackground }}><img src={product.image} alt={product.name} />{product.badge && <span className="product-badge">{product.badge}</span>}</Link><div className="product-card-copy"><div><span className="product-flavor">{product.flavor}</span><h3 className="product-card-title framer-text framer-styles-preset-1wglooe"><Link to="/products/$slug" params={{ slug: product.slug }}>{product.name}</Link></h3><p>{product.tagline}</p></div><div className="product-card-bottom"><strong>{formatMoney(product.priceCents)}<small> / 5 kg bag</small></strong><button className="store-icon-button" aria-label={`Add ${product.name} to bag`} onClick={() => { cart.add(product.slug, "one-time"); setAdded(true); window.setTimeout(() => setAdded(false), 1600); }}>{added ? <Check size={18} /> : <ShoppingBag size={18} />}</button></div></div></article>;
 }
 
 export function ProductShelf() {

@@ -104,7 +104,6 @@ export const HOME_FX: FxConfig = {
     inView("1p9x1rh", Z, X),
     inView("ontxra", { x: -50, scale: 1.1, rotate: -3 }, X),
     inView("1tksyyx", { x: 50, scale: 1.1, rotate: -3 }, X),
-    { selector: ".framer-1szvl9b", parallax: { speed: 0, adjustPosition: true, offset: 1 } },
     inView("11rqlki", RS, X),
     inView("2ceimn", RS, AS),
     inView("9x75jg", RS, AS),

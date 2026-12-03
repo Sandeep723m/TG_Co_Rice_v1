@@ -1,4 +1,11 @@
-import riceFarmerLogo from "../assets/Finest Rice Farmer Logo.png";
+import { ArrowLeft, ArrowRight } from "lucide-react";
+import timelinePrepare from "../assets/timeline/prepare.jpg";
+import timelinePlant from "../assets/timeline/plant.jpg";
+import timelineGrow from "../assets/timeline/grow.jpg";
+import timelineHarvest from "../assets/timeline/harvest.jpg";
+import timelineMill from "../assets/timeline/mill.jpg";
+import timelinePack from "../assets/timeline/pack.jpg";
+import riceFarmerLogo from "../assets/Pasted 2026-12-02 at 2.34.35 PM.png";
 import riceFarmerStencil from "../assets/Monochrome Rice Paddy Farmer Stencil.png";
 import basmatiRiceBag from "../assets/Forest Green Basmati Rice Packaging.png";
 import riceGrainAgainstBlueSky from "../assets/Rice Grain Against Blue Sky.png";
@@ -13,13 +20,13 @@ import riceFieldFarmers from "../assets/cb2c6a6b564ede6a6739443fd943e8c8.jpg";
 import fieldsToMealsImage from "../assets/Harvest-Ready Rice Under Summer Skies.png";
 import whiteWheatEmblem from "../assets/White Stylised Wheat Emblem.png";
 import sonaMasooriRiceBag from "../assets/Telangana Sona Masoori Rice Bag.png";
-import sona2MasooriRiceBag from "../assets/Telangana Sona 2 Masoori Rice Bag.png";
+import heroRiceBag from "../assets/Telangana Sona Masoori Rice Bag23.png";
 import premiumSonaMasooriRice from "../assets/Premium Sona Masoori Rice Bag.png";
 import ponniRiceBag from "../assets/Ponni Rice Bag with Floating Grains.png";
 import premiumIdliRice from "../assets/Premium Blue Idli Rice Packaging.png";
 import unzippingIdliRiceBag from "../assets/Unzipping a Blue Idli Rice Bag.png";
-import ctaMainImage from "../assets/CTA Main.png";
-import ctaVersionTwoImage from "../assets/Joyful Woman Savouring Steaming Curry Rice.png";
+import ctaVersionOneImage from "../assets/Joyful South Indian Feast with Friends.png";
+import ctaVersionTwoImage from "../assets/Joyful South Asian Shared Feast.png";
 import joyfulRiceFamilyMeal from "../assets/Joyful South Asian Family Meal.png";
 import warmRiceFeast from "../assets/Warm Restaurant Table with Rice Feast.png";
 import joyfulRiceCooking from "../assets/Joyful Rice Cooking in a Sunlit Kitchen.png";
@@ -30,7 +37,7 @@ import benefitNutritionImage from "../assets/Moody Kitchen Meal Prep with Rice.p
 import benefitVersatilityImage from "../assets/4009737d229eac956e611b9a995e5d1d.jpg";
 import benefitOriginImage from "../assets/5a5d386228af8c8e5dad117736a5018b.jpg";
 import type { CSSProperties, KeyboardEvent } from "react";
-import { useEffect, useState } from "react";
+import { useEffect, useRef, useState } from "react";
 import { createFileRoute, Link } from "@tanstack/react-router";
 import capturedCSS from "../styles/pages/index.css?raw";
 import { animateLayoutHeight, fxInitialCss, useFramerEffects } from "../lib/framer-effects";
@@ -89,7 +96,8 @@ export function Index({ version = 1 }: { version?: 1 | 2 }) {
             </main>
             <ImportedSectionBenefitsSection />
             <ProductShelf />
-            <ImportedSectionTimelineSection />
+            <RiceProductionTimeline />
+            <ImportedSectionBenefits />
             {version === 2 ? <RiceDifferenceSection /> : <ImportedSectionFeaturedSection />}
             <ImportedSectionAllInOneSection version={version} />
             <ImportedSectionFeaturesSection />
@@ -262,7 +270,7 @@ function ImportedDivOfferNav({ version }: { version: 1 | 2 }) {
               <div className="framer-5m92od" style={{ opacity: "1" }}>
                 <div className="framer-10nqhn5" style={{ opacity: "1" }}>
                   <div style={{ position: "absolute", borderRadius: "inherit", cornerShape: "inherit", inset: "0px" } as CSSProperties}>
-                    <img style={{ display: "block", width: "100%", height: "100%", borderRadius: "inherit", cornerShape: "inherit", objectPosition: "center center", objectFit: "contain" } as CSSProperties} decoding="auto" width="2219" height="638" sizes="(min-width: 1200px) max(86.9514px, 118.2539px), (max-width: 679.98px) max(86.9514px, 118.2539px), (min-width: 680px) and (max-width: 1199.98px) max(86.9514px, 118.2539px)" src={riceFarmerLogo} alt="" />
+                    <img style={{ display: "block", width: "100%", height: "100%", borderRadius: "inherit", cornerShape: "inherit", objectPosition: "center center", objectFit: "contain" } as CSSProperties} decoding="auto" width="1304" height="1206" src={riceFarmerLogo} alt="" />
                   </div>
                 </div>
                 <div className="framer-hr1tzd" style={{ opacity: "1" }}>
@@ -273,7 +281,7 @@ function ImportedDivOfferNav({ version }: { version: 1 | 2 }) {
                   </div>
                   <div className="framer-ctjm30" style={{ transform: "none", opacity: "1" }} data-framer-component-type="RichTextContainer">
                     <p className="framer-text framer-styles-preset-wqeyn7" style={{ "--framer-text-alignment": "left" } as CSSProperties} dir="auto">
-                      <a className="framer-text framer-styles-preset-1j73cr7" href="/#effects-timeline">Our Process</a>
+                      <a className="framer-text framer-styles-preset-1j73cr7" href="/#effects-timeline">Benefits</a>
                     </p>
                   </div>
                   <div className="framer-1w09rdh" style={{ transform: "none", opacity: "1" }} data-framer-component-type="RichTextContainer">
@@ -411,7 +419,7 @@ function ImportedDivOfferNav2({ version }: { version: 1 | 2 }) {
               <div className="framer-5m92od" style={{ opacity: "1" }}>
                 <div className="framer-10nqhn5" style={{ opacity: "1" }}>
                   <div style={{ position: "absolute", borderRadius: "inherit", cornerShape: "inherit", inset: "0px" } as CSSProperties}>
-                    <img style={{ display: "block", width: "100%", height: "100%", borderRadius: "inherit", cornerShape: "inherit", objectPosition: "center center", objectFit: "contain" } as CSSProperties} decoding="auto" width="2219" height="638" sizes="(min-width: 1200px) max(86.9514px, 118.2539px), (max-width: 679.98px) max(86.9514px, 118.2539px), (min-width: 680px) and (max-width: 1199.98px) max(86.9514px, 118.2539px)" src={riceFarmerLogo} alt="" />
+                    <img style={{ display: "block", width: "100%", height: "100%", borderRadius: "inherit", cornerShape: "inherit", objectPosition: "center center", objectFit: "contain" } as CSSProperties} decoding="auto" width="1304" height="1206" src={riceFarmerLogo} alt="" />
                   </div>
                 </div>
               </div>
@@ -458,7 +466,7 @@ function ImportedDivDesktop() {
   return (
     <div className="framer-jAeYy framer-hz6668 [overflow:visible] [opacity:1]" style={{ height: "100%", width: "100%" }}>
       <div className="oi-rice-hero-stage" aria-hidden="true">
-        <img className="oi-rice-hero-bag" src={sona2MasooriRiceBag} alt="TG.CO Finest Telangana Sona 2 Masoori rice bag" />
+        <img className="oi-rice-hero-bag" src={heroRiceBag} alt="TG.CO Finest Telangana Sona Masoori rice bag" />
       </div>
       <div className="framer-d1too9 aspect-square flex-none right-[85px] [overflow:visible] [z-index:8] [filter:blur(5px)] will-change-transform [opacity:1]" style={{ transform: "translateY(-50%) rotate(-59deg)" }}>
         <div className="[corner-shape:inherit]" style={{ position: "absolute", borderRadius: "inherit", inset: "0px" } as CSSProperties}>
@@ -503,7 +511,7 @@ function ImportedDivDesktop2() {
   return (
     <div className="framer-jAeYy framer-hz6668 framer-v-1g7gamr [overflow:visible] [opacity:1]" style={{ height: "100%", width: "100%" }}>
       <div className="oi-rice-hero-stage" aria-hidden="true">
-        <img className="oi-rice-hero-bag" src={sona2MasooriRiceBag} alt="TG.CO Finest Telangana Sona 2 Masoori rice bag" />
+        <img className="oi-rice-hero-bag" src={heroRiceBag} alt="TG.CO Finest Telangana Sona Masoori rice bag" />
       </div>
       <div className="framer-d1too9 aspect-square flex-none right-[85px] [overflow:visible] [z-index:8] [filter:blur(5px)] will-change-transform [opacity:1]" style={{ transform: "rotate(-37deg)" }}>
         <div className="[corner-shape:inherit]" style={{ position: "absolute", borderRadius: "inherit", inset: "0px" } as CSSProperties}>
@@ -671,13 +679,127 @@ function ImportedSectionBenefitsSection() {
   );
 }
 
-function ImportedSectionTimelineSection() {
+const RICE_PRODUCTION_STAGES = [
+  {
+    label: "Prepare",
+    title: "Prepare the paddy",
+    description: "Farmers select seed for the season and level the paddy so water can spread evenly. Seeds germinate in a nursery before they are ready to transplant.",
+    image: timelinePrepare,
+    alt: "Farmer scattering rice seeds into a prepared nursery bed",
+  },
+  {
+    label: "Plant",
+    title: "Transplant the seedlings",
+    description: "Young rice seedlings move from the nursery to the paddy, where farmers space them in rows so they have room to take root.",
+    image: timelinePlant,
+    alt: "Farmer transplanting rice seedlings in rows in a flooded paddy",
+  },
+  {
+    label: "Grow",
+    title: "Tend the growing crop",
+    description: "Farmers manage water and weeds as the plants grow. The grain heads fill out and turn golden as the crop ripens.",
+    image: timelineGrow,
+    alt: "Grower checking golden rice heads beside an irrigation channel",
+  },
+  {
+    label: "Harvest",
+    title: "Harvest and dry the paddy",
+    description: "Once the grains mature, farmers cut the crop and thresh it to separate the paddy from the stalks. Drying prepares the grain for storage and milling.",
+    image: timelineHarvest,
+    alt: "Farmer cutting ripe rice stalks with a sickle beside harvested bundles",
+  },
+  {
+    label: "Mill",
+    title: "Mill and sort the grains",
+    description: "Milling removes the husk and, for white rice, the bran. The grains are then sorted before packing.",
+    image: timelineMill,
+    alt: "Worker feeding paddy into a mill that pours white rice into a tray",
+  },
+  {
+    label: "Pack",
+    title: "Pack the finished rice",
+    description: "The sorted rice is weighed and sealed in bags, ready to store in the pantry and cook when you need it.",
+    image: timelinePack,
+    alt: "Worker filling green rice bags beside a weighing scale",
+  },
+];
+
+function RiceProductionTimeline() {
+  const [active, setActive] = useState(0);
+  const stage = RICE_PRODUCTION_STAGES[active];
+  const stageCount = RICE_PRODUCTION_STAGES.length;
+
+  function moveStage(direction: number) {
+    setActive((current) => (current + direction + stageCount) % stageCount);
+  }
+
+  return (
+    <section className="oi-rice-timeline" id="timeline" aria-labelledby="rice-timeline-title">
+      <div className="oi-rice-timeline-inner">
+        <h2 className="framer-text framer-styles-preset-1r1gjyr" id="rice-timeline-title">From Paddy Field to Rice Bag</h2>
+        <div className="oi-rice-timeline-panel" aria-live="polite" aria-atomic="true">
+          <div className="oi-rice-timeline-stage" key={stage.label}>
+            <img src={stage.image} alt={stage.alt} loading="lazy" decoding="async" width={640} height={400} />
+            <div className="oi-rice-timeline-copy">
+              <span className="oi-rice-timeline-tag">Stage {active + 1} of {stageCount}</span>
+              <h3 className="framer-text framer-styles-preset-1wglooe">{stage.title}</h3>
+              <p className="framer-text framer-styles-preset-1gnmur6">{stage.description}</p>
+            </div>
+          </div>
+        </div>
+        <div className="oi-rice-timeline-controls">
+          <button className="oi-rice-timeline-arrow" type="button" aria-label="Previous stage" onClick={() => moveStage(-1)}>
+            <ArrowLeft aria-hidden="true" size={20} />
+          </button>
+          <div className="oi-rice-timeline-ruler" style={{ "--timeline-progress": `${(active + 0.5) / stageCount * 100}%` } as CSSProperties} role="group" aria-label="Rice production stages">
+            {RICE_PRODUCTION_STAGES.map(({ label }, index) => (
+              <button key={label} type="button" aria-current={active === index ? "step" : undefined} onClick={() => setActive(index)}>
+                {label}
+              </button>
+            ))}
+          </div>
+          <button className="oi-rice-timeline-arrow" type="button" aria-label="Next stage" onClick={() => moveStage(1)}>
+            <ArrowRight aria-hidden="true" size={20} />
+          </button>
+        </div>
+      </div>
+    </section>
+  );
+}
+
+function ImportedSectionBenefits() {
+  const benefitsRef = useRef<HTMLDivElement>(null);
+  const [progress, setProgress] = useState(0.25);
+
+  useEffect(() => {
+    const first = benefitsRef.current?.firstElementChild;
+    const last = benefitsRef.current?.lastElementChild;
+    if (!first || !last) return;
+
+    const updateProgress = () => {
+      const firstBounds = first.getBoundingClientRect();
+      const lastBounds = last.getBoundingClientRect();
+      const start = firstBounds.top + firstBounds.height / 2;
+      const end = lastBounds.top + lastBounds.height / 2;
+      const fraction = (window.innerHeight * 0.6 - start) / Math.max(1, end - start);
+      setProgress(0.25 + Math.max(0, Math.min(1, fraction)) * 0.75);
+    };
+
+    updateProgress();
+    window.addEventListener("scroll", updateProgress, { passive: true });
+    window.addEventListener("resize", updateProgress);
+    return () => {
+      window.removeEventListener("scroll", updateProgress);
+      window.removeEventListener("resize", updateProgress);
+    };
+  }, []);
+
   return (
     <section className="framer-vc60rx items-start content-start justify-center [overflow:var(--overflow-clip-fallback,clip)] [scroll-margin-top:60px]" id="effects-timeline">
       <div className="framer-1f6t18j items-center max-w-[1200px] place-content-center [overflow:visible]">
         <div className="framer-itfamb items-center place-content-center [overflow:visible]">
           <div className="framer-11j4rjb [z-index:2]" style={{ transform: "none" }} data-framer-component-type="RichTextContainer">
-            <h2 className="framer-text framer-styles-preset-1r1gjyr" style={{ "--framer-text-alignment": "left" } as CSSProperties} dir="auto">From our fields to your everyday meals</h2>
+            <h2 className="framer-text framer-styles-preset-1r1gjyr" style={{ "--framer-text-alignment": "left" } as CSSProperties} dir="auto">Benefits of Telangana Sona Rice</h2>
           </div>
           <div className="framer-1lu14r1 items-center flex-none flex-row flex-nowrap max-w-[500px] min-h-[366px] place-content-center [overflow:visible]">
             <div className="ssr-variant">
@@ -711,51 +833,64 @@ function ImportedSectionTimelineSection() {
           </div>
         </div>
         <div className="framer-n9yqf8 items-center place-content-center [overflow:visible]">
-          <div className="framer-13zy5uu items-center self-stretch flex-none flex-row flex-nowrap place-content-center [overflow:var(--overflow-clip-fallback,clip)]">
+          <div aria-hidden="true" className="framer-13zy5uu items-center self-stretch flex-none flex-row flex-nowrap place-content-center [overflow:var(--overflow-clip-fallback,clip)]">
             <div className="framer-2m7pfm flex-none [overflow:hidden] [will-change:var(--framer-will-change-override,transform)]">
-              <div className="framer-1szvl9b flex-none [overflow:hidden] [right:0px] [visibility:initial] [opacity:1]" style={{ willChange: "transform", transform: "translateY(-1655px)" }} />
+              <div className="oi-benefits-progress" style={{ transform: `scaleY(${progress})` }} />
             </div>
           </div>
-          <div className="framer-vytk4 items-center flex-[1_0_0px] flex-col flex-nowrap place-content-center [overflow:visible]">
+          <div ref={benefitsRef} className="framer-vytk4 items-center flex-[1_0_0px] flex-col flex-nowrap place-content-center [overflow:visible]">
             <div className="framer-11rqlki items-start flex-none flex-col flex-nowrap max-w-[500px] content-start justify-center [overflow:var(--overflow-clip-fallback,clip)] will-change-transform [opacity:1]" style={{ transform: "none" }}>
               <div className="framer-go1tw items-center flex-none flex-row flex-nowrap place-content-center [overflow:var(--overflow-clip-fallback,clip)] [will-change:var(--framer-will-change-override,transform)]">
                 <div className="framer-rnpktu" style={{ transform: "none" }} data-framer-component-type="RichTextContainer">
-                  <p className="framer-text framer-styles-preset-wqeyn7" style={{ "--framer-text-color": "var(--token-a4a59c3d-74c9-4b4f-8436-40db24906b27, rgb(0, 139, 252))" } as CSSProperties} dir="auto">Step 1</p>
+                  <p className="framer-text framer-styles-preset-wqeyn7" style={{ "--framer-text-color": "var(--token-a4a59c3d-74c9-4b4f-8436-40db24906b27, rgb(0, 139, 252))" } as CSSProperties} dir="auto">Benefit 1</p>
                 </div>
               </div>
               <div className="framer-vnm1cz items-center flex-none flex-col flex-nowrap place-content-center [overflow:var(--overflow-clip-fallback,clip)]">
                 <div className="framer-11ln0ht [z-index:2]" style={{ transform: "none" }} data-framer-component-type="RichTextContainer">
-                  <h5 className="framer-text framer-styles-preset-1wglooe" dir="auto">Grown with care</h5>
+                  <h5 className="framer-text framer-styles-preset-1wglooe" dir="auto">Low-GI Rice</h5>
                 </div>
                 <div className="framer-1ffk76b [z-index:2]" style={{ transform: "none" }} data-framer-component-type="RichTextContainer">
-                  <p className="framer-text framer-styles-preset-1gnmur6" style={{ "--framer-text-alignment": "left" } as CSSProperties} dir="auto">Cultivated in Telangana’s rich soils using traditional, chemical-free farming methods.</p>
+                  <p className="framer-text framer-styles-preset-1gnmur6" style={{ "--framer-text-alignment": "left" } as CSSProperties} dir="auto">Research places Telangana Sona’s glycemic index at about 51, within the low-GI range.</p>
                 </div>
               </div>
             </div>
             <div className="framer-2ceimn items-start flex-none flex-col flex-nowrap max-w-[500px] content-start justify-center [overflow:var(--overflow-clip-fallback,clip)] will-change-transform [opacity:1]" style={{ transform: "none" }}>
               <div className="framer-z2bdxt items-center flex-none flex-row flex-nowrap place-content-center [overflow:var(--overflow-clip-fallback,clip)] [will-change:var(--framer-will-change-override,transform)]">
                 <div className="framer-j2p0ry" style={{ transform: "none" }} data-framer-component-type="RichTextContainer">
-                  <p className="framer-text framer-styles-preset-wqeyn7" style={{ "--framer-text-color": "var(--token-a4a59c3d-74c9-4b4f-8436-40db24906b27, rgb(0, 139, 252))" } as CSSProperties} dir="auto">Step 2</p>
+                  <p className="framer-text framer-styles-preset-wqeyn7" style={{ "--framer-text-color": "var(--token-a4a59c3d-74c9-4b4f-8436-40db24906b27, rgb(0, 139, 252))" } as CSSProperties} dir="auto">Benefit 2</p>
                 </div>
               </div>
               <div className="framer-12ud1d9 [z-index:2]" style={{ transform: "none" }} data-framer-component-type="RichTextContainer">
-                <h5 className="framer-text framer-styles-preset-1wglooe" dir="auto">Carefully processed</h5>
+                <h5 className="framer-text framer-styles-preset-1wglooe" dir="auto">RNR 15048 Rice</h5>
               </div>
               <div className="framer-uci7s0 [z-index:2]" style={{ transform: "none" }} data-framer-component-type="RichTextContainer">
-                <p className="framer-text framer-styles-preset-1gnmur6" style={{ "--framer-text-alignment": "left" } as CSSProperties} dir="auto">Cleaned, milled and packed to lock in the natural aroma, texture and nutrition of the rice.</p>
+                <p className="framer-text framer-styles-preset-1gnmur6" style={{ "--framer-text-alignment": "left" } as CSSProperties} dir="auto">Also known as Telangana Sona, this variety is prized for its short, slender grains and cooking quality.</p>
               </div>
             </div>
             <div className="framer-9x75jg items-start flex-none flex-col flex-nowrap max-w-[500px] content-start justify-center [overflow:var(--overflow-clip-fallback,clip)] will-change-transform [opacity:1]" style={{ transform: "none" }}>
               <div className="framer-3ooxhw items-center flex-none flex-row flex-nowrap place-content-center [overflow:var(--overflow-clip-fallback,clip)] [will-change:var(--framer-will-change-override,transform)]">
                 <div className="framer-1fbwfha" style={{ transform: "none" }} data-framer-component-type="RichTextContainer">
-                  <p className="framer-text framer-styles-preset-wqeyn7" style={{ "--framer-text-color": "var(--token-a4a59c3d-74c9-4b4f-8436-40db24906b27, rgb(0, 139, 252))" } as CSSProperties} dir="auto">Step 3</p>
+                  <p className="framer-text framer-styles-preset-wqeyn7" style={{ "--framer-text-color": "var(--token-a4a59c3d-74c9-4b4f-8436-40db24906b27, rgb(0, 139, 252))" } as CSSProperties} dir="auto">Benefit 3</p>
                 </div>
               </div>
               <div className="framer-1d4b02u [z-index:2]" style={{ transform: "none" }} data-framer-component-type="RichTextContainer">
-                <h5 className="framer-text framer-styles-preset-1wglooe" dir="auto">On your plate</h5>
+                <h5 className="framer-text framer-styles-preset-1wglooe" dir="auto">Developed in Telangana</h5>
               </div>
               <div className="framer-1ip9n0a [z-index:2]" style={{ transform: "none" }} data-framer-component-type="RichTextContainer">
-                <p className="framer-text framer-styles-preset-1gnmur6" style={{ "--framer-text-alignment": "left" } as CSSProperties} dir="auto">A wholesome, versatile rice that brings authentic taste and lasting nourishment to your everyday meals.</p>
+                <p className="framer-text framer-styles-preset-1gnmur6" style={{ "--framer-text-alignment": "left" } as CSSProperties} dir="auto">Researchers at Professor Jayashankar Telangana State Agricultural University developed this fine-grain variety in Hyderabad.</p>
+              </div>
+            </div>
+            <div className="framer-9x75jg items-start flex-none flex-col flex-nowrap max-w-[500px] content-start justify-center [overflow:var(--overflow-clip-fallback,clip)] will-change-transform [opacity:1]" style={{ transform: "none" }}>
+              <div className="framer-3ooxhw items-center flex-none flex-row flex-nowrap place-content-center [overflow:var(--overflow-clip-fallback,clip)] [will-change:var(--framer-will-change-override,transform)]">
+                <div className="framer-1fbwfha" style={{ transform: "none" }} data-framer-component-type="RichTextContainer">
+                  <p className="framer-text framer-styles-preset-wqeyn7" style={{ "--framer-text-color": "var(--token-a4a59c3d-74c9-4b4f-8436-40db24906b27, rgb(0, 139, 252))" } as CSSProperties} dir="auto">Benefit 4</p>
+                </div>
+              </div>
+              <div className="framer-1d4b02u [z-index:2]" style={{ transform: "none" }} data-framer-component-type="RichTextContainer">
+                <h5 className="framer-text framer-styles-preset-1wglooe" dir="auto">Versatile for Everyday Meals</h5>
+              </div>
+              <div className="framer-1ip9n0a [z-index:2]" style={{ transform: "none" }} data-framer-component-type="RichTextContainer">
+                <p className="framer-text framer-styles-preset-1gnmur6" style={{ "--framer-text-alignment": "left" } as CSSProperties} dir="auto">Serve the fine grains with dal and curries, or use them in pulao and everyday rice bowls.</p>
               </div>
             </div>
           </div>
@@ -1950,7 +2085,7 @@ function ImportedDivCTASection({ version }: { version: 1 | 2 }) {
   return (
     <div className="framer-vwvzt items-center place-content-center [order:1002] [overflow:var(--overflow-clip-fallback,clip)] [will-change:var(--framer-will-change-filter-override,filter)]">
       <div className="[border-radius:inherit] [corner-shape:inherit] [inset:0px]" style={{ position: "absolute" }}>
-        <img className="[border-radius:inherit] [corner-shape:inherit] [object-position:center_center] object-cover" style={{ display: "block", width: "100%", height: "100%" }} decoding="auto" src={version === 2 ? ctaVersionTwoImage : ctaMainImage} alt={version === 2 ? "Woman enjoying rice with curry" : "TG.CO Finest Rice call to action"} />
+        <img className="[border-radius:inherit] [corner-shape:inherit] [object-position:center_center] object-cover" style={{ display: "block", width: "100%", height: "100%" }} decoding="auto" src={version === 2 ? ctaVersionTwoImage : ctaVersionOneImage} alt="" />
       </div>
       <div className="framer-5k7g2i flex-none [inset:0px] [overflow:var(--overflow-clip-fallback,clip)] [z-index:1]" />
       <div className="framer-jdbpv2 items-start max-w-[1200px] content-start justify-center [overflow:var(--overflow-clip-fallback,clip)]">
@@ -2230,7 +2365,7 @@ function ImportedFooterFooterSection() {
               <div className="ssr-variant">
                 <div className="framer-8611ol aspect-[3.47806/1] flex-none [overflow:visible]">
                   <div className="[border-radius:inherit] [corner-shape:inherit] [inset:0px]" style={{ position: "absolute" }}>
-                    <img className="[border-radius:inherit] [corner-shape:inherit] [object-position:center_center] object-contain" style={{ display: "block", width: "100%", height: "100%" }} decoding="auto" width="2219" height="638" sizes="(min-width: 1200px) max(86.9514px, 118.2539px), (max-width: 679.98px) max(86.9514px, 118.2539px), (min-width: 680px) and (max-width: 1199.98px) max(86.9514px, 118.2539px)" src={riceFarmerLogo} alt="Logo" />
+                    <img className="[border-radius:inherit] [corner-shape:inherit] [object-position:center_center] object-contain" style={{ display: "block", width: "100%", height: "100%" }} decoding="auto" width="1304" height="1206" src={riceFarmerLogo} alt="Logo" />
                   </div>
                 </div>
               </div>
