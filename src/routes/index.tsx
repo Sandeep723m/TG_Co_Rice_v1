@@ -1,4 +1,4 @@
-import { ArrowLeft, ArrowRight } from "lucide-react";
+import { ArrowLeft, ArrowRight, Menu, X } from "lucide-react";
 import timelinePrepare from "../assets/timeline/prepare.jpg";
 import timelinePlant from "../assets/timeline/plant.jpg";
 import timelineGrow from "../assets/timeline/grow.jpg";
@@ -14,17 +14,17 @@ import macroPolishedRiceGrain from "../assets/Macro Polished Rice Grain.png";
 import goldenRicePanicleCutout from "../assets/Golden Rice Panicle 1 Cutout.png";
 import greenLeafTopLeft from "../assets/green_leaf_top_left.png";
 import woodenBowlBasmatiRice from "../assets/Wooden Bowl of Basmati Rice.png";
-import idliRicePackaging from "../assets/TG.CO Finest Idli Rice Packaging.png";
+import idliRicePackaging from "../assets/packaging/idli.png";
 import goldenRiceCascade from "../assets/Golden Rice Cascade from Wooden Scoop.png";
 import riceFieldFarmers from "../assets/cb2c6a6b564ede6a6739443fd943e8c8.jpg";
 import fieldsToMealsImage from "../assets/Harvest-Ready Rice Under Summer Skies.png";
 import whiteWheatEmblem from "../assets/White Stylised Wheat Emblem.png";
 import sonaMasooriRiceBag from "../assets/Telangana Sona Masoori Rice Bag.png";
 import heroRiceBag from "../assets/telangana-sona-hero-small-logo.png";
-import premiumSonaMasooriRice from "../assets/Premium Sona Masoori Rice Bag.png";
+import sonaMasooriPackaging from "../assets/packaging/sona-masoori.png";
 import ponniRiceBag from "../assets/Ponni Rice Bag with Floating Grains.png";
-import premiumIdliRice from "../assets/Premium Blue Idli Rice Packaging.png";
-import unzippingIdliRiceBag from "../assets/Unzipping a Blue Idli Rice Bag.png";
+import ponniPackaging from "../assets/packaging/ponni.png";
+import unzippingIdliRiceBag from "../assets/packaging/idli-opened.png";
 import ctaVersionOneImage from "../assets/Joyful South Indian Feast with Friends.png";
 import ctaVersionTwoImage from "../assets/shared-feast-terracotta-shirt.png";
 import joyfulRiceFamilyMeal from "../assets/Joyful South Asian Family Meal.png";
@@ -317,6 +317,10 @@ function ImportedDivOfferNav({ version }: { version: 1 | 2 }) {
 }
 
 function ImportedDivOfferNav2({ version }: { version: 1 | 2 }) {
+  const [menuOpen, setMenuOpen] = useState(false);
+  const menuButton = useRef<HTMLButtonElement>(null);
+  const closeMenu = () => setMenuOpen(false);
+
   return (
     <div className="framer-frk7oi items-center flex-none flex-col flex-nowrap place-content-center [left:0px] [order:-1000] [overflow:visible] [right:0px] [top:0px] [z-index:10] [opacity:1]" style={{ transform: "none", willChange: "transform", "--site-import-header-display": "flex" } as CSSProperties} data-site-import-mobile-header="">
       <div className="framer-1kzqzec items-center place-content-center [overflow:var(--overflow-clip-fallback,clip)]">
@@ -417,7 +421,15 @@ function ImportedDivOfferNav2({ version }: { version: 1 | 2 }) {
       </div>
       <div className="framer-grv9nz-container flex-none">
         <div className="ssr-variant">
-          <nav data-fx-nav="phone" className="framer-mV9bZ framer-Jf64E framer-opbmt framer-115fwyv framer-v-1lacu8" style={{ "--border-bottom-width": "1px", "--border-color": "var(--oi-nav-border)", "--border-left-width": "0px", "--border-right-width": "0px", "--border-style": "solid", "--border-top-width": "0px", backdropFilter: "blur(5px)", background: "linear-gradient(180deg, var(--oi-nav-c1) 0%, var(--oi-nav-c2) 100%)", width: "100%", boxShadow: "0px 2px 3px 0px var(--oi-nav-shadow)", opacity: "1", willChange: "auto" } as CSSProperties} data-border="true">
+          <nav data-fx-nav="phone" aria-label="Mobile navigation"
+            onBlur={(event) => {
+              if (!event.currentTarget.contains(event.relatedTarget)) closeMenu();
+            }}
+            onKeyDown={(event) => {
+              if (event.key !== "Escape" || !menuOpen) return;
+              closeMenu();
+              menuButton.current?.focus();
+            }} className="framer-mV9bZ framer-Jf64E framer-opbmt framer-115fwyv framer-v-1lacu8" style={{ "--border-bottom-width": "1px", "--border-color": "var(--oi-nav-border)", "--border-left-width": "0px", "--border-right-width": "0px", "--border-style": "solid", "--border-top-width": "0px", backdropFilter: "blur(5px)", background: "linear-gradient(180deg, var(--oi-nav-c1) 0%, var(--oi-nav-c2) 100%)", width: "100%", boxShadow: "0px 2px 3px 0px var(--oi-nav-shadow)", opacity: "1", willChange: "auto" } as CSSProperties} data-border="true">
             <div className="framer-1uparzb" style={{ opacity: "1" }}>
               <div className="framer-5m92od" style={{ opacity: "1" }}>
                 <div className="framer-10nqhn5" style={{ opacity: "1" }}>
@@ -426,15 +438,29 @@ function ImportedDivOfferNav2({ version }: { version: 1 | 2 }) {
                   </div>
                 </div>
               </div>
-              <Link className="oi-version-switch" to={version === 1 ? "/version-2" : "/"}>Version {version === 1 ? "2" : "1"}</Link>
-              <a className="oi-header-track" href="/track-order">Track Order</a>
               <div className="framer-ujfetw-container" style={{ opacity: "1" }}>
-                <a className="framer-6dH45 framer-FaBO9 framer-Jf64E framer-7z2klu framer-v-1a2u647 framer-wcun84" style={{ backdropFilter: "none", backgroundColor: "var(--token-a5917666-de48-475a-8244-858af9f157b1, rgb(0, 0, 0))", borderRadius: "99px", opacity: "1" } as CSSProperties} data-framer-page-link-current="true" href="/">
+                <a className="framer-6dH45 framer-FaBO9 framer-Jf64E framer-7z2klu framer-v-1a2u647 framer-wcun84" style={{ backdropFilter: "none", backgroundColor: "var(--token-a5917666-de48-475a-8244-858af9f157b1, rgb(0, 0, 0))", borderRadius: "99px", opacity: "1" } as CSSProperties} href="#products" onClick={closeMenu}>
                   <div className="framer-x7c3yg" style={{ "--framer-link-text-color": "rgb(0, 153, 255)", "--framer-link-text-decoration": "underline", "--extracted-r6o4lv": "var(--token-4d91f15a-be6f-4c68-8d25-3bf02a07afb6, rgb(255, 255, 255))", transform: "none", opacity: "1" } as CSSProperties} data-framer-component-type="RichTextContainer">
                     <p className="framer-text framer-styles-preset-wqeyn7" style={{ "--framer-text-color": "var(--extracted-r6o4lv, var(--token-4d91f15a-be6f-4c68-8d25-3bf02a07afb6, rgb(255, 255, 255)))" } as CSSProperties} dir="auto">Buy Now</p>
                   </div>
                 </a>
               </div>
+              <button className="oi-mobile-menu-toggle" type="button" ref={menuButton}
+                aria-label={menuOpen ? "Close menu" : "Open menu"}
+                aria-expanded={menuOpen} aria-controls="oi-mobile-menu"
+                onClick={() => setMenuOpen((open) => !open)}>
+                {menuOpen ? <X size={20} aria-hidden="true" /> : <Menu size={20} aria-hidden="true" />}
+              </button>
+            </div>
+            <div className="oi-mobile-menu" id="oi-mobile-menu" hidden={!menuOpen}>
+              <a href="#products" onClick={closeMenu}>Rice Varieties</a>
+              <a href="#effects-timeline" onClick={closeMenu}>Rice Benefits</a>
+              <a href="#timeline" onClick={closeMenu}>From Paddy Field to Rice Bag</a>
+              <a href="#faq" onClick={closeMenu}>FAQ</a>
+              <Link to="/track-order" onClick={closeMenu}>Track Order</Link>
+              <Link className="oi-version-switch" to={version === 1 ? "/version-2" : "/"} onClick={closeMenu}>
+                Version {version === 1 ? "2" : "1"}
+              </Link>
             </div>
           </nav>
         </div>
@@ -1319,7 +1345,7 @@ function ImportedSectionFeaturesSection() {
           <div className="ssr-variant">
             <div className="framer-tpghyj items-start aspect-square content-start justify-center [overflow:var(--overflow-clip-fallback,clip)] [will-change:var(--framer-will-change-override,transform)] [@media(max-width:679.98px)]:[order:0] [@media(min-width:680px)_and_(max-width:1199.98px)]:[order:0]" style={{ backgroundColor: "#e8f6ff" }}>
               <div className="[corner-shape:inherit]" style={{ position: "absolute", borderRadius: "inherit", inset: "0px" } as CSSProperties}>
-                <img className="[corner-shape:inherit] [object-position:center_center] object-contain" style={{ display: "block", width: "100%", height: "100%", borderRadius: "inherit", objectFit: "contain" } as CSSProperties} decoding="auto" width="1254" height="1254" sizes="max((min(100vw - 120px, 1000px) - 60px) / 2, 1px)" src={idliRicePackaging} alt="TG.CO Finest Idli Rice 5 kg package" />
+                <img className="[corner-shape:inherit] [object-position:center_center] object-contain" style={{ display: "block", width: "100%", height: "100%", borderRadius: "inherit", objectFit: "contain" } as CSSProperties} decoding="auto" width="900" height="900" sizes="max((min(100vw - 120px, 1000px) - 60px) / 2, 1px)" src={idliRicePackaging} alt="TG.CO Finest Idli Rice 5 kg package" />
               </div>
               <div className={`framer-sh66ud-container flex-none [z-index:1] will-change-transform`} >
                 <div className={`framer-Xaiv6 framer-2BTrO framer-1p9x1rh items-center flex-col flex-nowrap place-content-center [overflow:visible] will-change-transform`} >
@@ -1622,11 +1648,11 @@ function ImportedSectionIntroduceSection() {
   );
 }
 
-const FIRST_PRODUCT_SLIDE = { slug: "calm-focus", className: "framer-98kjiw", src: premiumSonaMasooriRice, srcSet: undefined as string | undefined, shadow: false };
+const FIRST_PRODUCT_SLIDE = { slug: "calm-focus", className: "framer-98kjiw", src: sonaMasooriPackaging, srcSet: undefined as string | undefined, shadow: false };
 const PRODUCT_SLIDES = [
   FIRST_PRODUCT_SLIDE,
-  { slug: "gut-balance", className: "framer-1j9k9hh", src: ponniRiceBag, srcSet: undefined, shadow: true },
-  { slug: "glow", className: "framer-1qs3wq8", src: premiumIdliRice, srcSet: undefined, shadow: true },
+  { slug: "gut-balance", className: "framer-1j9k9hh", src: ponniPackaging, srcSet: undefined, shadow: true },
+  { slug: "glow", className: "framer-1qs3wq8", src: idliRicePackaging, srcSet: undefined, shadow: true },
   {
     slug: "glow",
     className: "framer-vo0dng",
@@ -1677,22 +1703,22 @@ function ImportedSectionBuySection() {
               <div className="framer-14bx2df items-center aspect-square flex-none flex-row flex-nowrap place-content-center [overflow:var(--overflow-clip-fallback,clip)] [will-change:var(--framer-will-change-override,transform)] [opacity:1]" style={{ backgroundColor: "var(--token-7dec4550-2ba6-4025-bfd1-f0cbf4c0a7c9, rgb(247, 247, 247))", borderRadius: "25px" }}>
                 <div key={slide} className={`${activeSlide.className} ${activeSlide.shadow ? "[box-shadow:rgba(0,_0,_0,_0.15)_0px_5px_5px_0px]" : ""} [opacity:1]`} style={{ borderRadius: "25px" }}>
                   <div className="[corner-shape:inherit]" style={{ position: "absolute", borderRadius: "inherit", inset: "0px" } as CSSProperties}>
-                    <img className="[corner-shape:inherit] [object-position:center_center] object-cover" style={{ display: "block", width: "100%", height: "100%", borderRadius: "inherit" } as CSSProperties} decoding="auto" width="3712" height="4608" sizes="max((min(100vw - 120px, 1200px) - 60px) / 2, 1px)" srcSet={activeSlide.srcSet} src={activeSlide.src} alt={product.name} />
+                    <img className="[corner-shape:inherit] [object-position:center_center] object-cover" style={{ display: "block", width: "100%", height: "100%", borderRadius: "inherit" } as CSSProperties} decoding="auto" width="900" height="900" sizes="max((min(100vw - 120px, 1200px) - 60px) / 2, 1px)" srcSet={activeSlide.srcSet} src={activeSlide.src} alt={product.name} />
                   </div>
                 </div>
               </div>
               <div className="framer-1n7incv items-center flex-none flex-row flex-nowrap place-content-center [overflow:visible] [opacity:1]">
                 <div className="framer-ryr2qn items-center flex-[1_0_0px] flex-row flex-nowrap place-content-center [overflow:var(--overflow-clip-fallback,clip)] [opacity:1]">
-                  <div className="framer-1flf8qw items-center flex-[1_0_0px] flex-row flex-nowrap place-content-center [overflow:var(--overflow-clip-fallback,clip)] [will-change:var(--framer-will-change-override,transform)] [opacity:1]" style={{ backgroundColor: "var(--token-7dec4550-2ba6-4025-bfd1-f0cbf4c0a7c9, rgb(247, 247, 247))", borderRadius: "11px" }} tabIndex={0} role="button" aria-label="Show Sona Masoori rice" aria-pressed={slide === 0} onClick={() => setSlide(0)} onKeyDown={activateOnKey(() => setSlide(0))}>
+                  <div className="framer-1flf8qw oi-product-gallery-step items-center flex-[1_0_0px] flex-row flex-nowrap place-content-center [overflow:var(--overflow-clip-fallback,clip)] [will-change:var(--framer-will-change-override,transform)] [opacity:1]" style={{ backgroundColor: "var(--token-7dec4550-2ba6-4025-bfd1-f0cbf4c0a7c9, rgb(247, 247, 247))", borderRadius: "11px" }} tabIndex={0} role="button" aria-label="Show Sona Masoori rice" aria-pressed={slide === 0} onClick={() => setSlide(0)} onKeyDown={activateOnKey(() => setSlide(0))}>
                     {slide === 0 && <div className={`${PRODUCT_SLIDE_FILLS[0]} [transform:none] [opacity:1]`} style={{ backgroundColor: "var(--token-f08ec090-da0b-4cc1-81bf-083f98422979, rgba(0, 0, 0, 0.25))" }} />}
                   </div>
-                  <div className="framer-vmnse3 items-center flex-[1_0_0px] flex-row flex-nowrap place-content-center [overflow:var(--overflow-clip-fallback,clip)] [will-change:var(--framer-will-change-override,transform)] [opacity:1]" style={{ backgroundColor: "var(--token-7dec4550-2ba6-4025-bfd1-f0cbf4c0a7c9, rgb(247, 247, 247))", borderRadius: "99px" }} tabIndex={0} role="button" aria-label="Show Ponni rice" aria-pressed={slide === 1} onClick={() => setSlide(1)} onKeyDown={activateOnKey(() => setSlide(1))}>
+                  <div className="framer-vmnse3 oi-product-gallery-step items-center flex-[1_0_0px] flex-row flex-nowrap place-content-center [overflow:var(--overflow-clip-fallback,clip)] [will-change:var(--framer-will-change-override,transform)] [opacity:1]" style={{ backgroundColor: "var(--token-7dec4550-2ba6-4025-bfd1-f0cbf4c0a7c9, rgb(247, 247, 247))", borderRadius: "99px" }} tabIndex={0} role="button" aria-label="Show Ponni rice" aria-pressed={slide === 1} onClick={() => setSlide(1)} onKeyDown={activateOnKey(() => setSlide(1))}>
                     {slide === 1 && <div className={`${PRODUCT_SLIDE_FILLS[1]} [transform:none] [opacity:1]`} style={{ backgroundColor: "var(--token-f08ec090-da0b-4cc1-81bf-083f98422979, rgba(0, 0, 0, 0.25))" }} />}
                   </div>
-                  <div className="framer-16r64xr items-center flex-[1_0_0px] flex-row flex-nowrap place-content-center [overflow:var(--overflow-clip-fallback,clip)] [will-change:var(--framer-will-change-override,transform)] [opacity:1]" style={{ backgroundColor: "var(--token-7dec4550-2ba6-4025-bfd1-f0cbf4c0a7c9, rgb(247, 247, 247))", borderRadius: "11px" }} tabIndex={0} role="button" aria-label="Show Idli rice" aria-pressed={slide === 2} onClick={() => setSlide(2)} onKeyDown={activateOnKey(() => setSlide(2))}>
+                  <div className="framer-16r64xr oi-product-gallery-step items-center flex-[1_0_0px] flex-row flex-nowrap place-content-center [overflow:var(--overflow-clip-fallback,clip)] [will-change:var(--framer-will-change-override,transform)] [opacity:1]" style={{ backgroundColor: "var(--token-7dec4550-2ba6-4025-bfd1-f0cbf4c0a7c9, rgb(247, 247, 247))", borderRadius: "11px" }} tabIndex={0} role="button" aria-label="Show Idli rice" aria-pressed={slide === 2} onClick={() => setSlide(2)} onKeyDown={activateOnKey(() => setSlide(2))}>
                     {slide === 2 && <div className={`${PRODUCT_SLIDE_FILLS[2]} [transform:none] [opacity:1]`} style={{ backgroundColor: "var(--token-f08ec090-da0b-4cc1-81bf-083f98422979, rgba(0, 0, 0, 0.25))" }} />}
                   </div>
-                  <div className="framer-plonj5 items-center flex-[1_0_0px] flex-row flex-nowrap place-content-center [overflow:var(--overflow-clip-fallback,clip)] [will-change:var(--framer-will-change-override,transform)] [opacity:1]" style={{ backgroundColor: "var(--token-7dec4550-2ba6-4025-bfd1-f0cbf4c0a7c9, rgb(247, 247, 247))", borderRadius: "11px" }} tabIndex={0} role="button" aria-label="Show opened Idli rice bag" aria-pressed={slide === 3} onClick={() => setSlide(3)} onKeyDown={activateOnKey(() => setSlide(3))}>
+                  <div className="framer-plonj5 oi-product-gallery-step items-center flex-[1_0_0px] flex-row flex-nowrap place-content-center [overflow:var(--overflow-clip-fallback,clip)] [will-change:var(--framer-will-change-override,transform)] [opacity:1]" style={{ backgroundColor: "var(--token-7dec4550-2ba6-4025-bfd1-f0cbf4c0a7c9, rgb(247, 247, 247))", borderRadius: "11px" }} tabIndex={0} role="button" aria-label="Show opened Idli rice bag" aria-pressed={slide === 3} onClick={() => setSlide(3)} onKeyDown={activateOnKey(() => setSlide(3))}>
                     {slide === 3 && <div className={`${PRODUCT_SLIDE_FILLS[3]} [transform:none] [opacity:1]`} style={{ backgroundColor: "var(--token-f08ec090-da0b-4cc1-81bf-083f98422979, rgba(0, 0, 0, 0.25))" }} />}
                   </div>
                 </div>
