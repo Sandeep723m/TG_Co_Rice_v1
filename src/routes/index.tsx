@@ -437,6 +437,11 @@ function ImportedDivOfferNav2({ version }: { version: 1 | 2 }) {
                     <img style={{ display: "block", width: "100%", height: "100%", borderRadius: "inherit", cornerShape: "inherit", objectPosition: "center center", objectFit: "contain" } as CSSProperties} decoding="auto" width="1304" height="1206" src={riceFarmerLogo} alt="" />
                   </div>
                 </div>
+                <span className="oi-mobile-brand-wordmark">
+                  <span>TG.CO</span>
+                  <span>FINEST</span>
+                  <span>RICE</span>
+                </span>
               </div>
               <div className="framer-ujfetw-container" style={{ opacity: "1" }}>
                 <a className="framer-6dH45 framer-FaBO9 framer-Jf64E framer-7z2klu framer-v-1a2u647 framer-wcun84" style={{ backdropFilter: "none", backgroundColor: "var(--token-a5917666-de48-475a-8244-858af9f157b1, rgb(0, 0, 0))", borderRadius: "99px", opacity: "1" } as CSSProperties} href="#products" onClick={closeMenu}>

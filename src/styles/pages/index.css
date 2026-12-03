@@ -5187,7 +5187,19 @@ html body { background: rgb(255, 255, 255); }
   }
 
   #main nav[data-fx-nav="phone"] .framer-1uparzb { gap: 6px; }
+  #main nav[data-fx-nav="phone"] .framer-5m92od { gap: 3px; }
   #main nav[data-fx-nav="phone"] .framer-10nqhn5 { width: 48px; }
+
+  .oi-mobile-brand-wordmark {
+    display: grid;
+    flex: none;
+    gap: 1px;
+    padding-inline-start: 6px;
+    border-inline-start: 1px solid currentColor;
+    color: #101820;
+    font: 700 12px/.95 Georgia, "Times New Roman", serif;
+  }
+
   #main nav[data-fx-nav="phone"] .framer-ujfetw-container a {
     box-sizing: border-box;
     min-height: 44px;
