@@ -2119,8 +2119,8 @@ function ImportedSectionFAQSection() {
 function ImportedDivCTASection({ version }: { version: 1 | 2 }) {
   return (
     <div className="framer-vwvzt items-center place-content-center [order:1002] [overflow:var(--overflow-clip-fallback,clip)] [will-change:var(--framer-will-change-filter-override,filter)]">
-      <div className="[border-radius:inherit] [corner-shape:inherit] [inset:0px]" style={{ position: "absolute" }}>
-        <img className="[border-radius:inherit] [corner-shape:inherit] [object-position:center_center] object-cover" style={{ display: "block", width: "100%", height: "100%" }} decoding="auto" src={version === 2 ? ctaVersionTwoImage : ctaVersionOneImage} alt="" />
+      <div className="oi-home-cta-media">
+        <img className="[border-radius:inherit] [corner-shape:inherit] [object-position:center_center] object-cover" style={{ display: "block", width: "100%", height: "100%" }} loading="lazy" decoding="async" src={version === 2 ? ctaVersionTwoImage : ctaVersionOneImage} alt="" />
       </div>
       <div className="framer-5k7g2i flex-none [inset:0px] [overflow:var(--overflow-clip-fallback,clip)] [z-index:1]" />
       <div className="framer-jdbpv2 items-start max-w-[1200px] content-start justify-center [overflow:var(--overflow-clip-fallback,clip)]">
@@ -2129,14 +2129,14 @@ function ImportedDivCTASection({ version }: { version: 1 | 2 }) {
         </div>
         <div className="framer-1grnsct [overflow:var(--overflow-clip-fallback,clip)]">
           <div className="framer-mdv6xc-container flex-none [z-index:2]">
-            <a className="framer-6dH45 framer-FaBO9 framer-Jf64E framer-7z2klu framer-wcun84 [backdrop-filter:none] [border-radius:99px] [opacity:1]" style={{ width: "100%", backgroundColor: "var(--token-136beebb-89fe-4d20-a894-e7f11788a217, rgb(255, 255, 255))" }} data-framer-page-link-current="true" href="/">
+            <a className="framer-6dH45 framer-FaBO9 framer-Jf64E framer-7z2klu framer-wcun84 [backdrop-filter:none] [border-radius:99px] [opacity:1]" style={{ width: "100%", backgroundColor: "var(--token-136beebb-89fe-4d20-a894-e7f11788a217, rgb(255, 255, 255))" }} href="#products">
               <div className="framer-x7c3yg [opacity:1]" style={{ "--framer-link-text-color": "rgb(0, 153, 255)", "--framer-link-text-decoration": "underline", transform: "none" } as CSSProperties} data-framer-component-type="RichTextContainer">
                 <p className="framer-text framer-styles-preset-sqgpjx" dir="auto">Shop Rice</p>
               </div>
             </a>
           </div>
           <div className="framer-1acd4v7-container flex-none [z-index:2]">
-            <a className="framer-6dH45 framer-FaBO9 framer-Jf64E framer-7z2klu framer-wcun84 [backdrop-filter:blur(10px)] [border-radius:99px] [opacity:1]" style={{ width: "100%", backgroundColor: "rgba(255, 255, 255, 0.1)" }} href="/#ingredients">
+            <a className="framer-6dH45 framer-FaBO9 framer-Jf64E framer-7z2klu framer-wcun84 [backdrop-filter:blur(10px)] [border-radius:99px] [opacity:1]" style={{ width: "100%", backgroundColor: "rgba(255, 255, 255, 0.1)" }} href="#ingredients">
               <div className="framer-x7c3yg [opacity:1]" style={{ "--framer-link-text-color": "rgb(0, 153, 255)", "--framer-link-text-decoration": "underline", "--extracted-r6o4lv": "var(--token-136beebb-89fe-4d20-a894-e7f11788a217, rgb(255, 255, 255))", transform: "none" } as CSSProperties} data-framer-component-type="RichTextContainer">
                 <p className="framer-text framer-styles-preset-sqgpjx" style={{ "--framer-text-color": "var(--extracted-r6o4lv, var(--token-136beebb-89fe-4d20-a894-e7f11788a217, rgb(255, 255, 255)))" } as CSSProperties} dir="auto">Explore Our Rice</p>
               </div>

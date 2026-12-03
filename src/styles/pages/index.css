@@ -204,6 +204,13 @@ body { --token-7dec4550-2ba6-4025-bfd1-f0cbf4c0a7c9: #f7f7f7; --token-e46bed0c-4
   position: relative;
 }
 
+.oi-home-cta-media {
+  position: absolute;
+  inset: 0;
+  overflow: hidden;
+  border-radius: inherit;
+}
+
 .framer-DrtIB .framer-5k7g2i {
   background: linear-gradient(rgba(0,0,0,0) 56%,rgba(0,0,0,0.3) 100%);
   position: absolute;
@@ -511,8 +518,42 @@ body { --token-7dec4550-2ba6-4025-bfd1-f0cbf4c0a7c9: #f7f7f7; --token-e46bed0c-4
 
 @media (max-width:679.98px) {
   .framer-DrtIB .framer-vwvzt {
-    flex-direction: column;
-    padding: 260px 25px 80px;
+    display: grid;
+    grid-template-columns: minmax(0, 1fr);
+    gap: 0;
+    padding: 0;
+    background: #123759;
+  }
+
+  .oi-version-two .framer-DrtIB .framer-vwvzt { background: #083823; }
+
+  .framer-DrtIB .framer-vwvzt .oi-home-cta-media {
+    position: relative;
+    aspect-ratio: 16 / 9;
+    max-height: 280px;
+    border-radius: 0;
+  }
+
+  .framer-DrtIB .framer-vwvzt .oi-home-cta-media img { object-position: right center; }
+  .framer-DrtIB .framer-vwvzt .framer-5k7g2i { display: none; }
+
+  .framer-DrtIB .framer-vwvzt .framer-jdbpv2 {
+    box-sizing: border-box;
+    gap: 22px;
+    padding: 24px clamp(16px, 5vw, 32px) 32px;
+  }
+
+  .framer-DrtIB .framer-vwvzt .framer-12lagj9 h3 {
+    --framer-font-size: clamp(22px, 5.8vw, 30px);
+    --framer-line-height: 1.22em;
+    text-wrap: balance;
+  }
+
+  .framer-DrtIB .framer-vwvzt .framer-1grnsct a { min-height: 48px; }
+
+  .framer-DrtIB .framer-vwvzt .framer-1acd4v7-container a {
+    border: 1px solid #ffffffa6;
+    backdrop-filter: none;
   }
 }
 
