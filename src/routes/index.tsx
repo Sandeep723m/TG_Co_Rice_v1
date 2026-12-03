@@ -26,7 +26,7 @@ import ponniRiceBag from "../assets/Ponni Rice Bag with Floating Grains.png";
 import premiumIdliRice from "../assets/Premium Blue Idli Rice Packaging.png";
 import unzippingIdliRiceBag from "../assets/Unzipping a Blue Idli Rice Bag.png";
 import ctaVersionOneImage from "../assets/Joyful South Indian Feast with Friends.png";
-import ctaVersionTwoImage from "../assets/Joyful South Asian Shared Feast.png";
+import ctaVersionTwoImage from "../assets/shared-feast-terracotta-shirt.png";
 import joyfulRiceFamilyMeal from "../assets/Joyful South Asian Family Meal.png";
 import warmRiceFeast from "../assets/Warm Restaurant Table with Rice Feast.png";
 import joyfulRiceCooking from "../assets/Joyful Rice Cooking in a Sunlit Kitchen.png";
