@@ -3,19 +3,19 @@ import { priceOrder } from "@/lib/pricing";
 
 describe("order pricing", () => {
   it("charges the list price for a one-time purchase", () => {
-    expect(priceOrder([{ slug: "daily", qty: 2, plan: "one-time" }]).totalCents).toBe(9800);
+    expect(priceOrder([{ slug: "daily", qty: 2, plan: "one-time" }]).totalCents).toBe(169800);
   });
 
   it("takes 20% off when subscribing", () => {
     const order = priceOrder([{ slug: "daily", qty: 1, plan: "subscribe" }]);
-    expect(order.totalCents).toBe(3920);
-    expect(order.subscribeSavingsCents).toBe(980);
+    expect(order.totalCents).toBe(67920);
+    expect(order.subscribeSavingsCents).toBe(16980);
   });
 
   it("applies the OneThing code for 10% off, case-insensitive", () => {
     const order = priceOrder([{ slug: "deep-sleep", qty: 1, plan: "one-time" }], " onething ");
-    expect(order.discountCents).toBe(390);
-    expect(order.totalCents).toBe(3510);
+    expect(order.discountCents).toBe(4290);
+    expect(order.totalCents).toBe(38610);
   });
 
   it("rejects unknown promo codes without discount", () => {

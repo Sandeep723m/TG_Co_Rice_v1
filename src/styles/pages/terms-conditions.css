@@ -1600,9 +1600,9 @@ html body { background: rgb(255, 255, 255); }
 }
 
 /* Larger replacement logo in the imported site header/footer */
-.framer-mV9bZ .framer-10nqhn5 { width: 136px; height: 72px; aspect-ratio: auto; }
+.framer-mV9bZ .framer-10nqhn5 { width: 136px; height: 66px; aspect-ratio: auto; }
 .framer-DrtIB .framer-8611ol { width: 175px; height: 96px; aspect-ratio: auto; }
 @media (max-width: 679.98px) {
-  .framer-mV9bZ .framer-10nqhn5 { width: 116px; height: 60px; }
+  .framer-mV9bZ .framer-10nqhn5 { width: 116px; height: 54px; }
   .framer-DrtIB .framer-8611ol { width: 145px; height: 80px; }
 }

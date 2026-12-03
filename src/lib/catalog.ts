@@ -10,12 +10,12 @@ export interface CatalogProduct {
 }
 
 export const CATALOG: CatalogProduct[] = [
-  { slug: "daily", name: "Premium Basmati Rice", tagline: "Long-grain basmati for biryani and pulao", priceCents: 240000 },
-  { slug: "deep-sleep", name: "Golden Kolam Rice", tagline: "A fragrant everyday rice for family meals", priceCents: 180000 },
-  { slug: "glow", name: "Finest Idli Rice", tagline: "A classic choice for soft idlis and dosas", priceCents: 160000 },
-  { slug: "calm-focus", name: "Premium Sona Masoori Rice", tagline: "Light, aromatic rice for everyday cooking", priceCents: 190000 },
-  { slug: "immunity", name: "Premium Jeera Rice", tagline: "Distinctive aroma for pulao and special meals", priceCents: 220000 },
-  { slug: "gut-balance", name: "Premium Ponni Rice", tagline: "A versatile South Indian staple", priceCents: 180000 },
+  { slug: "daily", name: "Premium Basmati Rice", tagline: "Long-grain basmati for biryani and pulao", priceCents: 84900 },
+  { slug: "deep-sleep", name: "Golden Kolam Rice", tagline: "A fragrant everyday rice for family meals", priceCents: 42900 },
+  { slug: "glow", name: "Finest Idli Rice", tagline: "A classic choice for soft idlis and dosas", priceCents: 32900 },
+  { slug: "calm-focus", name: "Premium Sona Masoori Rice", tagline: "Light, aromatic rice for everyday cooking", priceCents: 39900 },
+  { slug: "immunity", name: "Premium Jeera Rice", tagline: "Distinctive aroma for pulao and special meals", priceCents: 59900 },
+  { slug: "gut-balance", name: "Premium Ponni Rice", tagline: "A versatile South Indian staple", priceCents: 42900 },
 ];
 
 export function findCatalogProduct(slug: string): CatalogProduct | undefined {

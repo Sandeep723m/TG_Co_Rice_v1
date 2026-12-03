@@ -43,6 +43,9 @@ import capturedCSS from "../styles/pages/index.css?raw";
 import { animateLayoutHeight, fxInitialCss, useFramerEffects } from "../lib/framer-effects";
 import { HOME_FX } from "../lib/onething-motion";
 import { ProductShelf } from "../components/storefront";
+import { cart } from "../lib/cart";
+import { findCatalogProduct, type PlanType } from "../lib/catalog";
+import { formatMoney, SUBSCRIBE_DISCOUNT, unitPrice } from "../lib/pricing";
 
 const HOME_FX_CSS = fxInitialCss(HOME_FX);
 // Variant transitions of the FAQ and product-detail accordions on the source site.
@@ -749,7 +752,7 @@ function RiceProductionTimeline() {
         </div>
         <div className="oi-rice-timeline-controls">
           <button className="oi-rice-timeline-arrow" type="button" aria-label="Previous stage" onClick={() => moveStage(-1)}>
-            <ArrowLeft aria-hidden="true" size={20} />
+            <ArrowLeft aria-hidden="true" size={16} />
           </button>
           <div className="oi-rice-timeline-ruler" style={{ "--timeline-progress": `${(active + 0.5) / stageCount * 100}%` } as CSSProperties} role="group" aria-label="Rice production stages">
             {RICE_PRODUCTION_STAGES.map(({ label }, index) => (
@@ -759,7 +762,7 @@ function RiceProductionTimeline() {
             ))}
           </div>
           <button className="oi-rice-timeline-arrow" type="button" aria-label="Next stage" onClick={() => moveStage(1)}>
-            <ArrowRight aria-hidden="true" size={20} />
+            <ArrowRight aria-hidden="true" size={16} />
           </button>
         </div>
       </div>
@@ -901,6 +904,7 @@ function ImportedSectionBenefits() {
 }
 
 function ImportedSectionFeaturedSection() {
+  const basmati = findCatalogProduct("daily");
   return (
     <section className="framer-v1dh3e items-center flex-none flex-col flex-nowrap place-content-center [overflow:visible] [scroll-margin-top:60px]" id="featured">
       <div className="framer-1lhd1o9 items-center flex-none flex-col flex-nowrap place-content-center [overflow:visible]">
@@ -973,7 +977,7 @@ function ImportedSectionFeaturedSection() {
                       <p className="framer-text framer-styles-preset-sqgpjx" dir="auto">TG.CO Finest Rice</p>
                     </div>
                     <div className="framer-16l5uku [z-index:2] [opacity:1]" style={{ "--extracted-r6o4lv": "var(--token-52e79835-e8e9-4a84-ae4b-bf400f45d0cf, rgba(0, 0, 0, 0.7))", "--framer-link-text-color": "rgb(0, 153, 255)", "--framer-link-text-decoration": "underline", transform: "none" } as CSSProperties} data-framer-component-type="RichTextContainer">
-                      <p className="framer-text framer-styles-preset-1gnmur6" style={{ "--framer-text-color": "var(--extracted-r6o4lv, var(--token-52e79835-e8e9-4a84-ae4b-bf400f45d0cf, rgba(0, 0, 0, 0.7)))" } as CSSProperties} dir="auto">₹24.00</p>
+                      <p className="framer-text framer-styles-preset-1gnmur6" style={{ "--framer-text-color": "var(--extracted-r6o4lv, var(--token-52e79835-e8e9-4a84-ae4b-bf400f45d0cf, rgba(0, 0, 0, 0.7)))" } as CSSProperties} dir="auto">{basmati && formatMoney(basmati.priceCents)}</p>
                     </div>
                   </div>
                   <div className="framer-qqrxa4 items-center flex-none flex-row flex-nowrap place-content-center [overflow:var(--overflow-clip-fallback,clip)] [will-change:var(--framer-will-change-override,transform)] [opacity:1]" style={{ backgroundColor: "var(--token-a5917666-de48-475a-8244-858af9f157b1, rgb(0, 0, 0))", borderRadius: "99px" }}>
@@ -1027,6 +1031,7 @@ function RiceDifferenceSection() {
 }
 
 function ImportedSectionAllInOneSection({ version }: { version: 1 | 2 }) {
+  const ponni = findCatalogProduct("gut-balance");
   return (
     <section className="framer-m7hdsg items-center flex-none flex-col flex-nowrap place-content-center [overflow:var(--overflow-clip-fallback,clip)] [padding:0px]">
       <div className="framer-1n4qav4 items-center flex-none flex-col flex-nowrap min-h-[815px] content-center justify-start [overflow:var(--overflow-clip-fallback,clip)]">
@@ -1065,7 +1070,7 @@ function ImportedSectionAllInOneSection({ version }: { version: 1 | 2 }) {
                         <p className="framer-text framer-styles-preset-sqgpjx" dir="auto">Ponni Rice</p>
                       </div>
                       <div className="framer-16l5uku [z-index:2] [opacity:1]" style={{ "--extracted-r6o4lv": "var(--token-52e79835-e8e9-4a84-ae4b-bf400f45d0cf, rgba(0, 0, 0, 0.7))", "--framer-link-text-color": "rgb(0, 153, 255)", "--framer-link-text-decoration": "underline", transform: "none" } as CSSProperties} data-framer-component-type="RichTextContainer">
-                        <p className="framer-text framer-styles-preset-1gnmur6" style={{ "--framer-text-color": "var(--extracted-r6o4lv, var(--token-52e79835-e8e9-4a84-ae4b-bf400f45d0cf, rgba(0, 0, 0, 0.7)))" } as CSSProperties} dir="auto">₹1,800</p>
+                        <p className="framer-text framer-styles-preset-1gnmur6" style={{ "--framer-text-color": "var(--extracted-r6o4lv, var(--token-52e79835-e8e9-4a84-ae4b-bf400f45d0cf, rgba(0, 0, 0, 0.7)))" } as CSSProperties} dir="auto">{ponni && formatMoney(ponni.priceCents)}</p>
                       </div>
                     </div>
                     <div className="framer-qqrxa4 items-center flex-none flex-row flex-nowrap place-content-center [overflow:var(--overflow-clip-fallback,clip)] [will-change:var(--framer-will-change-override,transform)] [opacity:1]" style={{ backgroundColor: "var(--token-a5917666-de48-475a-8244-858af9f157b1, rgb(0, 0, 0))", borderRadius: "99px" }}>
@@ -1617,12 +1622,13 @@ function ImportedSectionIntroduceSection() {
   );
 }
 
-const FIRST_PRODUCT_SLIDE = { className: "framer-98kjiw", src: premiumSonaMasooriRice, srcSet: undefined as string | undefined, shadow: false };
+const FIRST_PRODUCT_SLIDE = { slug: "calm-focus", className: "framer-98kjiw", src: premiumSonaMasooriRice, srcSet: undefined as string | undefined, shadow: false };
 const PRODUCT_SLIDES = [
   FIRST_PRODUCT_SLIDE,
-  { className: "framer-1j9k9hh", src: ponniRiceBag, srcSet: undefined, shadow: true },
-  { className: "framer-1qs3wq8", src: premiumIdliRice, srcSet: undefined, shadow: true },
+  { slug: "gut-balance", className: "framer-1j9k9hh", src: ponniRiceBag, srcSet: undefined, shadow: true },
+  { slug: "glow", className: "framer-1qs3wq8", src: premiumIdliRice, srcSet: undefined, shadow: true },
   {
+    slug: "glow",
     className: "framer-vo0dng",
     src: unzippingIdliRiceBag,
     srcSet: undefined,
@@ -1651,14 +1657,17 @@ function toggleIndex(list: number[], index: number) {
 
 
 function ImportedSectionBuySection() {
-  const [plan, setPlan] = useState<"subscribe" | "one-time">("subscribe");
+  const [plan, setPlan] = useState<PlanType>("subscribe");
   const [slide, setSlide] = useState(0);
   const [openDetails, setOpenDetails] = useState<number[]>([]);
   const activeSlide = PRODUCT_SLIDES[slide] ?? FIRST_PRODUCT_SLIDE;
-  useEffect(() => {
-    const timer = window.setTimeout(() => setSlide((current) => (current + 1) % PRODUCT_SLIDES.length), 3800);
-    return () => window.clearTimeout(timer);
-  }, [slide]);
+  const product = findCatalogProduct(activeSlide.slug);
+  if (!product) return null;
+
+  const regularPrice = formatMoney(unitPrice(product.priceCents, "one-time"));
+  const subscriptionPrice = formatMoney(unitPrice(product.priceCents, "subscribe"));
+  const subscriptionLabel = `Subscribe & Save ${SUBSCRIBE_DISCOUNT * 100}%`;
+
   return (
     <section className="framer-5z1pl3 items-center flex-none flex-col flex-nowrap place-content-center [overflow:visible] [scroll-margin-top:120px]" id="buy-product">
       <div className="framer-v127ei max-w-[1200px] [overflow:visible]">
@@ -1668,23 +1677,23 @@ function ImportedSectionBuySection() {
               <div className="framer-14bx2df items-center aspect-square flex-none flex-row flex-nowrap place-content-center [overflow:var(--overflow-clip-fallback,clip)] [will-change:var(--framer-will-change-override,transform)] [opacity:1]" style={{ backgroundColor: "var(--token-7dec4550-2ba6-4025-bfd1-f0cbf4c0a7c9, rgb(247, 247, 247))", borderRadius: "25px" }}>
                 <div key={slide} className={`${activeSlide.className} ${activeSlide.shadow ? "[box-shadow:rgba(0,_0,_0,_0.15)_0px_5px_5px_0px]" : ""} [opacity:1]`} style={{ borderRadius: "25px" }}>
                   <div className="[corner-shape:inherit]" style={{ position: "absolute", borderRadius: "inherit", inset: "0px" } as CSSProperties}>
-                    <img className="[corner-shape:inherit] [object-position:center_center] object-cover" style={{ display: "block", width: "100%", height: "100%", borderRadius: "inherit" } as CSSProperties} decoding="auto" width="3712" height="4608" sizes="max((min(100vw - 120px, 1200px) - 60px) / 2, 1px)" srcSet={activeSlide.srcSet} src={activeSlide.src} alt="TG.CO Finest Rice product bag" />
+                    <img className="[corner-shape:inherit] [object-position:center_center] object-cover" style={{ display: "block", width: "100%", height: "100%", borderRadius: "inherit" } as CSSProperties} decoding="auto" width="3712" height="4608" sizes="max((min(100vw - 120px, 1200px) - 60px) / 2, 1px)" srcSet={activeSlide.srcSet} src={activeSlide.src} alt={product.name} />
                   </div>
                 </div>
               </div>
               <div className="framer-1n7incv items-center flex-none flex-row flex-nowrap place-content-center [overflow:visible] [opacity:1]">
                 <div className="framer-ryr2qn items-center flex-[1_0_0px] flex-row flex-nowrap place-content-center [overflow:var(--overflow-clip-fallback,clip)] [opacity:1]">
-                  <div className="framer-1flf8qw items-center flex-[1_0_0px] flex-row flex-nowrap place-content-center [overflow:var(--overflow-clip-fallback,clip)] [will-change:var(--framer-will-change-override,transform)] [opacity:1]" style={{ backgroundColor: "var(--token-7dec4550-2ba6-4025-bfd1-f0cbf4c0a7c9, rgb(247, 247, 247))", borderRadius: "11px" }} tabIndex={0} role="button" aria-label="Show product image 1" aria-pressed={slide === 0} onClick={() => setSlide(0)} onKeyDown={activateOnKey(() => setSlide(0))}>
-                    {slide === 0 && <div className={`${PRODUCT_SLIDE_FILLS[0]} oi-progress will-change-transform [opacity:1]`} style={{ backgroundColor: "var(--token-f08ec090-da0b-4cc1-81bf-083f98422979, rgba(0, 0, 0, 0.25))" }} />}
+                  <div className="framer-1flf8qw items-center flex-[1_0_0px] flex-row flex-nowrap place-content-center [overflow:var(--overflow-clip-fallback,clip)] [will-change:var(--framer-will-change-override,transform)] [opacity:1]" style={{ backgroundColor: "var(--token-7dec4550-2ba6-4025-bfd1-f0cbf4c0a7c9, rgb(247, 247, 247))", borderRadius: "11px" }} tabIndex={0} role="button" aria-label="Show Sona Masoori rice" aria-pressed={slide === 0} onClick={() => setSlide(0)} onKeyDown={activateOnKey(() => setSlide(0))}>
+                    {slide === 0 && <div className={`${PRODUCT_SLIDE_FILLS[0]} [transform:none] [opacity:1]`} style={{ backgroundColor: "var(--token-f08ec090-da0b-4cc1-81bf-083f98422979, rgba(0, 0, 0, 0.25))" }} />}
                   </div>
-                  <div className="framer-vmnse3 items-center flex-[1_0_0px] flex-row flex-nowrap place-content-center [overflow:var(--overflow-clip-fallback,clip)] [will-change:var(--framer-will-change-override,transform)] [opacity:1]" style={{ backgroundColor: "var(--token-7dec4550-2ba6-4025-bfd1-f0cbf4c0a7c9, rgb(247, 247, 247))", borderRadius: "99px" }} tabIndex={0} role="button" aria-label="Show product image 2" aria-pressed={slide === 1} onClick={() => setSlide(1)} onKeyDown={activateOnKey(() => setSlide(1))}>
-                    {slide === 1 && <div className={`${PRODUCT_SLIDE_FILLS[1]} oi-progress will-change-transform [opacity:1]`} style={{ backgroundColor: "var(--token-f08ec090-da0b-4cc1-81bf-083f98422979, rgba(0, 0, 0, 0.25))" }} />}
+                  <div className="framer-vmnse3 items-center flex-[1_0_0px] flex-row flex-nowrap place-content-center [overflow:var(--overflow-clip-fallback,clip)] [will-change:var(--framer-will-change-override,transform)] [opacity:1]" style={{ backgroundColor: "var(--token-7dec4550-2ba6-4025-bfd1-f0cbf4c0a7c9, rgb(247, 247, 247))", borderRadius: "99px" }} tabIndex={0} role="button" aria-label="Show Ponni rice" aria-pressed={slide === 1} onClick={() => setSlide(1)} onKeyDown={activateOnKey(() => setSlide(1))}>
+                    {slide === 1 && <div className={`${PRODUCT_SLIDE_FILLS[1]} [transform:none] [opacity:1]`} style={{ backgroundColor: "var(--token-f08ec090-da0b-4cc1-81bf-083f98422979, rgba(0, 0, 0, 0.25))" }} />}
                   </div>
-                  <div className="framer-16r64xr items-center flex-[1_0_0px] flex-row flex-nowrap place-content-center [overflow:var(--overflow-clip-fallback,clip)] [will-change:var(--framer-will-change-override,transform)] [opacity:1]" style={{ backgroundColor: "var(--token-7dec4550-2ba6-4025-bfd1-f0cbf4c0a7c9, rgb(247, 247, 247))", borderRadius: "11px" }} tabIndex={0} role="button" aria-label="Show product image 3" aria-pressed={slide === 2} onClick={() => setSlide(2)} onKeyDown={activateOnKey(() => setSlide(2))}>
-                    {slide === 2 && <div className={`${PRODUCT_SLIDE_FILLS[2]} oi-progress will-change-transform [opacity:1]`} style={{ backgroundColor: "var(--token-f08ec090-da0b-4cc1-81bf-083f98422979, rgba(0, 0, 0, 0.25))" }} />}
+                  <div className="framer-16r64xr items-center flex-[1_0_0px] flex-row flex-nowrap place-content-center [overflow:var(--overflow-clip-fallback,clip)] [will-change:var(--framer-will-change-override,transform)] [opacity:1]" style={{ backgroundColor: "var(--token-7dec4550-2ba6-4025-bfd1-f0cbf4c0a7c9, rgb(247, 247, 247))", borderRadius: "11px" }} tabIndex={0} role="button" aria-label="Show Idli rice" aria-pressed={slide === 2} onClick={() => setSlide(2)} onKeyDown={activateOnKey(() => setSlide(2))}>
+                    {slide === 2 && <div className={`${PRODUCT_SLIDE_FILLS[2]} [transform:none] [opacity:1]`} style={{ backgroundColor: "var(--token-f08ec090-da0b-4cc1-81bf-083f98422979, rgba(0, 0, 0, 0.25))" }} />}
                   </div>
-                  <div className="framer-plonj5 items-center flex-[1_0_0px] flex-row flex-nowrap place-content-center [overflow:var(--overflow-clip-fallback,clip)] [will-change:var(--framer-will-change-override,transform)] [opacity:1]" style={{ backgroundColor: "var(--token-7dec4550-2ba6-4025-bfd1-f0cbf4c0a7c9, rgb(247, 247, 247))", borderRadius: "11px" }} tabIndex={0} role="button" aria-label="Show product image 4" aria-pressed={slide === 3} onClick={() => setSlide(3)} onKeyDown={activateOnKey(() => setSlide(3))}>
-                    {slide === 3 && <div className={`${PRODUCT_SLIDE_FILLS[3]} oi-progress will-change-transform [opacity:1]`} style={{ backgroundColor: "var(--token-f08ec090-da0b-4cc1-81bf-083f98422979, rgba(0, 0, 0, 0.25))" }} />}
+                  <div className="framer-plonj5 items-center flex-[1_0_0px] flex-row flex-nowrap place-content-center [overflow:var(--overflow-clip-fallback,clip)] [will-change:var(--framer-will-change-override,transform)] [opacity:1]" style={{ backgroundColor: "var(--token-7dec4550-2ba6-4025-bfd1-f0cbf4c0a7c9, rgb(247, 247, 247))", borderRadius: "11px" }} tabIndex={0} role="button" aria-label="Show opened Idli rice bag" aria-pressed={slide === 3} onClick={() => setSlide(3)} onKeyDown={activateOnKey(() => setSlide(3))}>
+                    {slide === 3 && <div className={`${PRODUCT_SLIDE_FILLS[3]} [transform:none] [opacity:1]`} style={{ backgroundColor: "var(--token-f08ec090-da0b-4cc1-81bf-083f98422979, rgba(0, 0, 0, 0.25))" }} />}
                   </div>
                 </div>
                 <div className="framer-1n8oqsr [opacity:1]" style={{ "--extracted-r6o4lv": "var(--token-2d481a32-3657-4b5d-beb2-8e8433a83f75, rgba(0, 0, 0, 0.3))", "--framer-link-text-color": "rgb(0, 153, 255)", "--framer-link-text-decoration": "underline", transform: "none" } as CSSProperties} data-framer-component-type="RichTextContainer">
@@ -1709,11 +1718,11 @@ function ImportedSectionBuySection() {
               </div>
             </div>
             <div className="framer-2hbelf [z-index:2]" style={{ transform: "none" }} data-framer-component-type="RichTextContainer">
-              <h2 className="framer-text framer-styles-preset-1r1gjyr" style={{ "--framer-text-alignment": "left" } as CSSProperties} dir="auto">TG.CO Finest Rice</h2>
+              <h2 className="framer-text framer-styles-preset-1r1gjyr" style={{ "--framer-text-alignment": "left" } as CSSProperties} dir="auto">{product.name}</h2>
             </div>
             <div className="framer-1dz95bx items-center flex-none flex-row flex-nowrap content-center justify-start [opacity:0.5] [overflow:visible]">
               <div className="framer-1n75685 [z-index:2]" style={{ transform: "none" }} data-framer-component-type="RichTextContainer">
-                <p className="framer-text framer-styles-preset-sqgpjx" style={{ "--framer-text-alignment": "left" } as CSSProperties} dir="auto">Telangana-grown rice</p>
+                <p className="framer-text framer-styles-preset-sqgpjx" style={{ "--framer-text-alignment": "left" } as CSSProperties} dir="auto">5 kg bag</p>
               </div>
               <div className="framer-1vc2bke flex-none [overflow:var(--overflow-clip-fallback,clip)]" />
               <div className="framer-1myn7sk [z-index:2]" style={{ transform: "none" }} data-framer-component-type="RichTextContainer">
@@ -1732,7 +1741,7 @@ function ImportedSectionBuySection() {
                     <div className="framer-6BFw0 framer-2BTrO framer-XAi7s framer-1i4y0kw items-start flex-col flex-nowrap content-start justify-center [overflow:var(--overflow-clip-fallback,clip)] [will-change:var(--framer-will-change-override,transform)] [opacity:1]" style={{ backgroundColor: plan === "subscribe" ? "var(--token-136beebb-89fe-4d20-a894-e7f11788a217, rgb(255, 255, 255))" : "rgba(255, 255, 255, 0)", width: "100%", borderRadius: "12px" }} tabIndex={0} role="radio" aria-checked={plan === "subscribe"} onClick={() => setPlan("subscribe")} onKeyDown={activateOnKey(() => setPlan("subscribe"))}>
                       <div className="framer-17xjxmt items-center flex-none flex-row flex-nowrap content-center justify-between [overflow:var(--overflow-clip-fallback,clip)] [opacity:1]">
                         <div className="framer-1h3z5e8 [opacity:1]" style={{ "--extracted-r6o4lv": "var(--token-52e79835-e8e9-4a84-ae4b-bf400f45d0cf, rgba(0, 0, 0, 0.7))", transform: "none" } as CSSProperties} data-framer-component-type="RichTextContainer">
-                          <p className="framer-text framer-styles-preset-51skty" style={{ "--framer-text-color": "var(--extracted-r6o4lv, var(--token-52e79835-e8e9-4a84-ae4b-bf400f45d0cf, rgba(0, 0, 0, 0.7)))" } as CSSProperties} dir="auto">Subscribe &amp; Save 20%</p>
+                          <p className="framer-text framer-styles-preset-51skty" style={{ "--framer-text-color": "var(--extracted-r6o4lv, var(--token-52e79835-e8e9-4a84-ae4b-bf400f45d0cf, rgba(0, 0, 0, 0.7)))" } as CSSProperties} dir="auto">{subscriptionLabel}</p>
                         </div>
                         <div className="framer-p9rqet [opacity:1]" style={{ "--extracted-r6o4lv": "var(--token-52e79835-e8e9-4a84-ae4b-bf400f45d0cf, rgba(0, 0, 0, 0.7))", transform: "none" } as CSSProperties} data-framer-component-type="RichTextContainer">
                           <p className="framer-text framer-styles-preset-51skty" style={{ "--framer-text-color": "var(--extracted-r6o4lv, var(--token-52e79835-e8e9-4a84-ae4b-bf400f45d0cf, rgba(0, 0, 0, 0.7)))" } as CSSProperties} dir="auto">Delivered every 28 days</p>
@@ -1749,10 +1758,10 @@ function ImportedSectionBuySection() {
                         </div>
                         <div className="framer-1nakvzd items-center flex-none flex-row flex-nowrap content-center justify-end [overflow:var(--overflow-clip-fallback,clip)] [opacity:1]">
                           <div className="framer-1ib7sb7 [z-index:2] [opacity:1]" style={{ "--extracted-1lwpl3i": "var(--token-2d481a32-3657-4b5d-beb2-8e8433a83f75, rgba(0, 0, 0, 0.3))", "--framer-link-text-color": "rgb(0, 153, 255)", "--framer-link-text-decoration": "underline", transform: "none" } as CSSProperties} data-framer-component-type="RichTextContainer">
-                            <h5 className="framer-text" style={{ "--font-selector": "RlM7TWFucm9wZS1zZW1pYm9sZA==", "--framer-font-family": "\"Manrope\", \"Manrope Placeholder\", sans-serif", "--framer-font-weight": "600", "--framer-letter-spacing": "-0.02em", "--framer-line-height": "1em", "--framer-text-alignment": "center", "--framer-text-color": "var(--extracted-1lwpl3i, var(--token-2d481a32-3657-4b5d-beb2-8e8433a83f75, rgba(0, 0, 0, 0.3)))", "--framer-text-decoration": "line-through" } as CSSProperties} dir="auto">₹24.00</h5>
+                            <h5 className="framer-text" style={{ "--font-selector": "RlM7TWFucm9wZS1zZW1pYm9sZA==", "--framer-font-family": "\"Manrope\", \"Manrope Placeholder\", sans-serif", "--framer-font-weight": "600", "--framer-letter-spacing": "-0.02em", "--framer-line-height": "1em", "--framer-text-alignment": "center", "--framer-text-color": "var(--extracted-1lwpl3i, var(--token-2d481a32-3657-4b5d-beb2-8e8433a83f75, rgba(0, 0, 0, 0.3)))", "--framer-text-decoration": "line-through" } as CSSProperties} dir="auto">{regularPrice}</h5>
                           </div>
                           <div className="framer-5mdk86 [z-index:2] [opacity:1]" style={{ "--framer-link-text-color": "rgb(0, 153, 255)", "--framer-link-text-decoration": "underline", transform: "none" } as CSSProperties} data-framer-component-type="RichTextContainer">
-                            <p className="framer-text framer-styles-preset-v37sa" dir="auto">₹19.20</p>
+                            <p className="framer-text framer-styles-preset-v37sa" dir="auto">{subscriptionPrice}</p>
                           </div>
                         </div>
                       </div>
@@ -1771,7 +1780,7 @@ function ImportedSectionBuySection() {
                         </div>
                         <div className="framer-1nakvzd items-center flex-none flex-row flex-nowrap content-center justify-end [overflow:var(--overflow-clip-fallback,clip)] [opacity:1]">
                           <div className="framer-5mdk86 [z-index:2] [opacity:1]" style={{ "--framer-link-text-color": "rgb(0, 153, 255)", "--framer-link-text-decoration": "underline", transform: "none" } as CSSProperties} data-framer-component-type="RichTextContainer">
-                            <p className="framer-text framer-styles-preset-v37sa" dir="auto">₹24.00</p>
+                            <p className="framer-text framer-styles-preset-v37sa" dir="auto">{regularPrice}</p>
                           </div>
                         </div>
                       </div>
@@ -1779,11 +1788,11 @@ function ImportedSectionBuySection() {
                   </div>
                 </div>
                 <div className="framer-1qssmuj-container flex-none [opacity:1]">
-                  <a className="framer-6dH45 framer-FaBO9 framer-Jf64E framer-7z2klu framer-wcun84 [backdrop-filter:none] [opacity:1]" style={{ backgroundColor: "var(--token-a5917666-de48-475a-8244-858af9f157b1, rgb(0, 0, 0))", width: "100%", borderRadius: "99px" }} href="/#buy-product">
+                  <Link className="framer-6dH45 framer-FaBO9 framer-Jf64E framer-7z2klu framer-wcun84 [backdrop-filter:none] [opacity:1]" style={{ backgroundColor: "var(--token-a5917666-de48-475a-8244-858af9f157b1, rgb(0, 0, 0))", width: "100%", borderRadius: "99px" }} to="/checkout" onClick={() => cart.add(product.slug, plan)}>
                     <div className="framer-x7c3yg [opacity:1]" style={{ "--framer-link-text-color": "rgb(0, 153, 255)", "--framer-link-text-decoration": "underline", "--extracted-r6o4lv": "var(--token-4d91f15a-be6f-4c68-8d25-3bf02a07afb6, rgb(255, 255, 255))", transform: "none" } as CSSProperties} data-framer-component-type="RichTextContainer">
-                      <p className="framer-text framer-styles-preset-sqgpjx" style={{ "--framer-text-color": "var(--extracted-r6o4lv, var(--token-4d91f15a-be6f-4c68-8d25-3bf02a07afb6, rgb(255, 255, 255)))" } as CSSProperties} dir="auto">{plan === "subscribe" ? "Subscribe & Save 20%" : "One-Time Purchase"}</p>
+                      <p className="framer-text framer-styles-preset-sqgpjx" style={{ "--framer-text-color": "var(--extracted-r6o4lv, var(--token-4d91f15a-be6f-4c68-8d25-3bf02a07afb6, rgb(255, 255, 255)))" } as CSSProperties} dir="auto">{plan === "subscribe" ? subscriptionLabel : "One-Time Purchase"}</p>
                     </div>
-                  </a>
+                  </Link>
                 </div>
               </div>
             </div>
@@ -1794,7 +1803,7 @@ function ImportedSectionBuySection() {
                     <div className="framer-6BFw0 framer-2BTrO framer-XAi7s framer-1i4y0kw framer-v-1dtp7k5 items-start flex-col flex-nowrap content-start justify-center [overflow:var(--overflow-clip-fallback,clip)] [will-change:var(--framer-will-change-override,transform)] [opacity:1]" style={{ backgroundColor: plan === "subscribe" ? "var(--token-136beebb-89fe-4d20-a894-e7f11788a217, rgb(255, 255, 255))" : "rgba(255, 255, 255, 0)", width: "100%", borderRadius: "12px" }} tabIndex={0} role="radio" aria-checked={plan === "subscribe"} onClick={() => setPlan("subscribe")} onKeyDown={activateOnKey(() => setPlan("subscribe"))}>
                       <div className="framer-17xjxmt items-center flex-none flex-row flex-nowrap content-center justify-between [overflow:var(--overflow-clip-fallback,clip)] [opacity:1]">
                         <div className="framer-1h3z5e8 [opacity:1]" style={{ "--extracted-r6o4lv": "var(--token-52e79835-e8e9-4a84-ae4b-bf400f45d0cf, rgba(0, 0, 0, 0.7))", transform: "none" } as CSSProperties} data-framer-component-type="RichTextContainer">
-                          <p className="framer-text framer-styles-preset-51skty" style={{ "--framer-text-color": "var(--extracted-r6o4lv, var(--token-52e79835-e8e9-4a84-ae4b-bf400f45d0cf, rgba(0, 0, 0, 0.7)))" } as CSSProperties} dir="auto">Subscribe &amp; Save 20%</p>
+                          <p className="framer-text framer-styles-preset-51skty" style={{ "--framer-text-color": "var(--extracted-r6o4lv, var(--token-52e79835-e8e9-4a84-ae4b-bf400f45d0cf, rgba(0, 0, 0, 0.7)))" } as CSSProperties} dir="auto">{subscriptionLabel}</p>
                         </div>
                         <div className="framer-p9rqet [opacity:1]" style={{ "--extracted-r6o4lv": "var(--token-52e79835-e8e9-4a84-ae4b-bf400f45d0cf, rgba(0, 0, 0, 0.7))", transform: "none" } as CSSProperties} data-framer-component-type="RichTextContainer">
                           <p className="framer-text framer-styles-preset-51skty" style={{ "--framer-text-color": "var(--extracted-r6o4lv, var(--token-52e79835-e8e9-4a84-ae4b-bf400f45d0cf, rgba(0, 0, 0, 0.7)))" } as CSSProperties} dir="auto">Delivered every 28 days</p>
@@ -1811,10 +1820,10 @@ function ImportedSectionBuySection() {
                         </div>
                         <div className="framer-1nakvzd items-center flex-none flex-row flex-nowrap content-center justify-end [overflow:var(--overflow-clip-fallback,clip)] [opacity:1]">
                           <div className="framer-1ib7sb7 [z-index:2] [opacity:1]" style={{ "--extracted-1lwpl3i": "var(--token-2d481a32-3657-4b5d-beb2-8e8433a83f75, rgba(0, 0, 0, 0.3))", "--framer-link-text-color": "rgb(0, 153, 255)", "--framer-link-text-decoration": "underline", transform: "none" } as CSSProperties} data-framer-component-type="RichTextContainer">
-                            <h5 className="framer-text" style={{ "--font-selector": "RlM7TWFucm9wZS1zZW1pYm9sZA==", "--framer-font-family": "\"Manrope\", \"Manrope Placeholder\", sans-serif", "--framer-font-weight": "600", "--framer-letter-spacing": "-0.02em", "--framer-line-height": "1em", "--framer-text-alignment": "center", "--framer-text-color": "var(--extracted-1lwpl3i, var(--token-2d481a32-3657-4b5d-beb2-8e8433a83f75, rgba(0, 0, 0, 0.3)))", "--framer-text-decoration": "line-through" } as CSSProperties} dir="auto">₹24.00</h5>
+                            <h5 className="framer-text" style={{ "--font-selector": "RlM7TWFucm9wZS1zZW1pYm9sZA==", "--framer-font-family": "\"Manrope\", \"Manrope Placeholder\", sans-serif", "--framer-font-weight": "600", "--framer-letter-spacing": "-0.02em", "--framer-line-height": "1em", "--framer-text-alignment": "center", "--framer-text-color": "var(--extracted-1lwpl3i, var(--token-2d481a32-3657-4b5d-beb2-8e8433a83f75, rgba(0, 0, 0, 0.3)))", "--framer-text-decoration": "line-through" } as CSSProperties} dir="auto">{regularPrice}</h5>
                           </div>
                           <div className="framer-5mdk86 [z-index:2] [opacity:1]" style={{ "--framer-link-text-color": "rgb(0, 153, 255)", "--framer-link-text-decoration": "underline", transform: "none" } as CSSProperties} data-framer-component-type="RichTextContainer">
-                            <p className="framer-text framer-styles-preset-v37sa" dir="auto">₹19.20</p>
+                            <p className="framer-text framer-styles-preset-v37sa" dir="auto">{subscriptionPrice}</p>
                           </div>
                         </div>
                       </div>
@@ -1833,7 +1842,7 @@ function ImportedSectionBuySection() {
                         </div>
                         <div className="framer-1nakvzd items-center flex-none flex-row flex-nowrap content-center justify-end [overflow:var(--overflow-clip-fallback,clip)] [opacity:1]">
                           <div className="framer-5mdk86 [z-index:2] [opacity:1]" style={{ "--framer-link-text-color": "rgb(0, 153, 255)", "--framer-link-text-decoration": "underline", transform: "none" } as CSSProperties} data-framer-component-type="RichTextContainer">
-                            <p className="framer-text framer-styles-preset-v37sa" dir="auto">₹24.00</p>
+                            <p className="framer-text framer-styles-preset-v37sa" dir="auto">{regularPrice}</p>
                           </div>
                         </div>
                       </div>
@@ -1841,11 +1850,11 @@ function ImportedSectionBuySection() {
                   </div>
                 </div>
                 <div className="framer-1qssmuj-container flex-none [opacity:1]">
-                  <a className="framer-6dH45 framer-FaBO9 framer-Jf64E framer-7z2klu framer-wcun84 [backdrop-filter:none] [opacity:1]" style={{ backgroundColor: "var(--token-a5917666-de48-475a-8244-858af9f157b1, rgb(0, 0, 0))", width: "100%", borderRadius: "99px" }} href="/#buy-product">
+                  <Link className="framer-6dH45 framer-FaBO9 framer-Jf64E framer-7z2klu framer-wcun84 [backdrop-filter:none] [opacity:1]" style={{ backgroundColor: "var(--token-a5917666-de48-475a-8244-858af9f157b1, rgb(0, 0, 0))", width: "100%", borderRadius: "99px" }} to="/checkout" onClick={() => cart.add(product.slug, plan)}>
                     <div className="framer-x7c3yg [opacity:1]" style={{ "--framer-link-text-color": "rgb(0, 153, 255)", "--framer-link-text-decoration": "underline", "--extracted-r6o4lv": "var(--token-4d91f15a-be6f-4c68-8d25-3bf02a07afb6, rgb(255, 255, 255))", transform: "none" } as CSSProperties} data-framer-component-type="RichTextContainer">
-                      <p className="framer-text framer-styles-preset-sqgpjx" style={{ "--framer-text-color": "var(--extracted-r6o4lv, var(--token-4d91f15a-be6f-4c68-8d25-3bf02a07afb6, rgb(255, 255, 255)))" } as CSSProperties} dir="auto">{plan === "subscribe" ? "Subscribe & Save 20%" : "One-Time Purchase"}</p>
+                      <p className="framer-text framer-styles-preset-sqgpjx" style={{ "--framer-text-color": "var(--extracted-r6o4lv, var(--token-4d91f15a-be6f-4c68-8d25-3bf02a07afb6, rgb(255, 255, 255)))" } as CSSProperties} dir="auto">{plan === "subscribe" ? subscriptionLabel : "One-Time Purchase"}</p>
                     </div>
-                  </a>
+                  </Link>
                 </div>
               </div>
             </div>
