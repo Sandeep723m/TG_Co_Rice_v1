@@ -1,4 +1,4 @@
-import riceFarmerLogo from "../assets/Pasted 2026-12-02 at 2.34.35 PM.png";
+import riceFarmerLogo from "../assets/Curved Rice Stalk Silhouette.png";
 import type { CSSProperties } from "react";
 import { useEffect } from "react";
 import { useSyncExternalStore } from "react";
@@ -124,7 +124,7 @@ function Index() {
                     <div className={isMobile ? "ssr-variant hidden-1n95zts hidden-206c69" : "ssr-variant"}>
                       <div className="framer-8611ol">
                         <div style={{ position: "absolute", borderRadius: "inherit", cornerShape: "inherit", inset: "0px" } as CSSProperties}>
-                          <img style={{ display: "block", width: "100%", height: "100%", borderRadius: "inherit", cornerShape: "inherit", objectPosition: "center center", objectFit: "contain" } as CSSProperties} decoding="auto" width="1304" height="1206" src={riceFarmerLogo} alt="Logo" />
+                          <img style={{ display: "block", width: "100%", height: "100%", borderRadius: "inherit", cornerShape: "inherit", objectPosition: "center center", objectFit: "contain" } as CSSProperties} decoding="auto" width="1536" height="1024" src={riceFarmerLogo} alt="Logo" />
                         </div>
                       </div>
                     </div>
@@ -331,7 +331,7 @@ function ImportedDivInnerStack() {
       <div className="framer-5m92od" style={{ opacity: "1" }}>
         <div className="framer-10nqhn5" style={{ opacity: "1" }}>
           <div style={{ position: "absolute", borderRadius: "inherit", cornerShape: "inherit", inset: "0px" } as CSSProperties}>
-            <img style={{ display: "block", width: "100%", height: "100%", borderRadius: "inherit", cornerShape: "inherit", objectPosition: "center center", objectFit: "contain" } as CSSProperties} decoding="auto" width="1304" height="1206" src={riceFarmerLogo} alt="" />
+            <img style={{ display: "block", width: "100%", height: "100%", borderRadius: "inherit", cornerShape: "inherit", objectPosition: "center center", objectFit: "contain" } as CSSProperties} decoding="auto" width="1536" height="1024" src={riceFarmerLogo} alt="" />
           </div>
         </div>
         <div className="framer-hr1tzd" style={{ opacity: "1" }}>
@@ -452,7 +452,7 @@ function ImportedDivOfferNav() {
               <div className="framer-5m92od" style={{ opacity: "1" }}>
                 <div className="framer-10nqhn5" style={{ opacity: "1" }}>
                   <div style={{ position: "absolute", borderRadius: "inherit", cornerShape: "inherit", inset: "0px" } as CSSProperties}>
-                    <img style={{ display: "block", width: "100%", height: "100%", borderRadius: "inherit", cornerShape: "inherit", objectPosition: "center center", objectFit: "contain" } as CSSProperties} decoding="auto" width="1304" height="1206" src={riceFarmerLogo} alt="" />
+                    <img style={{ display: "block", width: "100%", height: "100%", borderRadius: "inherit", cornerShape: "inherit", objectPosition: "center center", objectFit: "contain" } as CSSProperties} decoding="auto" width="1536" height="1024" src={riceFarmerLogo} alt="" />
                   </div>
                 </div>
               </div>

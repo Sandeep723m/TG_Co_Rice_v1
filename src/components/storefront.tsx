@@ -1,7 +1,7 @@
 import { useState, type ReactNode } from "react";
 import { Link } from "@tanstack/react-router";
 import { ArrowLeft, ArrowRight, Check, ChevronRight, PackageCheck, ShoppingBag, Truck } from "lucide-react";
-import riceFarmerLogo from "../assets/Pasted 2026-12-02 at 2.34.35 PM.png";
+import riceFarmerLogo from "../assets/Curved Rice Stalk Silhouette.png";
 import basmatiRiceBag from "../assets/Forest Green Basmati Rice Packaging.png";
 import basmatiPackaging from "../assets/packaging/basmati.png";
 import kolamPackaging from "../assets/packaging/kolam.png";

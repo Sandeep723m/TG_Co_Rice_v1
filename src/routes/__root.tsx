@@ -11,7 +11,7 @@ import {
 } from "@tanstack/react-router";
 import { useEffect, type ReactNode } from "react";
 
-import wheatFavicon from "../assets/tgco-wheat-favicon.png";
+import riceStalkFavicon from "../assets/tgco-rice-stalk-favicon.png";
 import appCss from "../styles.css?url";
 import { reportLovableError } from "../lib/lovable-error-reporting";
 
@@ -97,7 +97,7 @@ export const Route = createRootRouteWithContext<{ queryClient: QueryClient }>()(
         rel: "stylesheet",
         href: appCss,
       },
-      { rel: "icon", href: wheatFavicon, type: "image/png", sizes: "256x256" },
+      { rel: "icon", href: riceStalkFavicon, type: "image/png", sizes: "192x128" },
     ],
   }),
   shellComponent: RootShell,

@@ -68,9 +68,11 @@ export const SHARED_FX: FxEffect[] = [
   { selector: ".framer-frk7oi", appear: { from: { opacity: 0.001, y: -40 }, transition: spring(1.5, 0), trigger: "load" } },
 ];
 
+const DRAGGABLE_TICKER = { velocity: 50, draggable: true };
+
 const SHARED_TICKERS = [
   { selector: ".framer-4dylj7", velocity: 50, reverse: true },
-  { selector: ".framer-n19f5h", velocity: 50, draggable: true },
+  { selector: ".framer-n19f5h", ...DRAGGABLE_TICKER },
 ];
 
 const NAV_SCROLL = {
@@ -164,7 +166,7 @@ export const HOME_FX: FxConfig = {
   ],
   tickers: [
     ...SHARED_TICKERS,
-    { selector: ".framer-1mvdp1s", velocity: 50, draggable: true },
+    { selector: ".oi-benefits-track", ...DRAGGABLE_TICKER },
     { selector: ".framer-p63ssa", velocity: 50, draggable: true },
   ],
   scrollClasses: [NAV_SCROLL],
