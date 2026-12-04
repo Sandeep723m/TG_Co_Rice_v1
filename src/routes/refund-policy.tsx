@@ -11,12 +11,10 @@ const POLICY_FX_CSS = fxInitialCss(POLICY_FX);
 export const Route = createFileRoute("/refund-policy")({
   head: () => ({
     meta: [
-      { title: "OneThing - Refund Policy" },
-      { name: "description", content: "How OneThing handles returns, refunds, subscription cancellations and damaged orders." },
-      { property: "og:title", content: "OneThing - Refund Policy" },
-      { property: "og:description", content: "How OneThing handles returns, refunds, subscription cancellations and damaged orders." },
-      { property: "og:type", content: "website" },
-      { name: "twitter:card", content: "summary_large_image" },
+      { title: "TG.CO Finest Rice | Refund Policy" },
+      { name: "description", content: "How TG.CO Finest Rice handles returns, refunds, subscription cancellations, and damaged orders." },
+      { property: "og:title", content: "TG.CO Finest Rice | Refund Policy" },
+      { property: "og:description", content: "How TG.CO Finest Rice handles returns, refunds, subscription cancellations, and damaged orders." },
     ],
   }),
   staticData: { importedDocument: { html: { "dir": "ltr", "lang": "en" }, body: { "data-site-import-responsive-incomplete": "class-range-budget" } } },

@@ -58,16 +58,6 @@ const FAQ_SPRING = { type: "spring", duration: 0.7, bounce: 0.2 } as const;
 const DETAILS_SPRING = { type: "spring", duration: 0.7, bounce: 0 } as const;
 
 export const Route = createFileRoute("/")({
-  head: () => ({
-    meta: [
-      { title: "TG.CO Finest Rice | Telangana Rice" },
-      { name: "description", content: "Naturally grown Telangana rice, carefully selected for authentic taste and everyday meals." },
-      { property: "og:title", content: "TG.CO Finest Rice | Telangana Rice" },
-      { property: "og:description", content: "Naturally grown Telangana rice, carefully selected for authentic taste and everyday meals." },
-      { property: "og:type", content: "website" },
-      { name: "twitter:card", content: "summary_large_image" },
-    ],
-  }),
   staticData: { importedDocument: { html: { "dir": "ltr", "lang": "en" }, body: { "data-site-import-responsive-incomplete": "class-range-budget" } } },
   component: VersionOne,
 });

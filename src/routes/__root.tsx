@@ -75,22 +75,23 @@ function ErrorComponent({ error, reset }: ErrorComponentProps) {
   );
 }
 
+const SITE_NAME = "TG.CO Finest Rice";
+const SITE_TITLE = `${SITE_NAME} | Telangana Rice`;
+const SITE_DESCRIPTION = "Explore TG.CO Finest Rice varieties, carefully selected for authentic taste and everyday meals.";
+
 export const Route = createRootRouteWithContext<{ queryClient: QueryClient }>()({
   head: () => ({
-    // Replace these placeholders with the app's name and description when first building the app.
-    // Each content route, / included, must still set its own head(). Never add og:image or
-    // twitter:image here: every page without its own would inherit the root's preview image.
     meta: [
       { charSet: "utf-8" },
       { name: "viewport", content: "width=device-width, initial-scale=1" },
-      { title: "OneThing" },
-      { name: "description", content: "OneThing daily supplement gummies." },
-      { name: "author", content: "Lovable" },
-      { property: "og:title", content: "OneThing" },
-      { property: "og:description", content: "OneThing daily supplement gummies." },
+      { title: SITE_TITLE },
+      { name: "description", content: SITE_DESCRIPTION },
+      { name: "author", content: SITE_NAME },
+      { property: "og:site_name", content: SITE_NAME },
+      { property: "og:title", content: SITE_TITLE },
+      { property: "og:description", content: SITE_DESCRIPTION },
       { property: "og:type", content: "website" },
-      { name: "twitter:card", content: "summary_large_image" },
-      { name: "twitter:site", content: "@Lovable" },
+      { name: "twitter:card", content: "summary" },
     ],
     links: [
       {

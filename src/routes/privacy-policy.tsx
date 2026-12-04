@@ -12,12 +12,10 @@ const POLICY_FX_CSS = fxInitialCss(POLICY_FX);
 export const Route = createFileRoute("/privacy-policy")({
   head: () => ({
     meta: [
-      { title: "OneThing - Privacy Policy" },
-      { name: "description", content: "What data OneThing collects, how it is used, and how your information is protected." },
-      { property: "og:title", content: "OneThing - Privacy Policy" },
-      { property: "og:description", content: "What data OneThing collects, how it is used, and how your information is protected." },
-      { property: "og:type", content: "website" },
-      { name: "twitter:card", content: "summary_large_image" },
+      { title: "TG.CO Finest Rice | Privacy Policy" },
+      { name: "description", content: "See how TG.CO Finest Rice collects, uses, and protects your personal information." },
+      { property: "og:title", content: "TG.CO Finest Rice | Privacy Policy" },
+      { property: "og:description", content: "See how TG.CO Finest Rice collects, uses, and protects your personal information." },
     ],
   }),
   staticData: { importedDocument: { html: { "dir": "ltr", "lang": "en" }, body: { "data-site-import-responsive-incomplete": "class-range-budget" } } },

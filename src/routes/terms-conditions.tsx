@@ -12,12 +12,10 @@ const POLICY_FX_CSS = fxInitialCss(POLICY_FX);
 export const Route = createFileRoute("/terms-conditions")({
   head: () => ({
     meta: [
-      { title: "OneThing - Terms & Conditions" },
-      { name: "description", content: "The terms that apply when you use the OneThing website and buy OneThing gummies." },
-      { property: "og:title", content: "OneThing - Terms & Conditions" },
-      { property: "og:description", content: "The terms that apply when you use the OneThing website and buy OneThing gummies." },
-      { property: "og:type", content: "website" },
-      { name: "twitter:card", content: "summary_large_image" },
+      { title: "TG.CO Finest Rice | Terms & Conditions" },
+      { name: "description", content: "The terms that apply when you use the TG.CO Finest Rice website and order rice." },
+      { property: "og:title", content: "TG.CO Finest Rice | Terms & Conditions" },
+      { property: "og:description", content: "The terms that apply when you use the TG.CO Finest Rice website and order rice." },
     ],
   }),
   staticData: { importedDocument: { html: { "dir": "ltr", "lang": "en" }, body: { "data-site-import-responsive-incomplete": "class-range-budget" } } },
