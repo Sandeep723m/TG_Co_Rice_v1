@@ -9,7 +9,7 @@ import riceFarmerLogo from "../assets/Curved Rice Stalk Silhouette.png";
 import riceFarmerStencil from "../assets/Monochrome Rice Paddy Farmer Stencil.png";
 import basmatiRiceBag from "../assets/Forest Green Basmati Rice Packaging.png";
 import riceGrainAgainstBlueSky from "../assets/Rice Grain Against Blue Sky.png";
-import goldenRiceFieldsAtSunrise from "../assets/Golden Rice Fields at Sunrise.png";
+import heroRiceField from "../assets/Pasted 2026-12-07 at 6.00.02 PM.png";
 import macroPolishedRiceGrain from "../assets/Macro Polished Rice Grain.png";
 import goldenRicePanicleCutout from "../assets/Golden Rice Panicle 1 Cutout.png";
 import greenLeafTopLeft from "../assets/green_leaf_top_left.png";
@@ -463,7 +463,7 @@ function HeroSection({ version, archived = false }: { version: 1 | 2; archived?:
     <main
       hidden={archived}
       className={`framer-1nmhst2 items-center flex-none flex-col flex-nowrap content-center justify-start [overflow:var(--overflow-clip-fallback,clip)] ${archived ? "oi-hero-backup" : "oi-hero-field"}`}
-      style={archived ? undefined : { "--oi-hero-field-image": `url("${goldenRiceFieldsAtSunrise}")` } as CSSProperties}
+      style={archived ? undefined : { "--oi-hero-field-image": `url("${heroRiceField}")` } as CSSProperties}
     >
       <ImportedDivContentStack archived={archived} />
       {!archived && <div id="oi-hero-nav-trigger" aria-hidden="true" />}

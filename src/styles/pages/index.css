@@ -5502,7 +5502,7 @@ html body { background: rgb(255, 255, 255); }
 @media (max-width: 679.98px) {
   #main .oi-hero-field {
     min-height: max(520px, calc(100svh - var(--oi-ribbon-height)));
-    --oi-hero-image-position: 46% center;
+    --oi-hero-image-position: 29% center;
   }
 }
 
