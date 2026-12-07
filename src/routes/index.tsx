@@ -2,7 +2,7 @@ import { ArrowLeft, ArrowRight, ChevronRight, Menu, X } from "lucide-react";
 import timelinePrepare from "../assets/timeline/prepare.jpg";
 import timelinePlant from "../assets/timeline/plant.jpg";
 import timelineGrow from "../assets/timeline/grow.jpg";
-import timelineHarvest from "../assets/timeline/harvest.jpg";
+import timelineHarvest from "../assets/harvest.mp4";
 import timelineMill from "../assets/timeline/mill.jpg";
 import timelinePack from "../assets/timeline/pack.jpg";
 import riceFarmerLogo from "../assets/Curved Rice Stalk Silhouette.png";
@@ -769,8 +769,7 @@ const RICE_PRODUCTION_STAGES = [
     label: "Harvest",
     title: "Harvest and dry the paddy",
     description: "Once the grains mature, farmers cut the crop and thresh it to separate the paddy from the stalks. Drying prepares the grain for storage and milling.",
-    image: timelineHarvest,
-    alt: "Golden rice heads in a field ready for harvest",
+    video: timelineHarvest,
   },
   {
     label: "Mill",
@@ -787,6 +786,53 @@ const RICE_PRODUCTION_STAGES = [
     alt: "Worker weighing rice beside sealed red Sona Masoori bags",
   },
 ];
+
+function TimelineVideo({ src, title }: { src: string; title: string }) {
+  const videoRef = useRef<HTMLVideoElement>(null);
+  const [hovered, setHovered] = useState(false);
+  const [focused, setFocused] = useState(false);
+  const [tapped, setTapped] = useState(false);
+
+  useEffect(() => {
+    const video = videoRef.current;
+    if (video && !window.matchMedia("(prefers-reduced-motion: reduce)").matches) {
+      void video.play().catch(() => {});
+    }
+  }, []);
+
+  return (
+    <div
+      className="oi-rice-timeline-video"
+      role="group"
+      aria-label={title}
+      tabIndex={0}
+      onPointerEnter={(event) => setHovered(event.pointerType !== "touch")}
+      onPointerLeave={() => setHovered(false)}
+      onPointerDown={(event) => {
+        if (event.pointerType === "touch") setTapped(true);
+      }}
+      onFocus={() => setFocused(true)}
+      onBlur={(event) => {
+        if (!event.currentTarget.contains(event.relatedTarget)) {
+          setFocused(false);
+          setTapped(false);
+        }
+      }}
+    >
+      <video
+        ref={videoRef}
+        src={src}
+        muted
+        playsInline
+        controls={hovered || focused || tapped}
+        preload="metadata"
+        aria-label={title}
+        width={640}
+        height={400}
+      />
+    </div>
+  );
+}
 
 function RiceProductionTimeline() {
   const [active, setActive] = useState(0);
@@ -814,7 +860,11 @@ function RiceProductionTimeline() {
         <h2 className="framer-text framer-styles-preset-1r1gjyr" id="rice-timeline-title">From Paddy Field to Rice Bag</h2>
         <div className="oi-rice-timeline-panel">
           <div className="oi-rice-timeline-stage">
-            <img key={stage.label} src={stage.image} alt={stage.alt} loading="lazy" decoding="async" width={640} height={400} />
+            {stage.video ? (
+              <TimelineVideo key={stage.label} src={stage.video} title={stage.title} />
+            ) : (
+              <img key={stage.label} src={stage.image} alt={stage.alt} loading="lazy" decoding="async" width={640} height={400} />
+            )}
             <div className="oi-rice-timeline-content">
               <div className="oi-rice-timeline-copy" aria-live="polite" aria-atomic="true">
                 <span className="oi-rice-timeline-tag">Stage {active + 1} of {stageCount}</span>
@@ -831,7 +881,7 @@ function RiceProductionTimeline() {
         </div>
         <div className="oi-rice-timeline-controls">
           {previousStage}
-          <div className="oi-rice-timeline-ruler" style={{ "--timeline-progress": `${(active + 0.5) / stageCount * 100}%` } as CSSProperties} role="group" aria-label="Rice production stages">
+          <div className="oi-rice-timeline-stages" role="group" aria-label="Rice production stages">
             {RICE_PRODUCTION_STAGES.map(({ label }, index) => (
               <button key={label} type="button" aria-current={active === index ? "step" : undefined} onClick={() => setActive(index)}>
                 {label}

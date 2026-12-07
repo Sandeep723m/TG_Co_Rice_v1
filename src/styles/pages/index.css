@@ -4999,13 +4999,20 @@ html body { background: rgb(255, 255, 255); }
   align-items: center;
 }
 
-.oi-rice-timeline-stage img {
+.oi-rice-timeline-stage > img,
+.oi-rice-timeline-video video {
   display: block;
   animation: oi-rice-timeline-in 260ms ease-out;
   width: 100%;
   height: auto;
   aspect-ratio: 8 / 5;
   object-fit: cover;
+}
+
+.oi-rice-timeline-video:focus-visible,
+.oi-rice-timeline-video video:focus-visible {
+  outline: 2px solid #fff;
+  outline-offset: -4px;
 }
 
 .oi-rice-timeline-copy {
@@ -5055,41 +5062,12 @@ html body { background: rgb(255, 255, 255); }
 }
 :is(.oi-rice-timeline-controls, .oi-rice-timeline-mobile-arrows) button:focus-visible { outline: 2px solid var(--timeline-accent); outline-offset: 3px; }
 
-.oi-rice-timeline-ruler {
-  position: relative;
+.oi-rice-timeline-stages {
   display: grid;
   grid-template-columns: repeat(6, minmax(0, 1fr));
-  padding-top: 17px;
-  background: repeating-linear-gradient(90deg, var(--timeline-rule) 0 1px, transparent 1px 4.1667%) top left / 100% 8px no-repeat;
 }
 
-.oi-rice-timeline-ruler::before,
-.oi-rice-timeline-ruler::after {
-  position: absolute;
-  pointer-events: none;
-  content: "";
-}
-
-.oi-rice-timeline-ruler::before {
-  inset: 0 auto auto 0;
-  width: var(--timeline-progress);
-  height: 2px;
-  background: var(--timeline-accent);
-  transition: width 260ms ease;
-}
-
-.oi-rice-timeline-ruler::after {
-  top: 0;
-  left: var(--timeline-progress);
-  width: 3px;
-  height: 15px;
-  border-radius: 99px;
-  background: var(--timeline-accent);
-  transform: translateX(-50%);
-  transition: left 260ms ease;
-}
-
-.oi-rice-timeline-ruler button {
+.oi-rice-timeline-stages button {
   display: grid;
   min-height: 44px;
   place-items: center;
@@ -5100,7 +5078,7 @@ html body { background: rgb(255, 255, 255); }
   font: 600 clamp(11px, 1.5vw, 14px)/1.2 Manrope, "Manrope Placeholder", sans-serif;
 }
 
-.oi-rice-timeline-ruler button[aria-current="step"] {
+.oi-rice-timeline-stages button[aria-current="step"] {
   border-color: var(--timeline-accent);
   background: var(--timeline-accent);
   color: #fff;
@@ -5149,9 +5127,8 @@ html body { background: rgb(255, 255, 255); }
 }
 
 @media (prefers-reduced-motion: reduce) {
-  .oi-rice-timeline-stage img { animation: none; }
-  .oi-rice-timeline-ruler::before,
-  .oi-rice-timeline-ruler::after { transition: none; }
+  .oi-rice-timeline-stage > img,
+  .oi-rice-timeline-video video { animation: none; }
 }
 
 :where(#main:not(.oi-version-two)) .oi-rice-timeline {
