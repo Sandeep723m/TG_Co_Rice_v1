@@ -515,7 +515,6 @@ function ImportedDivContentStack({ archived }: { archived: boolean }) {
   return (
     <div className="framer-6yab4 items-center flex-none flex-col flex-nowrap place-content-center [overflow:visible] [z-index:2]" id={archived ? undefined : "title"}>
       <div className="framer-v2n02v items-center flex-none flex-col flex-nowrap place-content-center [overflow:visible]">
-        {!archived && <p className="oi-hero-origin-badge">Grown in Telangana</p>}
         <div className="framer-1jdyhh2 max-w-[656px] [z-index:2]" style={{ transform: "none" }} data-framer-component-type="RichTextContainer">
           <h1 className="framer-text framer-styles-preset-8hagcl" dir="auto">Your Authentic<br />RNR Rice</h1>
         </div>

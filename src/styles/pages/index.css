@@ -5412,30 +5412,6 @@ html body { background: rgb(255, 255, 255); }
   text-align: center;
 }
 
-.oi-hero-origin-badge {
-  display: inline-flex;
-  align-items: center;
-  gap: 8px;
-  margin: 0;
-  padding: 6px 12px;
-  border: 1px solid #fff4d25c;
-  border-radius: 99px;
-  background: #18253645;
-  color: #fff4d2;
-  font: 600 11px/1.4 Switzer, "Switzer Placeholder", sans-serif;
-  letter-spacing: .12em;
-  text-transform: uppercase;
-}
-
-.oi-hero-origin-badge::before {
-  width: 6px;
-  height: 6px;
-  border-radius: 1px;
-  background: #f3cd71;
-  transform: rotate(45deg);
-  content: "";
-}
-
 .oi-hero-product-card {
   display: grid;
   grid-template-columns: 46px minmax(0, 1fr) 46px;
