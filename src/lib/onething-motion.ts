@@ -89,7 +89,6 @@ export const HOME_FX: FxConfig = {
   effects: [
     ...SHARED_FX,
     // Hero
-    { selector: ".oi-hero-compact-art", appear: { from: { opacity: 0.001, y: 30 }, transition: spring(2, 0.2, 0.4), trigger: "load" }, parallax: { speed: 112 } },
     { selector: ".framer-w7ue3b-container", media: DESKTOP, base: { template: "translate(-50%, -50%)" }, appear: { from: { opacity: 0.001, y: 50 }, transition: spring(2, 0.2, 0.4), trigger: "load" } },
     { selector: ".framer-w7ue3b-container", media: `${TABLET}, ${PHONE}`, appear: { from: { opacity: 0.001, y: 50 }, transition: spring(2, 0.2, 0.4), trigger: "load" } },
     ...heroGummy("d1too9", 130, { rotate: -59, template: true }, { rotate: -37, fromRotate: -59 }),

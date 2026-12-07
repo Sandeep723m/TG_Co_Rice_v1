@@ -9,7 +9,7 @@ import riceFarmerLogo from "../assets/Curved Rice Stalk Silhouette.png";
 import riceFarmerStencil from "../assets/Monochrome Rice Paddy Farmer Stencil.png";
 import basmatiRiceBag from "../assets/Forest Green Basmati Rice Packaging.png";
 import riceGrainAgainstBlueSky from "../assets/Rice Grain Against Blue Sky.png";
-import premiumRiceGreenBackground from "../assets/Premium Rice Green Field Background.png";
+import goldenRiceFieldsAtSunrise from "../assets/Golden Rice Fields at Sunrise.png";
 import macroPolishedRiceGrain from "../assets/Macro Polished Rice Grain.png";
 import goldenRicePanicleCutout from "../assets/Golden Rice Panicle 1 Cutout.png";
 import greenLeafTopLeft from "../assets/green_leaf_top_left.png";
@@ -463,7 +463,7 @@ function HeroSection({ version, archived = false }: { version: 1 | 2; archived?:
     <main
       hidden={archived}
       className={`framer-1nmhst2 items-center flex-none flex-col flex-nowrap content-center justify-start [overflow:var(--overflow-clip-fallback,clip)] ${archived ? "oi-hero-backup" : "oi-hero-field"}`}
-      style={archived ? undefined : { "--oi-hero-field-image": `url("${premiumRiceGreenBackground}")` } as CSSProperties}
+      style={archived ? undefined : { "--oi-hero-field-image": `url("${goldenRiceFieldsAtSunrise}")` } as CSSProperties}
     >
       <ImportedDivContentStack archived={archived} />
       {!archived && <div id="oi-hero-nav-trigger" aria-hidden="true" />}
@@ -492,12 +492,15 @@ function ImportedDivContentStack({ archived }: { archived: boolean }) {
   return (
     <div className="framer-6yab4 items-center flex-none flex-col flex-nowrap place-content-center [overflow:visible] [z-index:2]" id={archived ? undefined : "title"}>
       <div className="framer-v2n02v items-center flex-none flex-col flex-nowrap place-content-center [overflow:visible]">
+        {!archived && <p className="oi-hero-origin-badge">Grown in Telangana</p>}
         <div className="framer-1jdyhh2 max-w-[656px] [z-index:2]" style={{ transform: "none" }} data-framer-component-type="RichTextContainer">
           <h1 className="framer-text framer-styles-preset-8hagcl" dir="auto">Your Authentic<br />RNR Rice</h1>
         </div>
-        <div className="framer-sd4ed3 max-w-[455px] wrap-break-word [word-break:break-word] [opacity:1]" style={{ transform: "none", willChange: "transform" }} data-framer-component-type="RichTextContainer">
-          <p className="framer-text framer-styles-preset-6u41qq" style={{ "--framer-text-alignment": "center" } as CSSProperties} dir="auto">Organic RNR rice, grown with care and full of traditional goodness.</p>
-        </div>
+        {archived && (
+          <div className="framer-sd4ed3 max-w-[455px] wrap-break-word [word-break:break-word] [opacity:1]" style={{ transform: "none", willChange: "transform" }} data-framer-component-type="RichTextContainer">
+            <p className="framer-text framer-styles-preset-6u41qq" style={{ "--framer-text-alignment": "center" } as CSSProperties} dir="auto">Organic RNR rice, grown with care and full of traditional goodness.</p>
+          </div>
+        )}
       </div>
       {archived ? (
         <div className="framer-1e0rywx-container flex-none [opacity:1]" style={{ transform: "none", willChange: "transform" }}>
@@ -508,19 +511,11 @@ function ImportedDivContentStack({ archived }: { archived: boolean }) {
           </a>
         </div>
       ) : ponni && (
-        <div className="oi-hero-featured-rice">
-          <div className="oi-hero-compact-art" role="img" aria-label="TG.CO Finest Rice bag labeled Low Sugar & GI Rice">
-            <ImportedDivDesktop />
-          </div>
-          <Link className="oi-hero-product-card" to="/products/$slug" params={{ slug: ponni.slug }}>
-            <img src={ponniPackaging} alt="" width={56} height={56} />
-            <span className="oi-hero-product-card-copy">
-              <strong>Ponni Rice</strong>
-              <span>{formatMoney(ponni.priceCents)}</span>
-            </span>
-            <span className="oi-hero-product-card-arrow" aria-hidden="true"><ChevronRight size={18} /></span>
-          </Link>
-        </div>
+        <Link className="oi-hero-product-card" to="/products/$slug" params={{ slug: ponni.slug }} aria-label="Shop Now for Ponni Rice">
+          <img src={ponniPackaging} alt="" width={46} height={46} />
+          <span className="oi-hero-product-card-copy">Shop Now</span>
+          <span className="oi-hero-product-card-arrow" aria-hidden="true"><ChevronRight size={18} /></span>
+        </Link>
       )}
     </div>
   );
