@@ -4963,12 +4963,12 @@ html body { background: rgb(255, 255, 255); }
 .oi-version-two .oi-rice-guide-cta:hover { background: #23482c; border-color: #23482c; }
 .oi-v2-farmer-card { position: absolute; z-index: 3; left: max(24px, calc((100vw - 1200px) / 2)); bottom: 26px; width: 188px; padding: 8px; border: 1px solid #d9e4d1; border-radius: 100px 100px 18px 18px; background: rgba(255,255,255,.94); box-shadow: 0 18px 42px rgba(35,72,44,.16); transform: rotate(-3deg); }
 .oi-v2-farmer-card img { display: block; width: 100%; aspect-ratio: .84; border-radius: 92px 92px 12px 12px; object-fit: cover; }
-.oi-v2-farmer-card span { display: block; padding: 10px 6px 8px; color: #315a3a; text-align: center; font: 600 12px/1.25 Switzer, "Switzer Placeholder", sans-serif; }
+.oi-v2-farmer-card figcaption { display: block; padding: 10px 6px 8px; color: #315a3a; text-align: center; font: 600 12px/1.25 Switzer, "Switzer Placeholder", sans-serif; }
 @media (max-width: 679.98px) {
   .oi-version-two .framer-CWw9Z .framer-1nmhst2 { background: linear-gradient(180deg, #edf3e6 0%, #fff 70%, #e9f0e2 100%); }
   .oi-v2-farmer-card { left: 14px; bottom: 14px; width: 104px; padding: 4px; border-radius: 54px 54px 12px 12px; }
   .oi-v2-farmer-card img { border-radius: 48px 48px 8px 8px; }
-  .oi-v2-farmer-card span { padding: 6px 2px; font-size: 9px; }
+  .oi-v2-farmer-card figcaption { padding: 6px 2px; font-size: 9px; }
 }
 @media (prefers-reduced-motion: reduce) { .oi-v2-farmer-card { transform: none; } }
 
@@ -5495,6 +5495,98 @@ html body { background: rgb(255, 255, 255); }
   border-radius: 50%;
   background: #fff4db14;
   color: var(--oi-hero-ink);
+}
+
+.oi-hero-farming {
+  position: absolute;
+  inset-block-start: clamp(72px, 11svh, 130px);
+  inset-inline-end: max(40px, calc((100% - 1200px) / 2));
+  width: clamp(128px, 13vw, 174px);
+  pointer-events: none;
+}
+
+.oi-hero-farming .oi-v2-farmer-card {
+  position: relative;
+  inset: auto;
+  width: 100%;
+  margin: 0;
+  transform: rotate(7deg);
+  animation: oi-hero-farming-float 7s ease-in-out infinite alternate;
+}
+
+.oi-hero-farming > img {
+  position: absolute;
+  z-index: 4;
+  width: 28%;
+  height: auto;
+  filter: drop-shadow(0 4px 6px #18291859);
+  animation: oi-hero-farming-float 5s ease-in-out infinite alternate;
+}
+
+.oi-hero-farming-panicle {
+  inset: 28% auto auto -23%;
+  transform: rotate(-20deg);
+}
+
+.oi-hero-farming > .oi-hero-farming-leaf {
+  inset: auto -18% 32% auto;
+  transform: rotate(27deg);
+  animation-delay: -2s;
+}
+
+.oi-hero-farming > .oi-hero-farming-grain-top {
+  inset: 2% auto auto -12%;
+  width: 18%;
+  transform: rotate(-42deg);
+  animation-delay: -1s;
+}
+
+.oi-hero-farming > .oi-hero-farming-leaf-top {
+  inset: 5% -12% auto auto;
+  width: 24%;
+  transform: rotate(62deg);
+  animation-delay: -3s;
+}
+
+.oi-hero-farming > .oi-hero-farming-panicle-low {
+  inset: auto auto 10% -22%;
+  width: 26%;
+  transform: rotate(150deg);
+  animation-delay: -2.5s;
+}
+
+.oi-hero-farming > .oi-hero-farming-grain-right {
+  inset: auto -19% 5% auto;
+  width: 16%;
+  transform: rotate(34deg);
+  animation-delay: -1.5s;
+}
+
+.oi-hero-farming > .oi-hero-farming-grain-bottom {
+  inset: auto auto -13% 41%;
+  width: 15%;
+  transform: rotate(63deg);
+  animation-delay: -3.5s;
+}
+
+@keyframes oi-hero-farming-float {
+  from { translate: 0 -3px; }
+  to { translate: 0 7px; }
+}
+
+@media (max-width: 859.98px) {
+  .oi-hero-farming {
+    position: relative;
+    inset: auto;
+    justify-self: end;
+    width: clamp(114px, 22vw, 142px);
+    margin: 14px 20px 0 0;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .oi-hero-farming .oi-v2-farmer-card,
+  .oi-hero-farming > img { animation: none; }
 }
 
 #main #ingredients { padding-block-start: clamp(40px, 6vw, 80px); }

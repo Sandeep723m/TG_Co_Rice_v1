@@ -466,10 +466,24 @@ function HeroSection({ version, archived = false }: { version: 1 | 2; archived?:
       style={archived ? undefined : { "--oi-hero-field-image": `url("${heroRiceField}")` } as CSSProperties}
     >
       <ImportedDivContentStack archived={archived} />
-      {!archived && <div id="oi-hero-nav-trigger" aria-hidden="true" />}
+      {!archived && (
+        <>
+          <div className="oi-hero-farming">
+            <HeroFarmingCard />
+            <img className="oi-hero-farming-panicle" src={goldenRicePanicleCutout} alt="" />
+            <img className="oi-hero-farming-leaf" src={greenLeafTopLeft} alt="" />
+            <img className="oi-hero-farming-grain-top" src={macroPolishedRiceGrain} alt="" />
+            <img className="oi-hero-farming-leaf-top" src={greenLeafTopLeft} alt="" />
+            <img className="oi-hero-farming-panicle-low" src={goldenRicePanicleCutout} alt="" />
+            <img className="oi-hero-farming-grain-right" src={macroPolishedRiceGrain} alt="" />
+            <img className="oi-hero-farming-grain-bottom" src={macroPolishedRiceGrain} alt="" />
+          </div>
+          <div id="oi-hero-nav-trigger" aria-hidden="true" />
+        </>
+      )}
       {archived && (
         <>
-          {version === 2 && <div className="oi-v2-farmer-card"><img src={riceFieldFarmers} alt="Rice farmers tending a Telangana paddy field" /><span>Rooted in Telangana farming</span></div>}
+          {version === 2 && <HeroFarmingCard />}
           <div className="ssr-variant" data-site-import-desktop-variant="">
             <div className="framer-w7ue3b-container aspect-square flex-none [z-index:1] [opacity:1]" style={{ willChange: "transform" }}>
               <ImportedDivDesktop />
@@ -483,6 +497,15 @@ function HeroSection({ version, archived = false }: { version: 1 | 2; archived?:
         </>
       )}
     </main>
+  );
+}
+
+function HeroFarmingCard() {
+  return (
+    <figure className="oi-v2-farmer-card">
+      <img src={riceFieldFarmers} alt="Farmers harvesting rice in a Telangana paddy field" />
+      <figcaption>Rooted in Telangana farming</figcaption>
+    </figure>
   );
 }
 
