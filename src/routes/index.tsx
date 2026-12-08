@@ -9,7 +9,7 @@ import riceFarmerLogo from "../assets/Curved Rice Stalk Silhouette.png";
 import riceFarmerStencil from "../assets/Monochrome Rice Paddy Farmer Stencil.png";
 import basmatiRiceBag from "../assets/Forest Green Basmati Rice Packaging.png";
 import riceGrainAgainstBlueSky from "../assets/Rice Grain Against Blue Sky.png";
-import heroRiceField from "../assets/telangana-paddy-morning-hero.jpg";
+import heroRiceField from "../assets/Pasted 2026-12-08 at 11.29.50 AM.png";
 import macroPolishedRiceGrain from "../assets/Macro Polished Rice Grain.png";
 import goldenRicePanicleCutout from "../assets/Golden Rice Panicle 1 Cutout.png";
 import greenLeafTopLeft from "../assets/green_leaf_top_left.png";

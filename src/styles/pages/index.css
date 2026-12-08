@@ -5374,32 +5374,36 @@ html body { background: rgb(255, 255, 255); }
 #main .oi-hero-backup[hidden] { display: none !important; }
 
 #main .oi-hero-field {
-  --oi-hero-ink: #1b3023;
-  --oi-hero-image-position: center 36%;
+  --oi-hero-ink: #fffdf2;
+  --oi-hero-image-position: center;
+  --oi-hero-contrast: linear-gradient(to right, #11240bc2, #11240ba6 32%, #11240b72 48%, transparent 72%);
   display: grid;
   grid-template-columns: minmax(0, 1fr);
-  align-content: start;
+  align-content: center;
   box-sizing: border-box;
   min-height: calc(100vh - var(--oi-ribbon-height));
   min-height: calc(100svh - var(--oi-ribbon-height));
-  padding: clamp(36px, 7svh, 74px) 20px 76px;
+  padding: 48px clamp(24px, 5vw, 72px);
   background:
     linear-gradient(to bottom, transparent, color-mix(in srgb, var(--oi-hero-landing) 30%, transparent) 62%, var(--oi-hero-landing))
       center bottom / 100% 96px no-repeat,
+    var(--oi-hero-contrast),
     var(--oi-hero-field-image) var(--oi-hero-image-position) / cover no-repeat;
-  background-color: #f3eadb;
+  background-color: #213a17;
 }
 
 #main .oi-hero-field .framer-6yab4 {
   display: grid;
-  justify-items: center;
+  grid-template-columns: minmax(0, 1fr);
+  justify-items: start;
+  width: min(100%, 1200px);
   height: auto;
   margin-inline: auto;
   gap: clamp(18px, 3svh, 28px);
 }
 
 #main .oi-hero-field .framer-v2n02v {
-  align-items: center;
+  align-items: flex-start;
   gap: 12px;
 }
 
@@ -5408,15 +5412,15 @@ html body { background: rgb(255, 255, 255); }
   --framer-font-weight: 600;
   --framer-line-height: 1.04em;
   color: var(--oi-hero-ink);
-  text-align: center;
+  text-align: left;
 }
 
 .oi-hero-origin-badge {
   margin: 0;
   padding: 5px 12px;
-  border: 1px solid #1b302342;
+  border: 1px solid #fffdf270;
   border-radius: 99px;
-  background: #fffaf04d;
+  background: #17291052;
   color: var(--oi-hero-ink);
   font: 600 13px/1.4 Switzer, "Switzer Placeholder", sans-serif;
   letter-spacing: .04em;
@@ -5426,8 +5430,7 @@ html body { background: rgb(255, 255, 255); }
   margin: 0;
   color: var(--oi-hero-ink);
   font: 500 clamp(15px, 2vw, 18px)/1.5 Switzer, "Switzer Placeholder", sans-serif;
-  text-align: center;
-  text-wrap: balance;
+  text-align: left;
 }
 
 .oi-hero-product-card {
@@ -5440,9 +5443,9 @@ html body { background: rgb(255, 255, 255); }
   border: 1px solid #fffdf36b;
   border-radius: 99px;
   background-image:
-    radial-gradient(ellipse at 20% 0%, #fffdf382, transparent 54%),
-    radial-gradient(ellipse at 88% 100%, #fff8e959, transparent 45%);
-  background-color: #fffaf04d;
+    radial-gradient(ellipse at 20% 0%, #fffdf34d, transparent 54%),
+    radial-gradient(ellipse at 88% 100%, #fff8e930, transparent 45%);
+  background-color: #12260f40;
   -webkit-backdrop-filter: blur(.75px) saturate(130%);
   backdrop-filter: blur(.75px) saturate(130%);
   box-shadow:
@@ -5457,7 +5460,7 @@ html body { background: rgb(255, 255, 255); }
 }
 
 .oi-hero-product-card:is(:hover, :focus-visible) {
-  background-color: #fffaf082;
+  background-color: #12260f70;
   box-shadow:
     inset 1px 1px 2px #ffffffe6,
     inset -1px -1px 3px #e3f5ffb3,
@@ -5482,18 +5485,36 @@ html body { background: rgb(255, 255, 255); }
   height: 32px;
   justify-self: end;
   place-items: center;
-  border: 1px solid #1b302340;
+  border: 1px solid #fffdf270;
   border-radius: 50%;
   background: #fff4db14;
   color: var(--oi-hero-ink);
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  #main .oi-hero-field :is(.oi-hero-origin-badge, h1, .oi-hero-description, .oi-hero-product-card) {
+    animation: oi-hero-content-in 650ms cubic-bezier(.22, 1, .36, 1) var(--oi-hero-entrance-delay, 0ms) backwards;
+  }
+
+  #main .oi-hero-field h1 { --oi-hero-entrance-delay: 90ms; }
+  #main .oi-hero-field .oi-hero-description { --oi-hero-entrance-delay: 180ms; }
+  #main .oi-hero-field .oi-hero-product-card { --oi-hero-entrance-delay: 270ms; }
+  #main .oi-hero-field .oi-hero-product-card:focus-visible { animation: none; }
+}
+
+@keyframes oi-hero-content-in {
+  from { opacity: 0; translate: 0 16px; }
+  to { opacity: 1; translate: 0 0; }
 }
 
 #main #ingredients { padding-block-start: clamp(40px, 6vw, 80px); }
 
 @media (max-width: 679.98px) {
   #main .oi-hero-field {
+    align-content: start;
     min-height: max(520px, calc(100svh - var(--oi-ribbon-height)));
-    --oi-hero-image-position: 63% center;
+    --oi-hero-image-position: 76% center;
+    --oi-hero-contrast: linear-gradient(to bottom, #11240be0, #11240bb8 43%, transparent 80%);
   }
 }
 
