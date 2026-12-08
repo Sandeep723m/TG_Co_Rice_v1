@@ -9,7 +9,7 @@ import riceFarmerLogo from "../assets/Curved Rice Stalk Silhouette.png";
 import riceFarmerStencil from "../assets/Monochrome Rice Paddy Farmer Stencil.png";
 import basmatiRiceBag from "../assets/Forest Green Basmati Rice Packaging.png";
 import riceGrainAgainstBlueSky from "../assets/Rice Grain Against Blue Sky.png";
-import heroRiceField from "../assets/Pasted 2026-12-07 at 6.00.02 PM.png";
+import heroRiceField from "../assets/telangana-paddy-morning-hero.jpg";
 import macroPolishedRiceGrain from "../assets/Macro Polished Rice Grain.png";
 import goldenRicePanicleCutout from "../assets/Golden Rice Panicle 1 Cutout.png";
 import greenLeafTopLeft from "../assets/green_leaf_top_left.png";
@@ -466,21 +466,7 @@ function HeroSection({ version, archived = false }: { version: 1 | 2; archived?:
       style={archived ? undefined : { "--oi-hero-field-image": `url("${heroRiceField}")` } as CSSProperties}
     >
       <ImportedDivContentStack archived={archived} />
-      {!archived && (
-        <>
-          <div className="oi-hero-farming">
-            <HeroFarmingCard />
-            <img className="oi-hero-farming-panicle" src={goldenRicePanicleCutout} alt="" />
-            <img className="oi-hero-farming-leaf" src={greenLeafTopLeft} alt="" />
-            <img className="oi-hero-farming-grain-top" src={macroPolishedRiceGrain} alt="" />
-            <img className="oi-hero-farming-leaf-top" src={greenLeafTopLeft} alt="" />
-            <img className="oi-hero-farming-panicle-low" src={goldenRicePanicleCutout} alt="" />
-            <img className="oi-hero-farming-grain-right" src={macroPolishedRiceGrain} alt="" />
-            <img className="oi-hero-farming-grain-bottom" src={macroPolishedRiceGrain} alt="" />
-          </div>
-          <div id="oi-hero-nav-trigger" aria-hidden="true" />
-        </>
-      )}
+      {!archived && <div id="oi-hero-nav-trigger" aria-hidden="true" />}
       {archived && (
         <>
           {version === 2 && <HeroFarmingCard />}
@@ -515,13 +501,19 @@ function ImportedDivContentStack({ archived }: { archived: boolean }) {
   return (
     <div className="framer-6yab4 items-center flex-none flex-col flex-nowrap place-content-center [overflow:visible] [z-index:2]" id={archived ? undefined : "title"}>
       <div className="framer-v2n02v items-center flex-none flex-col flex-nowrap place-content-center [overflow:visible]">
+        {!archived && <p className="oi-hero-origin-badge">Rooted In Telangana</p>}
         <div className="framer-1jdyhh2 max-w-[656px] [z-index:2]" style={{ transform: "none" }} data-framer-component-type="RichTextContainer">
           <h1 className="framer-text framer-styles-preset-8hagcl" dir="auto">Your Authentic<br />RNR Rice</h1>
         </div>
-        {archived && (
+        {archived ? (
           <div className="framer-sd4ed3 max-w-[455px] wrap-break-word [word-break:break-word] [opacity:1]" style={{ transform: "none", willChange: "transform" }} data-framer-component-type="RichTextContainer">
             <p className="framer-text framer-styles-preset-6u41qq" style={{ "--framer-text-alignment": "center" } as CSSProperties} dir="auto">Organic RNR rice, grown with care and full of traditional goodness.</p>
           </div>
+        ) : (
+          <p className="oi-hero-description">
+            A taste of our roots, a place at your table.<br />
+            Discover TG.CO Finest Rice.
+          </p>
         )}
       </div>
       {archived ? (
@@ -535,7 +527,7 @@ function ImportedDivContentStack({ archived }: { archived: boolean }) {
       ) : ponni && (
         <Link className="oi-hero-product-card" to="/products/$slug" params={{ slug: ponni.slug }} aria-label="Shop Now for Ponni Rice">
           <img src={ponniPackaging} alt="" width={46} height={46} />
-          <span className="oi-hero-product-card-copy">Shop Now</span>
+          <span>Shop Now</span>
           <span className="oi-hero-product-card-arrow" aria-hidden="true"><ChevronRight size={18} /></span>
         </Link>
       )}
