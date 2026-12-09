@@ -1,8 +1,13 @@
 import { ArrowLeft, ArrowRight, ChevronRight, Menu, X } from "lucide-react";
 import timelinePrepare from "../assets/timeline/prepare.jpg";
 import timelinePlant from "../assets/timeline/plant.jpg";
+<<<<<<< HEAD
 import timelineGrow from "../assets/Pasted 2026-12-09 at 9.09.00 AM.png";
 import timelineHarvest from "../assets/Pasted 2026-12-09 at 9.08.49 AM.png";
+=======
+import timelineGrow from "../assets/timeline/grow.jpg";
+import timelineHarvest from "../assets/harvest.mp4";
+>>>>>>> 9bca2c0 (feat: add rice policy component and styles)
 import timelineMill from "../assets/timeline/mill.jpg";
 import timelinePack from "../assets/timeline/pack.jpg";
 import riceFarmerLogo from "../assets/Curved Rice Stalk Silhouette.png";
@@ -778,8 +783,12 @@ const RICE_PRODUCTION_STAGES = [
     label: "Harvest",
     title: "Harvest and dry the paddy",
     description: "Once the grains mature, farmers cut the crop and thresh it to separate the paddy from the stalks. Drying prepares the grain for storage and milling.",
+<<<<<<< HEAD
     image: timelineHarvest,
     alt: "A flooded paddy reflecting a cloud-filled sky",
+=======
+    video: timelineHarvest,
+>>>>>>> 9bca2c0 (feat: add rice policy component and styles)
   },
   {
     label: "Mill",
