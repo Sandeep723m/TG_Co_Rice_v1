@@ -1,8 +1,8 @@
 import { ArrowLeft, ArrowRight, ChevronRight, Menu, X } from "lucide-react";
 import timelinePrepare from "../assets/timeline/prepare.jpg";
 import timelinePlant from "../assets/timeline/plant.jpg";
-import timelineGrow from "../assets/timeline/grow.jpg";
-import timelineHarvest from "../assets/harvest.mp4";
+import timelineGrow from "../assets/Pasted 2026-12-09 at 9.09.00 AM.png";
+import timelineHarvest from "../assets/Pasted 2026-12-09 at 9.08.49 AM.png";
 import timelineMill from "../assets/timeline/mill.jpg";
 import timelinePack from "../assets/timeline/pack.jpg";
 import riceFarmerLogo from "../assets/Curved Rice Stalk Silhouette.png";
@@ -47,7 +47,7 @@ import { createFileRoute, Link } from "@tanstack/react-router";
 import capturedCSS from "../styles/pages/index.css?raw";
 import { animateLayoutHeight, fxInitialCss, useFramerEffects } from "../lib/framer-effects";
 import { HOME_FX } from "../lib/onething-motion";
-import { ProductShelf } from "../components/storefront";
+import { ProductShelf, RICE_FOOTER_LINKS } from "../components/storefront";
 import { cart } from "../lib/cart";
 import { findCatalogProduct, type PlanType } from "../lib/catalog";
 import { formatMoney, SUBSCRIBE_DISCOUNT, unitPrice } from "../lib/pricing";
@@ -778,7 +778,8 @@ const RICE_PRODUCTION_STAGES = [
     label: "Harvest",
     title: "Harvest and dry the paddy",
     description: "Once the grains mature, farmers cut the crop and thresh it to separate the paddy from the stalks. Drying prepares the grain for storage and milling.",
-    video: timelineHarvest,
+    image: timelineHarvest,
+    alt: "A flooded paddy reflecting a cloud-filled sky",
   },
   {
     label: "Mill",
@@ -795,53 +796,6 @@ const RICE_PRODUCTION_STAGES = [
     alt: "Worker weighing rice beside sealed red Sona Masoori bags",
   },
 ];
-
-function TimelineVideo({ src, title }: { src: string; title: string }) {
-  const videoRef = useRef<HTMLVideoElement>(null);
-  const [hovered, setHovered] = useState(false);
-  const [focused, setFocused] = useState(false);
-  const [tapped, setTapped] = useState(false);
-
-  useEffect(() => {
-    const video = videoRef.current;
-    if (video && !window.matchMedia("(prefers-reduced-motion: reduce)").matches) {
-      void video.play().catch(() => {});
-    }
-  }, []);
-
-  return (
-    <div
-      className="oi-rice-timeline-video"
-      role="group"
-      aria-label={title}
-      tabIndex={0}
-      onPointerEnter={(event) => setHovered(event.pointerType !== "touch")}
-      onPointerLeave={() => setHovered(false)}
-      onPointerDown={(event) => {
-        if (event.pointerType === "touch") setTapped(true);
-      }}
-      onFocus={() => setFocused(true)}
-      onBlur={(event) => {
-        if (!event.currentTarget.contains(event.relatedTarget)) {
-          setFocused(false);
-          setTapped(false);
-        }
-      }}
-    >
-      <video
-        ref={videoRef}
-        src={src}
-        muted
-        playsInline
-        controls={hovered || focused || tapped}
-        preload="metadata"
-        aria-label={title}
-        width={640}
-        height={400}
-      />
-    </div>
-  );
-}
 
 function RiceProductionTimeline() {
   const [active, setActive] = useState(0);
@@ -869,11 +823,7 @@ function RiceProductionTimeline() {
         <h2 className="framer-text framer-styles-preset-1r1gjyr" id="rice-timeline-title">From Paddy Field to Rice Bag</h2>
         <div className="oi-rice-timeline-panel">
           <div className="oi-rice-timeline-stage">
-            {stage.video ? (
-              <TimelineVideo key={stage.label} src={stage.video} title={stage.title} />
-            ) : (
-              <img key={stage.label} src={stage.image} alt={stage.alt} loading="lazy" decoding="async" width={640} height={400} />
-            )}
+            <img key={stage.label} src={stage.image} alt={stage.alt} loading="lazy" decoding="async" width={640} height={400} />
             <div className="oi-rice-timeline-content">
               <div className="oi-rice-timeline-copy" aria-live="polite" aria-atomic="true">
                 <span className="oi-rice-timeline-tag">Stage {active + 1} of {stageCount}</span>
@@ -2693,26 +2643,13 @@ function ImportedFooterFooterSection() {
               <p className="framer-text framer-styles-preset-wqeyn7" style={{ "--framer-text-color": "var(--token-b3f9dcfd-cd1a-4c39-9e0e-26344979508f, rgba(0, 0, 0, 0.4))" } as CSSProperties} dir="auto">Explore</p>
             </div>
             <div className="framer-oh1tn3 items-start flex-none flex-col flex-nowrap content-start justify-center [overflow:visible]">
-              <div className="framer-i7gmn" style={{ transform: "none" }} data-framer-component-type="RichTextContainer">
-                <p className="framer-text framer-styles-preset-wqeyn7" dir="auto">
-                  <a className="framer-text framer-styles-preset-dnlggy" href="/#introduction">Our Story</a>
-                </p>
-              </div>
-              <div className="framer-1cs00lr" style={{ transform: "none" }} data-framer-component-type="RichTextContainer">
-                <p className="framer-text framer-styles-preset-wqeyn7" dir="auto">
-                  <a className="framer-text framer-styles-preset-dnlggy" href="/#benefits">Our Farmers</a>
-                </p>
-              </div>
-              <div className="framer-10ozyaa" style={{ transform: "none" }} data-framer-component-type="RichTextContainer">
-                <p className="framer-text framer-styles-preset-wqeyn7" dir="auto">
-                  <a className="framer-text framer-styles-preset-dnlggy" href="/#introduction">How We Grow</a>
-                </p>
-              </div>
-              <div className="framer-1tu9dvr" style={{ transform: "none" }} data-framer-component-type="RichTextContainer">
-                <p className="framer-text framer-styles-preset-wqeyn7" dir="auto">
-                  <a className="framer-text framer-styles-preset-dnlggy" href="/#faq">FAQs</a>
-                </p>
-              </div>
+              {RICE_FOOTER_LINKS.Explore.map(({ href, label }) => (
+                <div className="framer-i7gmn" key={href}>
+                  <p className="framer-text framer-styles-preset-wqeyn7" dir="auto">
+                    <a className="framer-text framer-styles-preset-dnlggy" href={href}>{label}</a>
+                  </p>
+                </div>
+              ))}
             </div>
           </div>
           <div className="framer-4433bo items-start flex-none flex-col flex-nowrap content-start justify-center [overflow:visible] [@media(max-width:679.98px)]:[order:1] [@media(max-width:679.98px)]:[place-self:start] [@media(min-width:680px)_and_(max-width:1199.98px)]:[order:1] [@media(min-width:680px)_and_(max-width:1199.98px)]:[place-self:start]">
@@ -2720,26 +2657,13 @@ function ImportedFooterFooterSection() {
               <p className="framer-text framer-styles-preset-wqeyn7" style={{ "--framer-text-color": "var(--token-b3f9dcfd-cd1a-4c39-9e0e-26344979508f, rgba(0, 0, 0, 0.4))" } as CSSProperties} dir="auto">Shop</p>
             </div>
             <div className="framer-1a74c07 items-start flex-none flex-col flex-nowrap content-start justify-center [overflow:visible]">
-              <div className="framer-1qj9r8m" style={{ transform: "none" }} data-framer-component-type="RichTextContainer">
-                <p className="framer-text framer-styles-preset-wqeyn7" dir="auto">
-                  <a className="framer-text framer-styles-preset-dnlggy" href="/#products">All Rice</a>
-                </p>
-              </div>
-              <div className="framer-1dkmecj" style={{ transform: "none" }} data-framer-component-type="RichTextContainer">
-                <p className="framer-text framer-styles-preset-wqeyn7" dir="auto">
-                  <a className="framer-text framer-styles-preset-dnlggy" href="/#products">Rice Varieties</a>
-                </p>
-              </div>
-              <div className="framer-1ipzvxm" style={{ transform: "none" }} data-framer-component-type="RichTextContainer">
-                <p className="framer-text framer-styles-preset-wqeyn7" dir="auto">
-                  <a className="framer-text framer-styles-preset-dnlggy" href="/#products">Bulk Orders</a>
-                </p>
-              </div>
-              <div className="framer-1b1tv4o" style={{ transform: "none" }} data-framer-component-type="RichTextContainer">
-                <p className="framer-text framer-styles-preset-wqeyn7" dir="auto">
-                  <a className="framer-text framer-styles-preset-dnlggy" href="/#products">Reorder</a>
-                </p>
-              </div>
+              {RICE_FOOTER_LINKS.Shop.map(({ href, label }) => (
+                <div className="framer-1qj9r8m" key={href}>
+                  <p className="framer-text framer-styles-preset-wqeyn7" dir="auto">
+                    <a className="framer-text framer-styles-preset-dnlggy" href={href}>{label}</a>
+                  </p>
+                </div>
+              ))}
             </div>
           </div>
           <div className="framer-1gxmoxq items-start flex-none flex-col flex-nowrap content-start justify-center [overflow:visible] [@media(max-width:679.98px)]:[order:2] [@media(max-width:679.98px)]:[place-self:start] [@media(min-width:680px)_and_(max-width:1199.98px)]:[order:2] [@media(min-width:680px)_and_(max-width:1199.98px)]:[place-self:start]">
@@ -2747,26 +2671,13 @@ function ImportedFooterFooterSection() {
               <p className="framer-text framer-styles-preset-wqeyn7" style={{ "--framer-text-color": "var(--token-b3f9dcfd-cd1a-4c39-9e0e-26344979508f, rgba(0, 0, 0, 0.4))" } as CSSProperties} dir="auto">Support</p>
             </div>
             <div className="framer-ev3u25 items-start flex-none flex-col flex-nowrap content-start justify-center [overflow:visible]">
-              <div className="framer-sl71az" style={{ transform: "none" }} data-framer-component-type="RichTextContainer">
-                <p className="framer-text framer-styles-preset-wqeyn7" dir="auto">
-                  <a className="framer-text framer-styles-preset-dnlggy" href="/#faq">Contact Us</a>
-                </p>
-              </div>
-              <div className="framer-186vsw6" style={{ transform: "none" }} data-framer-component-type="RichTextContainer">
-                <p className="framer-text framer-styles-preset-wqeyn7" dir="auto">
-                  <a className="framer-text framer-styles-preset-dnlggy" href="/#faq">Shipping &amp; Delivery</a>
-                </p>
-              </div>
-              <div className="framer-116dz7s" style={{ transform: "none" }} data-framer-component-type="RichTextContainer">
-                <p className="framer-text framer-styles-preset-wqeyn7" dir="auto">
-                  <a className="framer-text framer-styles-preset-dnlggy" href="/track-order">Track Order</a>
-                </p>
-              </div>
-              <div className="framer-116dz7s" style={{ transform: "none" }} data-framer-component-type="RichTextContainer">
-                <p className="framer-text framer-styles-preset-wqeyn7" dir="auto">
-                  <a className="framer-text framer-styles-preset-dnlggy" href="/refund-policy">Returns &amp; Refunds</a>
-                </p>
-              </div>
+              {RICE_FOOTER_LINKS.Support.map(({ href, label }) => (
+                <div className="framer-sl71az" key={href}>
+                  <p className="framer-text framer-styles-preset-wqeyn7" dir="auto">
+                    <a className="framer-text framer-styles-preset-dnlggy" href={href}>{label}</a>
+                  </p>
+                </div>
+              ))}
             </div>
           </div>
           <div className="framer-7c7igx items-start flex-none flex-col flex-nowrap content-start justify-center [overflow:visible] [@media(max-width:679.98px)]:[order:3] [@media(max-width:679.98px)]:[place-self:start] [@media(min-width:680px)_and_(max-width:1199.98px)]:[order:3] [@media(min-width:680px)_and_(max-width:1199.98px)]:[place-self:start]">
@@ -2774,26 +2685,13 @@ function ImportedFooterFooterSection() {
               <p className="framer-text framer-styles-preset-wqeyn7" style={{ "--framer-text-color": "var(--token-b3f9dcfd-cd1a-4c39-9e0e-26344979508f, rgba(0, 0, 0, 0.4))" } as CSSProperties} dir="auto">Legal</p>
             </div>
             <div className="framer-16puvvh items-start flex-none flex-col flex-nowrap content-start justify-center [overflow:visible]">
-              <div className="framer-154pv5" style={{ transform: "none" }} data-framer-component-type="RichTextContainer">
-                <p className="framer-text framer-styles-preset-wqeyn7" dir="auto">
-                  <a className="framer-text framer-styles-preset-dnlggy" href="/privacy-policy">Privacy Policy</a>
-                </p>
-              </div>
-              <div className="framer-11mvpet" style={{ transform: "none" }} data-framer-component-type="RichTextContainer">
-                <p className="framer-text framer-styles-preset-wqeyn7" dir="auto">
-                  <a className="framer-text framer-styles-preset-dnlggy" href="/terms-conditions">Terms &amp; Conditions</a>
-                </p>
-              </div>
-              <div className="framer-1m9e0gw" style={{ transform: "none" }} data-framer-component-type="RichTextContainer">
-                <p className="framer-text framer-styles-preset-wqeyn7" dir="auto">
-                  <a className="framer-text framer-styles-preset-dnlggy" href="/privacy-policy">Cookie Policy</a>
-                </p>
-              </div>
-              <div className="framer-1m9e0gw" style={{ transform: "none" }} data-framer-component-type="RichTextContainer">
-                <p className="framer-text framer-styles-preset-wqeyn7" dir="auto">
-                  <a className="framer-text framer-styles-preset-dnlggy" href="/#faq">Accessibility</a>
-                </p>
-              </div>
+              {RICE_FOOTER_LINKS.Legal.map(({ href, label }) => (
+                <div className="framer-154pv5" key={href}>
+                  <p className="framer-text framer-styles-preset-wqeyn7" dir="auto">
+                    <a className="framer-text framer-styles-preset-dnlggy" href={href}>{label}</a>
+                  </p>
+                </div>
+              ))}
             </div>
           </div>
         </div>

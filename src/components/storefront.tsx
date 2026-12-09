@@ -23,6 +23,31 @@ export function StoreFrame({ children, hideShop = false, homepageFooter = false,
   return <div className={`store-page${homepageFooter ? " tracking-page" : ""}${pageClassName ? ` ${pageClassName}` : ""}`}><StoreNav hideShop={hideShop} />{children}{homepageFooter ? <RiceHomeFooter /> : <footer className="store-footer"><Link to="/" className="store-footer-logo" aria-label="TG.CO Finest Rice home"><img src={riceFarmerLogo} alt="TG.CO Finest Rice" /></Link><span>From Telangana, with care.</span></footer>}</div>;
 }
 
+export const RICE_FOOTER_LINKS = {
+  Explore: [
+    { href: "#introduction", label: "Our Story" },
+    { href: "#ingredients", label: "What Makes Our Rice Special" },
+    { href: "#benefits", label: "Rice Benefits" },
+    { href: "#timeline", label: "From Paddy Field to Rice Bag" },
+  ],
+  Shop: [
+    { href: "#products", label: "Rice Varieties" },
+    { href: "#buy-product", label: "Featured Rice" },
+    { href: "/checkout", label: "View Your Bag" },
+  ],
+  Support: [
+    { href: "#faq", label: "FAQs" },
+    { href: "/track-order", label: "Track Order" },
+    { href: "/terms-conditions#shipping-and-delivery", label: "Shipping & Delivery" },
+    { href: "mailto:hello@tgcofinest.com", label: "Contact Us" },
+  ],
+  Legal: [
+    { href: "/privacy-policy", label: "Privacy Policy" },
+    { href: "/terms-conditions", label: "Terms & Conditions" },
+    { href: "/refund-policy", label: "Returns & Refunds" },
+  ],
+};
+
 function RiceHomeFooter() {
   return <footer className="rice-home-footer">
     <div className="rice-footer-top">
@@ -32,7 +57,16 @@ function RiceHomeFooter() {
     </div>
     <div className="rice-footer-bottom">
       <div className="rice-footer-legal"><p>Rice varieties, availability and delivery options vary by location. See product details and policies before ordering.</p><span>© 2026 TG.CO Finest Rice. All rights reserved.</span><a className="oi-web-anatomy-link" href="https://webanatomy.in/" target="_blank" rel="noopener noreferrer">Designed &amp; Developed by Web Anatomy</a></div>
-      <div className="rice-footer-links"><div><span>Explore</span><Link to="/" hash="introduction">Our Story</Link><Link to="/" hash="benefits">Our Farmers</Link><Link to="/" hash="effects-timeline">How We Grow</Link><Link to="/" hash="faq">FAQs</Link></div><div><span>Shop</span><Link to="/" hash="products">All Rice</Link><Link to="/" hash="products">Rice Varieties</Link><Link to="/" hash="products">Bulk Orders</Link><Link to="/" hash="products">Reorder</Link></div><div><span>Support</span><a href="mailto:hello@tgcofinest.com">Contact Us</a><Link to="/track-order">Track Order</Link><Link to="/refund-policy">Returns &amp; Refunds</Link></div><div><span>Legal</span><Link to="/privacy-policy">Privacy Policy</Link><Link to="/terms-conditions">Terms &amp; Conditions</Link><Link to="/privacy-policy">Cookie Policy</Link><Link to="/terms-conditions">Accessibility</Link></div></div>
+      <nav className="rice-footer-links" aria-label="Footer">
+        {Object.entries(RICE_FOOTER_LINKS).map(([heading, links]) => (
+          <div key={heading}>
+            <span>{heading}</span>
+            {links.map(({ href, label }) => (
+              <a key={href} href={href.startsWith("#") ? `/${href}` : href}>{label}</a>
+            ))}
+          </div>
+        ))}
+      </nav>
     </div>
   </footer>;
 }

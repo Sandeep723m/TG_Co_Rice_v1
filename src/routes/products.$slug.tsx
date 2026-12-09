@@ -1,7 +1,13 @@
-import { createFileRoute } from "@tanstack/react-router";
+import { createFileRoute, notFound } from "@tanstack/react-router";
 import { ProductDetail } from "../components/storefront";
+import { getProduct } from "../lib/products";
 
-export const Route = createFileRoute("/products/$slug")({ component: ProductPage });
+export const Route = createFileRoute("/products/$slug")({
+  loader: ({ params }) => {
+    if (!getProduct(params.slug)) throw notFound();
+  },
+  component: ProductPage,
+});
 
 function ProductPage() {
   const { slug } = Route.useParams();
