@@ -1345,8 +1345,8 @@ function ImportedSectionFeaturesSection() {
                 <ul className="oi-gi-bars" aria-label="Published glycemic index values">
                   {[
                     { name: "RNR 15048", gi: 51.0 },
-                    { name: "Sona Masoori", gi: 72.0 },
                     { name: "Ponni", gi: 70.2 },
+                    { name: "Sona Masoori", gi: 72.0 },
                   ].map(({ name, gi }) => (
                     <li key={name}>
                       <div className="oi-gi-bar-label">
