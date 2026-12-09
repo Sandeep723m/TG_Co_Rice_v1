@@ -1,8 +1,8 @@
 import { ArrowLeft, ArrowRight, ChevronRight, Menu, X } from "lucide-react";
-import timelinePrepare from "../assets/timeline/prepare.jpg";
+import timelinePrepare from "../assets/Pasted 2026-12-09 at 9.08.49 AM.png";
 import timelinePlant from "../assets/timeline/plant.jpg";
 import timelineGrow from "../assets/Pasted 2026-12-09 at 9.09.00 AM.png";
-import timelineHarvest from "../assets/Pasted 2026-12-09 at 9.08.49 AM.png";
+import timelineHarvest from "../assets/harvest.mp4";
 import timelineMill from "../assets/timeline/mill.jpg";
 import timelinePack from "../assets/timeline/pack.jpg";
 import riceFarmerLogo from "../assets/Curved Rice Stalk Silhouette.png";
@@ -35,13 +35,12 @@ import testimonialGrower from "../assets/testimonials/rice-grower.jpg";
 import testimonialPortraitOne from "../assets/testimonials/portrait-one.jpg";
 import testimonialPortraitTwo from "../assets/testimonials/portrait-two.jpg";
 import testimonialPortraitThree from "../assets/testimonials/portrait-three.jpg";
-import benefitTasteImage from "../assets/benefits/taste.jpg";
-import benefitPurityImage from "../assets/benefits/purity.jpg";
-import benefitDigestionImage from "../assets/benefits/digestion.jpg";
-import benefitNutritionImage from "../assets/benefits/nutrition.jpg";
-import benefitVersatilityImage from "../assets/benefits/versatility.jpg";
-import benefitOriginImage from "../assets/benefits/origin.jpg";
-import type { CSSProperties, KeyboardEvent } from "react";
+import harvestReadyPaddy from "../assets/timeline/harvest.jpg";
+import southIndianHomeMeal from "../assets/benefits/south-indian-home-meal.jpg";
+import cookedRiceBowl from "../assets/benefits/cooked-rice-bowl.jpg";
+import teluguBananaLeafMeal from "../assets/benefits/telugu-banana-leaf-meal.jpg";
+import pulihoraPreparation from "../assets/benefits/pulihora-preparation.jpg";
+import type { CSSProperties, KeyboardEvent, PointerEvent as ReactPointerEvent } from "react";
 import { useEffect, useRef, useState } from "react";
 import { createFileRoute, Link } from "@tanstack/react-router";
 import capturedCSS from "../styles/pages/index.css?raw";
@@ -81,14 +80,14 @@ export function Index({ version = 1 }: { version?: 1 | 2 }) {
             <HeroSection version={version} />
             <HeroSection version={version} archived />
             <RiceQualitiesSection />
-            <ImportedSectionBenefitsSection />
-            <RiceProductionTimeline />
-            <ProductShelf />
-            {version === 2 ? <RiceDifferenceSection /> : <ImportedSectionFeaturedSection />}
             <div className="oi-premium-benefits">
               <ImportedSectionAllInOneSection />
               <ImportedSectionBenefits />
             </div>
+            <ImportedSectionBenefitsSection />
+            <RiceProductionTimeline />
+            <ProductShelf />
+            {version === 2 ? <RiceDifferenceSection /> : <ImportedSectionFeaturedSection />}
             <ImportedSectionFeaturesSection />
             <ImportedSectionIntroduceSection />
             <ImportedSectionBuySection />
@@ -270,7 +269,7 @@ function ImportedDivOfferNav({ version }: { version: 1 | 2 }) {
                   </div>
                   <div className="framer-ctjm30" style={{ transform: "none", opacity: "1" }} data-framer-component-type="RichTextContainer">
                     <p className="framer-text framer-styles-preset-wqeyn7" style={{ "--framer-text-alignment": "left" } as CSSProperties} dir="auto">
-                      <a className="framer-text framer-styles-preset-1j73cr7" href="/#effects-timeline">Benefits</a>
+                      <a className="framer-text framer-styles-preset-1j73cr7" href="/#effects-timeline">Rice Story</a>
                     </p>
                   </div>
                   <div className="framer-1w09rdh" style={{ transform: "none", opacity: "1" }} data-framer-component-type="RichTextContainer">
@@ -445,7 +444,8 @@ function ImportedDivOfferNav2({ version }: { version: 1 | 2 }) {
             </div>
             <div className="oi-mobile-menu" id="oi-mobile-menu" hidden={!menuOpen}>
               <a href="#products" onClick={closeMenu}>Rice Varieties</a>
-              <a href="#effects-timeline" onClick={closeMenu}>Rice Benefits</a>
+              <a href="#benefits" onClick={closeMenu}>Rice Benefits</a>
+              <a href="#effects-timeline" onClick={closeMenu}>Rice Story</a>
               <a href="#timeline" onClick={closeMenu}>From Paddy Field to Rice Bag</a>
               <a href="#faq" onClick={closeMenu}>FAQ</a>
               <Link to="/track-order" onClick={closeMenu}>Track Order</Link>
@@ -615,6 +615,21 @@ function ImportedDivDesktop2() {
   );
 }
 
+const RICE_BENEFIT_CARDS = [
+  { title: "Taste", description: "A delicate flavour that pairs well with dal and curries.", image: southIndianHomeMeal, alt: "A home-cooked South Indian meal of rice, curry and vegetables" },
+  { title: "Grain Quality", description: "Telangana Sona is known for its short, slender grains.", image: harvestReadyPaddy, alt: "Close-up of golden rice grains on the stalk before harvest" },
+  { title: "Texture", description: "Fine grains with a light texture when cooked.", image: cookedRiceBowl, alt: "A steel bowl filled with distinct cooked rice grains" },
+  { title: "Nutrition", description: "Pair rice with lentils and vegetables for an everyday meal.", image: teluguBananaLeafMeal, alt: "A Telugu banana-leaf meal with rice and vegetable sides", position: "62% center" },
+  { title: "Versatility", description: "Serve it plain for everyday meals or prepare a festive pulihora.", image: pulihoraPreparation, alt: "A cook preparing a large batch of pulihora outdoors", position: "58% center" },
+];
+
+const RICE_BENEFIT_PHOTO_CREDITS = [
+  { photographer: "ManasaRao", file: "A_traditional_south_Indian_home_cooked_meal.jpg" },
+  { photographer: "Rashid Jorvee", file: "Boiled-Rice.jpg" },
+  { photographer: "SireeshaADN", file: "Authentic_Telugu.jpg" },
+  { photographer: "Korikana jagadeesh", file: "Andhra_Pulihora.jpg" },
+];
+
 function ImportedSectionBenefitsSection() {
   return (
     <section className="framer-11iqdm2 items-center flex-none flex-col flex-nowrap place-content-center [overflow:var(--overflow-clip-fallback,clip)] [scroll-margin-top:60px]" id="benefits">
@@ -632,122 +647,28 @@ function ImportedSectionBenefitsSection() {
       </div>
       <div className="oi-benefits-track" id="rice-benefits-track" role="region" aria-label="Rice benefits carousel" draggable={false}>
         <ul className="oi-benefits-cards">
-          <li className="[flex-grow:0] [flex-shrink:0]" style={{ position: "relative", height: "fit-content", width: "fit-content" }} aria-hidden="false" aria-posinset={1} aria-setsize={6}>
-            <div className="framer-130c739-container flex-none">
-              <div className="framer-p3k4s framer-FaBO9 framer-qhMV1 framer-1hrjdua items-start flex-col flex-nowrap content-start justify-center [overflow:visible] [opacity:1]" style={{ width: "100%" }}>
-                <div className="framer-wffgw6 aspect-[0.8/1] flex-none [overflow:visible] [opacity:1]" style={{ borderRadius: "15px" }}>
-                  <div className="[corner-shape:inherit]" style={{ position: "absolute", borderRadius: "inherit", inset: "0px" } as CSSProperties}>
-                    <img className="[corner-shape:inherit] [object-position:center_center] object-cover" style={{ display: "block", width: "100%", height: "100%", borderRadius: "inherit" } as CSSProperties} loading="lazy" decoding="async" width="640" height="800" src={benefitTasteImage} alt="A village elder enjoying cream rice and curry in a Telangana courtyard" />
-                  </div>
-                </div>
-                <div className="framer-r7o4di items-start flex-none flex-col flex-nowrap content-start justify-center select-none [overflow:var(--overflow-clip-fallback,clip)] [opacity:1]">
-                  <div className="framer-aszvkf select-none [z-index:2] [opacity:1]" style={{ "--framer-link-text-color": "rgb(0, 153, 255)", "--framer-link-text-decoration": "underline", transform: "none" } as CSSProperties} data-framer-component-type="RichTextContainer">
-                    <p className="framer-text framer-styles-preset-sqgpjx" dir="auto">Taste</p>
-                  </div>
-                  <div className="framer-128hqs1 select-none [z-index:2] [opacity:1]" style={{ "--extracted-r6o4lv": "var(--token-52e79835-e8e9-4a84-ae4b-bf400f45d0cf, rgba(0, 0, 0, 0.7))", "--framer-link-text-color": "rgb(0, 153, 255)", "--framer-link-text-decoration": "underline", transform: "none" } as CSSProperties} data-framer-component-type="RichTextContainer">
-                    <p className="framer-text framer-styles-preset-1gnmur6" style={{ "--framer-text-color": "var(--extracted-r6o4lv, var(--token-52e79835-e8e9-4a84-ae4b-bf400f45d0cf, rgba(0, 0, 0, 0.7)))" } as CSSProperties} dir="auto">Rich, authentic flavour.</p>
-                  </div>
-                </div>
-              </div>
-            </div>
-          </li>
-          <li className="[flex-grow:0] [flex-shrink:0]" style={{ position: "relative", height: "fit-content", width: "fit-content", transform: "none" }} aria-hidden="false" aria-posinset={2} aria-setsize={6}>
-            <div className="framer-q3p4m4-container flex-none select-none">
-              <div className="framer-p3k4s framer-FaBO9 framer-qhMV1 framer-1hrjdua items-start flex-col flex-nowrap content-start justify-center [overflow:visible] [opacity:1]" style={{ width: "100%" }}>
-                <div className="framer-wffgw6 aspect-[0.8/1] flex-none [overflow:visible] [opacity:1]" style={{ borderRadius: "15px" }}>
-                  <div className="[corner-shape:inherit]" style={{ position: "absolute", borderRadius: "inherit", inset: "0px" } as CSSProperties}>
-                    <img className="[corner-shape:inherit] [object-position:center_center] object-cover" style={{ display: "block", width: "100%", height: "100%", borderRadius: "inherit" } as CSSProperties} loading="lazy" decoding="async" width="640" height="800" src={benefitPurityImage} alt="A Telangana farmer winnowing grains in a woven bamboo tray" />
-                  </div>
-                </div>
-                <div className="framer-r7o4di items-start flex-none flex-col flex-nowrap content-start justify-center select-none [overflow:var(--overflow-clip-fallback,clip)] [opacity:1]">
-                  <div className="framer-aszvkf select-none [z-index:2] [opacity:1]" style={{ "--framer-link-text-color": "rgb(0, 153, 255)", "--framer-link-text-decoration": "underline", transform: "none" } as CSSProperties} data-framer-component-type="RichTextContainer">
-                    <p className="framer-text framer-styles-preset-sqgpjx" dir="auto">Purity</p>
-                  </div>
-                  <div className="framer-128hqs1 select-none [z-index:2] [opacity:1]" style={{ "--extracted-r6o4lv": "var(--token-52e79835-e8e9-4a84-ae4b-bf400f45d0cf, rgba(0, 0, 0, 0.7))", "--framer-link-text-color": "rgb(0, 153, 255)", "--framer-link-text-decoration": "underline", transform: "none" } as CSSProperties} data-framer-component-type="RichTextContainer">
-                    <p className="framer-text framer-styles-preset-1gnmur6" style={{ "--framer-text-color": "var(--extracted-r6o4lv, var(--token-52e79835-e8e9-4a84-ae4b-bf400f45d0cf, rgba(0, 0, 0, 0.7)))" } as CSSProperties} dir="auto">Grown without chemicals.</p>
-                  </div>
-                </div>
-              </div>
-            </div>
-          </li>
-          <li className="[flex-grow:0] [flex-shrink:0]" style={{ position: "relative", height: "fit-content", width: "fit-content", transform: "none" }} aria-hidden="false" aria-posinset={3} aria-setsize={6}>
-            <div className="framer-1r33018-container flex-none">
-              <div className="framer-p3k4s framer-FaBO9 framer-qhMV1 framer-1hrjdua items-start flex-col flex-nowrap content-start justify-center [overflow:visible] [opacity:1]" style={{ width: "100%" }}>
-                <div className="framer-wffgw6 aspect-[0.8/1] flex-none [overflow:visible] [opacity:1]" style={{ borderRadius: "15px" }}>
-                  <div className="[corner-shape:inherit]" style={{ position: "absolute", borderRadius: "inherit", inset: "0px" } as CSSProperties}>
-                    <img className="[corner-shape:inherit] [object-position:center_center] object-cover" style={{ display: "block", width: "100%", height: "100%", borderRadius: "inherit" } as CSSProperties} loading="lazy" decoding="async" width="640" height="800" src={benefitDigestionImage} alt="A woman serving soft-cooked cream rice in a brass bowl" />
-                  </div>
-                </div>
-                <div className="framer-r7o4di items-start flex-none flex-col flex-nowrap content-start justify-center select-none [overflow:var(--overflow-clip-fallback,clip)] [opacity:1]">
-                  <div className="framer-aszvkf select-none [z-index:2] [opacity:1]" style={{ "--framer-link-text-color": "rgb(0, 153, 255)", "--framer-link-text-decoration": "underline", transform: "none" } as CSSProperties} data-framer-component-type="RichTextContainer">
-                    <p className="framer-text framer-styles-preset-sqgpjx" dir="auto">Digestion</p>
-                  </div>
-                  <div className="framer-128hqs1 select-none [z-index:2] [opacity:1]" style={{ "--extracted-r6o4lv": "var(--token-52e79835-e8e9-4a84-ae4b-bf400f45d0cf, rgba(0, 0, 0, 0.7))", "--framer-link-text-color": "rgb(0, 153, 255)", "--framer-link-text-decoration": "underline", transform: "none" } as CSSProperties} data-framer-component-type="RichTextContainer">
-                    <p className="framer-text framer-styles-preset-1gnmur6" style={{ "--framer-text-color": "var(--extracted-r6o4lv, var(--token-52e79835-e8e9-4a84-ae4b-bf400f45d0cf, rgba(0, 0, 0, 0.7)))" } as CSSProperties} dir="auto">Light and easy to digest.</p>
-                  </div>
-                </div>
-              </div>
-            </div>
-          </li>
-          <li className="[flex-grow:0] [flex-shrink:0]" style={{ position: "relative", height: "fit-content", width: "fit-content", transform: "none" }} aria-hidden="false" aria-posinset={4} aria-setsize={6}>
-            <div className="framer-1nnres9-container flex-none">
-              <div className="framer-p3k4s framer-FaBO9 framer-qhMV1 framer-1hrjdua items-start flex-col flex-nowrap content-start justify-center [overflow:visible] [opacity:1]" style={{ width: "100%" }}>
-                <div className="framer-wffgw6 aspect-[0.8/1] flex-none [overflow:visible] [opacity:1]" style={{ borderRadius: "15px" }}>
-                  <div className="[corner-shape:inherit]" style={{ position: "absolute", borderRadius: "inherit", inset: "0px" } as CSSProperties}>
-                    <img className="[corner-shape:inherit] [object-position:center_center] object-cover" style={{ display: "block", width: "100%", height: "100%", borderRadius: "inherit" } as CSSProperties} loading="lazy" decoding="async" width="640" height="800" src={benefitNutritionImage} alt="A village family sharing rice, dal, greens, and vegetables" />
-                  </div>
-                </div>
-                <div className="framer-r7o4di items-start flex-none flex-col flex-nowrap content-start justify-center select-none [overflow:var(--overflow-clip-fallback,clip)] [opacity:1]">
-                  <div className="framer-aszvkf select-none [z-index:2] [opacity:1]" style={{ "--framer-link-text-color": "rgb(0, 153, 255)", "--framer-link-text-decoration": "underline", transform: "none" } as CSSProperties} data-framer-component-type="RichTextContainer">
-                    <p className="framer-text framer-styles-preset-sqgpjx" dir="auto">Nutrition</p>
-                  </div>
-                  <div className="framer-128hqs1 select-none [z-index:2] [opacity:1]" style={{ "--extracted-r6o4lv": "var(--token-52e79835-e8e9-4a84-ae4b-bf400f45d0cf, rgba(0, 0, 0, 0.7))", "--framer-link-text-color": "rgb(0, 153, 255)", "--framer-link-text-decoration": "underline", transform: "none" } as CSSProperties} data-framer-component-type="RichTextContainer">
-                    <p className="framer-text framer-styles-preset-1gnmur6" style={{ "--framer-text-color": "var(--extracted-r6o4lv, var(--token-52e79835-e8e9-4a84-ae4b-bf400f45d0cf, rgba(0, 0, 0, 0.7)))" } as CSSProperties} dir="auto">Sustained, natural energy.</p>
-                  </div>
-                </div>
-              </div>
-            </div>
-          </li>
-          <li className="[flex-grow:0] [flex-shrink:0]" style={{ position: "relative", height: "fit-content", width: "fit-content", transform: "none" }} aria-hidden="false" aria-posinset={5} aria-setsize={6}>
-            <div className="framer-1smj48p-container flex-none">
-              <div className="framer-p3k4s framer-FaBO9 framer-qhMV1 framer-1hrjdua items-start flex-col flex-nowrap content-start justify-center [overflow:visible] [opacity:1]" style={{ width: "100%" }}>
-                <div className="framer-wffgw6 aspect-[0.8/1] flex-none [overflow:visible] [opacity:1]" style={{ borderRadius: "15px" }}>
-                  <div className="[corner-shape:inherit]" style={{ position: "absolute", borderRadius: "inherit", inset: "0px" } as CSSProperties}>
-                    <img className="[corner-shape:inherit] [object-position:center_center] object-cover" style={{ display: "block", width: "100%", height: "100%", borderRadius: "inherit" } as CSSProperties} loading="lazy" decoding="async" width="640" height="800" src={benefitVersatilityImage} alt="Two women sharing plain rice, lemon rice, and payasam at a village feast" />
-                  </div>
-                </div>
-                <div className="framer-r7o4di items-start flex-none flex-col flex-nowrap content-start justify-center select-none [overflow:var(--overflow-clip-fallback,clip)] [opacity:1]">
-                  <div className="framer-aszvkf select-none [z-index:2] [opacity:1]" style={{ "--framer-link-text-color": "rgb(0, 153, 255)", "--framer-link-text-decoration": "underline", transform: "none" } as CSSProperties} data-framer-component-type="RichTextContainer">
-                    <p className="framer-text framer-styles-preset-sqgpjx" dir="auto">Versatility </p>
-                  </div>
-                  <div className="framer-128hqs1 select-none [z-index:2] [opacity:1]" style={{ "--extracted-r6o4lv": "var(--token-52e79835-e8e9-4a84-ae4b-bf400f45d0cf, rgba(0, 0, 0, 0.7))", "--framer-link-text-color": "rgb(0, 153, 255)", "--framer-link-text-decoration": "underline", transform: "none" } as CSSProperties} data-framer-component-type="RichTextContainer">
-                    <p className="framer-text framer-styles-preset-1gnmur6" style={{ "--framer-text-color": "var(--extracted-r6o4lv, var(--token-52e79835-e8e9-4a84-ae4b-bf400f45d0cf, rgba(0, 0, 0, 0.7)))" } as CSSProperties} dir="auto">Everyday to festive meals.</p>
-                  </div>
-                </div>
-              </div>
-            </div>
-          </li>
-          <li className="[flex-grow:0] [flex-shrink:0]" style={{ position: "relative", height: "fit-content", width: "fit-content", transform: "none" }} aria-hidden="false" aria-posinset={6} aria-setsize={6}>
-            <div className="framer-1smj48p-container flex-none">
-              <div className="framer-p3k4s framer-FaBO9 framer-qhMV1 framer-1hrjdua items-start flex-col flex-nowrap content-start justify-center [overflow:visible] [opacity:1]" style={{ width: "100%" }}>
-                <div className="framer-wffgw6 aspect-[0.8/1] flex-none [overflow:visible] [opacity:1]" style={{ borderRadius: "15px" }}>
-                  <div className="[corner-shape:inherit]" style={{ position: "absolute", borderRadius: "inherit", inset: "0px" } as CSSProperties}>
-                    <img className="[corner-shape:inherit] [object-position:center_center] object-cover" style={{ display: "block", width: "100%", height: "100%", borderRadius: "inherit" } as CSSProperties} loading="lazy" decoding="async" width="640" height="800" src={benefitOriginImage} alt="A Telangana village elder and farmers examining a ripe rice stalk" />
-                  </div>
-                </div>
-                <div className="framer-r7o4di items-start flex-none flex-col flex-nowrap content-start justify-center select-none [overflow:var(--overflow-clip-fallback,clip)] [opacity:1]">
-                  <div className="framer-aszvkf select-none [z-index:2] [opacity:1]" style={{ "--framer-link-text-color": "rgb(0, 153, 255)", "--framer-link-text-decoration": "underline", transform: "none" } as CSSProperties} data-framer-component-type="RichTextContainer">
-                    <p className="framer-text framer-styles-preset-sqgpjx" dir="auto">Origin </p>
-                  </div>
-                  <div className="framer-128hqs1 select-none [z-index:2] [opacity:1]" style={{ "--extracted-r6o4lv": "var(--token-52e79835-e8e9-4a84-ae4b-bf400f45d0cf, rgba(0, 0, 0, 0.7))", "--framer-link-text-color": "rgb(0, 153, 255)", "--framer-link-text-decoration": "underline", transform: "none" } as CSSProperties} data-framer-component-type="RichTextContainer">
-                    <p className="framer-text framer-styles-preset-1gnmur6" style={{ "--framer-text-color": "var(--extracted-r6o4lv, var(--token-52e79835-e8e9-4a84-ae4b-bf400f45d0cf, rgba(0, 0, 0, 0.7)))" } as CSSProperties} dir="auto">From trusted farmers.</p>
-                  </div>
-                </div>
-              </div>
-            </div>
-          </li>
+          {RICE_BENEFIT_CARDS.map(({ title, description, image, alt, position }) => (
+            <li className="oi-benefits-card" key={title}>
+              <img src={image} alt={alt} style={{ objectPosition: position }} loading="lazy" decoding="async" width={400} height={500} />
+              <p className="framer-text framer-styles-preset-sqgpjx">{title}</p>
+              <p className="framer-text framer-styles-preset-1gnmur6">{description}</p>
+            </li>
+          ))}
         </ul>
       </div>
+      <details className="oi-benefits-photo-credits">
+        <summary>Photo credits</summary>
+        <ul>
+          {RICE_BENEFIT_PHOTO_CREDITS.map(({ photographer, file }) => (
+            <li key={file}>
+              <a href={`https://commons.wikimedia.org/wiki/File:${file}`}>{photographer}</a>
+              {" · "}
+              <a href="https://creativecommons.org/licenses/by-sa/4.0/">CC BY-SA 4.0</a>
+            </li>
+          ))}
+          <li>Wikimedia Commons photos resized and cropped for display.</li>
+        </ul>
+      </details>
     </section>
   );
 }
@@ -758,7 +679,7 @@ const RICE_PRODUCTION_STAGES = [
     title: "Prepare the paddy",
     description: "Farmers select seed for the season and level the paddy so water can spread evenly. Seeds germinate in a nursery before they are ready to transplant.",
     image: timelinePrepare,
-    alt: "Leveled, flooded paddy ready for planting",
+    alt: "A flooded paddy reflecting a cloud-filled sky before planting",
   },
   {
     label: "Plant",
@@ -778,8 +699,7 @@ const RICE_PRODUCTION_STAGES = [
     label: "Harvest",
     title: "Harvest and dry the paddy",
     description: "Once the grains mature, farmers cut the crop and thresh it to separate the paddy from the stalks. Drying prepares the grain for storage and milling.",
-    image: timelineHarvest,
-    alt: "A flooded paddy reflecting a cloud-filled sky",
+    video: timelineHarvest,
   },
   {
     label: "Mill",
@@ -796,6 +716,54 @@ const RICE_PRODUCTION_STAGES = [
     alt: "Worker weighing rice beside sealed red Sona Masoori bags",
   },
 ];
+
+function TimelineVideo({ src, title }: { src: string; title: string }) {
+  const videoRef = useRef<HTMLVideoElement>(null);
+  const [hovered, setHovered] = useState(false);
+  const [focused, setFocused] = useState(false);
+  const [tapped, setTapped] = useState(false);
+
+  useEffect(() => {
+    const video = videoRef.current;
+    if (video && !window.matchMedia("(prefers-reduced-motion: reduce)").matches) {
+      void video.play().catch(() => {});
+    }
+  }, []);
+
+  return (
+    <div
+      className="oi-rice-timeline-video"
+      role="group"
+      aria-label={title}
+      tabIndex={0}
+      onPointerEnter={(event) => setHovered(event.pointerType !== "touch")}
+      onPointerLeave={() => setHovered(false)}
+      onPointerDown={(event) => {
+        if (event.pointerType === "touch") setTapped(true);
+      }}
+      onFocus={() => setFocused(true)}
+      onBlur={(event) => {
+        if (!event.currentTarget.contains(event.relatedTarget)) {
+          setFocused(false);
+          setTapped(false);
+        }
+      }}
+    >
+      <video
+        ref={videoRef}
+        src={src}
+        poster={harvestReadyPaddy}
+        muted
+        playsInline
+        controls={hovered || focused || tapped}
+        preload="metadata"
+        aria-label={title}
+        width={640}
+        height={400}
+      />
+    </div>
+  );
+}
 
 function RiceProductionTimeline() {
   const [active, setActive] = useState(0);
@@ -823,7 +791,11 @@ function RiceProductionTimeline() {
         <h2 className="framer-text framer-styles-preset-1r1gjyr" id="rice-timeline-title">From Paddy Field to Rice Bag</h2>
         <div className="oi-rice-timeline-panel">
           <div className="oi-rice-timeline-stage">
-            <img key={stage.label} src={stage.image} alt={stage.alt} loading="lazy" decoding="async" width={640} height={400} />
+            {stage.video ? (
+              <TimelineVideo key={stage.label} src={stage.video} title={stage.title} />
+            ) : (
+              <img key={stage.label} src={stage.image} alt={stage.alt} loading="lazy" decoding="async" width={640} height={400} />
+            )}
             <div className="oi-rice-timeline-content">
               <div className="oi-rice-timeline-copy" aria-live="polite" aria-atomic="true">
                 <span className="oi-rice-timeline-tag">Stage {active + 1} of {stageCount}</span>
@@ -886,7 +858,7 @@ function ImportedSectionBenefits() {
       <div className="framer-1f6t18j items-center max-w-[1200px] place-content-center [overflow:visible]">
         <div className="framer-itfamb items-center place-content-center [overflow:visible]">
           <div className="framer-11j4rjb [z-index:2]" style={{ transform: "none" }} data-framer-component-type="RichTextContainer">
-            <h2 className="framer-text framer-styles-preset-1r1gjyr" style={{ "--framer-text-alignment": "left" } as CSSProperties} dir="auto">Benefits of Telangana Sona Rice</h2>
+            <h2 className="framer-text framer-styles-preset-1r1gjyr" style={{ "--framer-text-alignment": "left" } as CSSProperties} dir="auto">The Story of Telangana Sona</h2>
           </div>
           <div className="framer-1lu14r1 items-center flex-none flex-row flex-nowrap max-w-[500px] min-h-[366px] place-content-center [overflow:visible]">
             <div className="ssr-variant">
@@ -926,25 +898,23 @@ function ImportedSectionBenefits() {
             </div>
           </div>
           <div ref={benefitsRef} className="framer-vytk4 items-center flex-[1_0_0px] flex-col flex-nowrap place-content-center [overflow:visible]">
-            <div className="framer-11rqlki items-start flex-none flex-col flex-nowrap max-w-[500px] content-start justify-center [overflow:var(--overflow-clip-fallback,clip)] will-change-transform [opacity:1]" style={{ transform: "none" }}>
-              <div className="framer-go1tw items-center flex-none flex-row flex-nowrap place-content-center [overflow:var(--overflow-clip-fallback,clip)] [will-change:var(--framer-will-change-override,transform)]">
-                <div className="framer-rnpktu" style={{ transform: "none" }} data-framer-component-type="RichTextContainer">
-                  <p className="framer-text framer-styles-preset-wqeyn7" style={{ "--framer-text-color": "var(--token-a4a59c3d-74c9-4b4f-8436-40db24906b27, rgb(0, 139, 252))" } as CSSProperties} dir="auto">Benefit 1</p>
+            <div className="framer-9x75jg items-start flex-none flex-col flex-nowrap max-w-[500px] content-start justify-center [overflow:var(--overflow-clip-fallback,clip)] will-change-transform [opacity:1]" style={{ transform: "none" }}>
+              <div className="framer-3ooxhw items-center flex-none flex-row flex-nowrap place-content-center [overflow:var(--overflow-clip-fallback,clip)] [will-change:var(--framer-will-change-override,transform)]">
+                <div className="framer-1fbwfha" style={{ transform: "none" }} data-framer-component-type="RichTextContainer">
+                  <p className="framer-text framer-styles-preset-wqeyn7" style={{ "--framer-text-color": "var(--token-a4a59c3d-74c9-4b4f-8436-40db24906b27, rgb(0, 139, 252))" } as CSSProperties} dir="auto">Origins</p>
                 </div>
               </div>
-              <div className="framer-vnm1cz items-center flex-none flex-col flex-nowrap place-content-center [overflow:var(--overflow-clip-fallback,clip)]">
-                <div className="framer-11ln0ht [z-index:2]" style={{ transform: "none" }} data-framer-component-type="RichTextContainer">
-                  <h5 className="framer-text framer-styles-preset-1wglooe" dir="auto">Low-GI Rice</h5>
-                </div>
-                <div className="framer-1ffk76b [z-index:2]" style={{ transform: "none" }} data-framer-component-type="RichTextContainer">
-                  <p className="framer-text framer-styles-preset-1gnmur6" style={{ "--framer-text-alignment": "left" } as CSSProperties} dir="auto">Research places Telangana Sona’s glycemic index at about 51, within the low-GI range.</p>
-                </div>
+              <div className="framer-1d4b02u [z-index:2]" style={{ transform: "none" }} data-framer-component-type="RichTextContainer">
+                <h5 className="framer-text framer-styles-preset-1wglooe" dir="auto">Developed in Telangana</h5>
+              </div>
+              <div className="framer-1ip9n0a [z-index:2]" style={{ transform: "none" }} data-framer-component-type="RichTextContainer">
+                <p className="framer-text framer-styles-preset-1gnmur6" style={{ "--framer-text-alignment": "left" } as CSSProperties} dir="auto">Researchers at Professor Jayashankar Telangana State Agricultural University in Hyderabad began breeding the variety in 2006. Telangana released it in 2015 and officially notified it for cultivation in 2016.</p>
               </div>
             </div>
             <div className="framer-2ceimn items-start flex-none flex-col flex-nowrap max-w-[500px] content-start justify-center [overflow:var(--overflow-clip-fallback,clip)] will-change-transform [opacity:1]" style={{ transform: "none" }}>
               <div className="framer-z2bdxt items-center flex-none flex-row flex-nowrap place-content-center [overflow:var(--overflow-clip-fallback,clip)] [will-change:var(--framer-will-change-override,transform)]">
                 <div className="framer-j2p0ry" style={{ transform: "none" }} data-framer-component-type="RichTextContainer">
-                  <p className="framer-text framer-styles-preset-wqeyn7" style={{ "--framer-text-color": "var(--token-a4a59c3d-74c9-4b4f-8436-40db24906b27, rgb(0, 139, 252))" } as CSSProperties} dir="auto">Benefit 2</p>
+                  <p className="framer-text framer-styles-preset-wqeyn7" style={{ "--framer-text-color": "var(--token-a4a59c3d-74c9-4b4f-8436-40db24906b27, rgb(0, 139, 252))" } as CSSProperties} dir="auto">The Variety</p>
                 </div>
               </div>
               <div className="framer-12ud1d9 [z-index:2]" style={{ transform: "none" }} data-framer-component-type="RichTextContainer">
@@ -954,23 +924,25 @@ function ImportedSectionBenefits() {
                 <p className="framer-text framer-styles-preset-1gnmur6" style={{ "--framer-text-alignment": "left" } as CSSProperties} dir="auto">Also known as Telangana Sona, this variety is prized for its short, slender grains and cooking quality.</p>
               </div>
             </div>
-            <div className="framer-9x75jg items-start flex-none flex-col flex-nowrap max-w-[500px] content-start justify-center [overflow:var(--overflow-clip-fallback,clip)] will-change-transform [opacity:1]" style={{ transform: "none" }}>
-              <div className="framer-3ooxhw items-center flex-none flex-row flex-nowrap place-content-center [overflow:var(--overflow-clip-fallback,clip)] [will-change:var(--framer-will-change-override,transform)]">
-                <div className="framer-1fbwfha" style={{ transform: "none" }} data-framer-component-type="RichTextContainer">
-                  <p className="framer-text framer-styles-preset-wqeyn7" style={{ "--framer-text-color": "var(--token-a4a59c3d-74c9-4b4f-8436-40db24906b27, rgb(0, 139, 252))" } as CSSProperties} dir="auto">Benefit 3</p>
+            <div className="framer-11rqlki items-start flex-none flex-col flex-nowrap max-w-[500px] content-start justify-center [overflow:var(--overflow-clip-fallback,clip)] will-change-transform [opacity:1]" style={{ transform: "none" }}>
+              <div className="framer-go1tw items-center flex-none flex-row flex-nowrap place-content-center [overflow:var(--overflow-clip-fallback,clip)] [will-change:var(--framer-will-change-override,transform)]">
+                <div className="framer-rnpktu" style={{ transform: "none" }} data-framer-component-type="RichTextContainer">
+                  <p className="framer-text framer-styles-preset-wqeyn7" style={{ "--framer-text-color": "var(--token-a4a59c3d-74c9-4b4f-8436-40db24906b27, rgb(0, 139, 252))" } as CSSProperties} dir="auto">The Research</p>
                 </div>
               </div>
-              <div className="framer-1d4b02u [z-index:2]" style={{ transform: "none" }} data-framer-component-type="RichTextContainer">
-                <h5 className="framer-text framer-styles-preset-1wglooe" dir="auto">Developed in Telangana</h5>
-              </div>
-              <div className="framer-1ip9n0a [z-index:2]" style={{ transform: "none" }} data-framer-component-type="RichTextContainer">
-                <p className="framer-text framer-styles-preset-1gnmur6" style={{ "--framer-text-alignment": "left" } as CSSProperties} dir="auto">Researchers at Professor Jayashankar Telangana State Agricultural University developed this fine-grain variety in Hyderabad.</p>
+              <div className="framer-vnm1cz items-center flex-none flex-col flex-nowrap place-content-center [overflow:var(--overflow-clip-fallback,clip)]">
+                <div className="framer-11ln0ht [z-index:2]" style={{ transform: "none" }} data-framer-component-type="RichTextContainer">
+                  <h5 className="framer-text framer-styles-preset-1wglooe" dir="auto">Low-GI Rice</h5>
+                </div>
+                <div className="framer-1ffk76b [z-index:2]" style={{ transform: "none" }} data-framer-component-type="RichTextContainer">
+                  <p className="framer-text framer-styles-preset-1gnmur6" style={{ "--framer-text-alignment": "left" } as CSSProperties} dir="auto">The 2021 Journal of Rice Research paper reports a glycemic index of 51.0 for RNR 15048.</p>
+                </div>
               </div>
             </div>
             <div className="framer-9x75jg items-start flex-none flex-col flex-nowrap max-w-[500px] content-start justify-center [overflow:var(--overflow-clip-fallback,clip)] will-change-transform [opacity:1]" style={{ transform: "none" }}>
               <div className="framer-3ooxhw items-center flex-none flex-row flex-nowrap place-content-center [overflow:var(--overflow-clip-fallback,clip)] [will-change:var(--framer-will-change-override,transform)]">
                 <div className="framer-1fbwfha" style={{ transform: "none" }} data-framer-component-type="RichTextContainer">
-                  <p className="framer-text framer-styles-preset-wqeyn7" style={{ "--framer-text-color": "var(--token-a4a59c3d-74c9-4b4f-8436-40db24906b27, rgb(0, 139, 252))" } as CSSProperties} dir="auto">Benefit 4</p>
+                  <p className="framer-text framer-styles-preset-wqeyn7" style={{ "--framer-text-color": "var(--token-a4a59c3d-74c9-4b4f-8436-40db24906b27, rgb(0, 139, 252))" } as CSSProperties} dir="auto">At the Table</p>
                 </div>
               </div>
               <div className="framer-1d4b02u [z-index:2]" style={{ transform: "none" }} data-framer-component-type="RichTextContainer">
@@ -983,6 +955,22 @@ function ImportedSectionBenefits() {
           </div>
         </div>
       </div>
+      <aside className="oi-rnr-research" id="rnr-research" aria-labelledby="rnr-research-title">
+        <div className="oi-rnr-research-main">
+          <div className="oi-rnr-research-citation">
+            <h3 id="rnr-research-title">Published research</h3>
+            <p><cite>Telangana sona (RNR 15048): a short duration, low glycemic, super fine grain, high yielding rice variety</cite></p>
+            <p className="oi-rnr-research-journal">Y. Chandra Mohan et al. (2021). Journal of Rice Research, 14(2), 56–62.</p>
+          </div>
+          <a className="oi-rnr-research-link" href="https://sarr.co.in/wp-content/uploads/Issue_2_Vol-14_chapter-9.pdf">
+            Read the research (PDF) <ChevronRight size={16} aria-hidden="true" />
+          </a>
+        </div>
+        <div className="oi-rnr-research-notes">
+          <p>© 2021. Copyright remains with the rights holders. Published by the Society for Advancement of Rice Research.</p>
+          <p className="oi-rnr-comparison-source">The GI chart uses glucose as the reference (100). Sona Masoori and Ponni values come from <a href="https://doi.org/10.3109/09637486.2011.615300">Shobana et al.</a> Preparation and study conditions vary.</p>
+        </div>
+      </aside>
     </section>
   );
 }
@@ -1341,7 +1329,7 @@ function ImportedSectionFeaturesSection() {
               <div className="framer-5siw2a items-center flex-none flex-row flex-nowrap place-content-center [overflow:var(--overflow-clip-fallback,clip)] will-change-transform [opacity:1]" style={{ transform: "none" }}>
                 <div className="framer-01Hzu framer-aiwvum aspect-square flex-none" />
                 <div className="framer-1omkqy1 [z-index:2]" style={{ transform: "none" }} data-framer-component-type="RichTextContainer">
-                  <p className="framer-text framer-styles-preset-v37sa" dir="auto">Trusted by families for generations</p>
+                  <p className="framer-text framer-styles-preset-v37sa" dir="auto">Telangana Sona officially notified in 2016</p>
                 </div>
               </div>
             </div>
@@ -1352,50 +1340,24 @@ function ImportedSectionFeaturesSection() {
                 <img className="[corner-shape:inherit] [object-position:center_center] object-cover" style={{ display: "block", width: "100%", height: "100%", borderRadius: "inherit" } as CSSProperties} decoding="auto" width="1086" height="1448" sizes="max((min(100vw - 120px, 1000px) - 60px) / 2, 1px)" src={riceFieldFarmers} alt="Farmers harvesting rice in a Telangana paddy field" />
               </div>
               <div className="framer-hy5xhy flex-none [overflow:var(--overflow-clip-fallback,clip)] [z-index:1]" />
-              <div className={`framer-1yd27yv items-center flex-none flex-col flex-nowrap place-content-center [backdrop-filter:blur(10px)] [overflow:var(--overflow-clip-fallback,clip)] [z-index:1] [@media(max-width:679.98px)]:right-[20px]`} style={{ willChange: "transform" }}>
-                <div className="framer-1wtmbz6 items-center flex-none flex-row flex-nowrap content-center justify-start [overflow:var(--overflow-clip-fallback,clip)]" data-border="true">
-                  <div className="framer-1so6sjr [z-index:2]" style={{ transform: "none" }} data-framer-component-type="RichTextContainer">
-                    <p className="framer-text framer-styles-preset-1gnmur6" style={{ "--framer-text-alignment": "left", "--framer-text-color": "var(--token-4d91f15a-be6f-4c68-8d25-3bf02a07afb6, rgb(255, 255, 255))" } as CSSProperties} dir="auto">Purity You Can Trust</p>
-                  </div>
-                </div>
-                <div className="framer-1ntlmfe items-end flex-none flex-row flex-nowrap content-end justify-center [overflow:visible]">
-                  <div className="framer-dpsvv4 items-center flex-[1_0_0px] flex-col flex-nowrap place-content-center [overflow:visible]">
-                    <div className="framer-uhutkv items-center flex-none flex-col flex-nowrap place-content-center [overflow:var(--overflow-clip-fallback,clip)]">
-                      <div className="framer-1lokozz [z-index:2]" style={{ transform: "none" }} data-framer-component-type="RichTextContainer">
-                        <p className="framer-text framer-styles-preset-wqeyn7" style={{ "--framer-text-alignment": "center", "--framer-text-color": "var(--token-4d91f15a-be6f-4c68-8d25-3bf02a07afb6, rgb(255, 255, 255))" } as CSSProperties} dir="auto">98%</p>
+              <figure className="oi-gi-card" aria-labelledby="rice-gi-chart-title">
+                <figcaption id="rice-gi-chart-title">GI Comparison</figcaption>
+                <ul className="oi-gi-bars" aria-label="Published glycemic index values">
+                  {[
+                    { name: "RNR 15048", gi: 51.0 },
+                    { name: "Sona Masoori", gi: 72.0 },
+                    { name: "Ponni", gi: 70.2 },
+                  ].map(({ name, gi }) => (
+                    <li key={name}>
+                      <div className="oi-gi-bar-label">
+                        <strong>{gi.toFixed(1)}</strong>
+                        <span>{name}</span>
                       </div>
-                      <div className="framer-1iofxhj [z-index:2]" style={{ transform: "none" }} data-framer-component-type="RichTextContainer">
-                        <p className="framer-text framer-styles-preset-wqeyn7" style={{ "--framer-text-alignment": "center", "--framer-text-color": "var(--token-4d91f15a-be6f-4c68-8d25-3bf02a07afb6, rgb(255, 255, 255))" } as CSSProperties} dir="auto">Pure Rice</p>
-                      </div>
-                    </div>
-                    <div className="framer-mo27a flex-none [overflow:visible]">
-                      <div className="framer-11wifk6 flex-none [filter:blur(7px)] [overflow:var(--overflow-clip-fallback,clip)] [right:0px] [z-index:1]" />
-                    </div>
-                  </div>
-                  <div className="framer-1mvoim7 items-center flex-[1_0_0px] flex-col flex-nowrap place-content-center [overflow:var(--overflow-clip-fallback,clip)]">
-                    <div className="framer-y5yima items-center flex-none flex-col flex-nowrap place-content-center [opacity:0.8] [overflow:var(--overflow-clip-fallback,clip)]">
-                      <div className="framer-tzki3t [z-index:2]" style={{ transform: "none" }} data-framer-component-type="RichTextContainer">
-                        <p className="framer-text framer-styles-preset-wqeyn7" style={{ "--framer-text-alignment": "center", "--framer-text-color": "var(--token-f0aff8f4-5f67-4909-bd7e-3e676f6fd40f, rgba(255, 255, 255, 0.8))" } as CSSProperties} dir="auto">2%</p>
-                      </div>
-                      <div className="framer-1gkwz7w [z-index:2]" style={{ transform: "none" }} data-framer-component-type="RichTextContainer">
-                        <p className="framer-text framer-styles-preset-wqeyn7" style={{ "--framer-text-alignment": "center", "--framer-text-color": "var(--token-f0aff8f4-5f67-4909-bd7e-3e676f6fd40f, rgba(255, 255, 255, 0.8))" } as CSSProperties} dir="auto">Broken Grains</p>
-                      </div>
-                    </div>
-                    <div className="framer-12yswj1 flex-none [opacity:0.5] [overflow:var(--overflow-clip-fallback,clip)] [will-change:var(--framer-will-change-override,transform)]" />
-                  </div>
-                  <div className="framer-zugr4t items-center flex-[1_0_0px] flex-col flex-nowrap place-content-center [overflow:var(--overflow-clip-fallback,clip)]">
-                    <div className="framer-1obdd8n items-center flex-none flex-col flex-nowrap place-content-center [opacity:0.6] [overflow:var(--overflow-clip-fallback,clip)]">
-                      <div className="framer-caputb [z-index:2]" style={{ transform: "none" }} data-framer-component-type="RichTextContainer">
-                        <p className="framer-text framer-styles-preset-wqeyn7" style={{ "--framer-text-alignment": "center", "--framer-text-color": "var(--token-f0aff8f4-5f67-4909-bd7e-3e676f6fd40f, rgba(255, 255, 255, 0.8))" } as CSSProperties} dir="auto">&lt;1%</p>
-                      </div>
-                      <div className="framer-sgx5m3 [z-index:2]" style={{ transform: "none" }} data-framer-component-type="RichTextContainer">
-                        <p className="framer-text framer-styles-preset-wqeyn7" style={{ "--framer-text-alignment": "center", "--framer-text-color": "var(--token-f0aff8f4-5f67-4909-bd7e-3e676f6fd40f, rgba(255, 255, 255, 0.8))" } as CSSProperties} dir="auto">Impurities</p>
-                      </div>
-                    </div>
-                    <div className="framer-9tlo9k flex-none [opacity:0.5] [overflow:var(--overflow-clip-fallback,clip)] [will-change:var(--framer-will-change-override,transform)]" />
-                  </div>
-                </div>
-              </div>
+                      <span className="oi-gi-bar" style={{ "--oi-gi-value": gi / 100 } as CSSProperties} aria-hidden="true" />
+                    </li>
+                  ))}
+                </ul>
+              </figure>
             </div>
           </div>
         </div>
@@ -1610,16 +1572,16 @@ function ImportedSectionIntroduceSection() {
       <div className="framer-ipe1eq items-center flex-none flex-col flex-nowrap place-content-center [overflow:visible] [z-index:1] will-change-transform [opacity:1]">
         <div className="framer-1q31ivl items-center flex-none flex-col flex-nowrap place-content-center [overflow:visible]">
           <div className="framer-7xe7aq wrap-break-word [word-break:break-word] [z-index:2]" style={{ transform: "none" }} data-framer-component-type="RichTextContainer">
-            <h2 className="framer-text framer-styles-preset-8hagcl" style={{ "--framer-text-alignment": "center" } as CSSProperties} dir="auto"><span data-fx-word="" className="[opacity:1] will-change-transform" style={{ display: "inline-block", filter: "blur(0px)", transform: "none" } as CSSProperties} data-site-import-responsive="622">Introducing</span> <span data-fx-word="" className="[opacity:1] will-change-transform" style={{ display: "inline-block", filter: "blur(0px)", transform: "none" } as CSSProperties} data-site-import-responsive="623" /></h2>
+            <h2 className="framer-text framer-styles-preset-8hagcl" style={{ "--framer-text-alignment": "center" } as CSSProperties} dir="auto"><span data-fx-word="" className="[opacity:1] will-change-transform" style={{ display: "inline-block", filter: "blur(0px)", transform: "none" } as CSSProperties} data-site-import-responsive="622">The Finest</span> <span data-fx-word="" className="[opacity:1] will-change-transform" style={{ display: "inline-block", filter: "blur(0px)", transform: "none" } as CSSProperties} data-site-import-responsive="623" /></h2>
           </div>
           <div className="framer-1cz438u wrap-break-word [word-break:break-word] [z-index:2]" style={{ transform: "none" }} data-framer-component-type="RichTextContainer">
             <h2 className="framer-text framer-styles-preset-8hagcl" style={{ "--framer-text-alignment": "center" } as CSSProperties} dir="auto">
-              <span data-fx-word="" className="[opacity:1] will-change-transform" style={{ display: "inline-block", filter: "blur(0px)", transform: "none" } as CSSProperties} data-site-import-responsive="626">TG.CO</span>
+              <span data-fx-word="" className="[opacity:1] will-change-transform" style={{ display: "inline-block", filter: "blur(0px)", transform: "none" } as CSSProperties} data-site-import-responsive="626">Grains</span>
             </h2>
           </div>
         </div>
         <div className="framer-6izyhc wrap-break-word [word-break:break-word] [z-index:2]" style={{ transform: "none" }} data-framer-component-type="RichTextContainer">
-          <p className="framer-text framer-styles-preset-w9kn3e" dir="auto"><span data-fx-word="" className="[opacity:1] will-change-transform" style={{ display: "inline-block", filter: "blur(0px)", transform: "none" } as CSSProperties} data-site-import-responsive="629" /> <span data-fx-word="" className="[opacity:1] will-change-transform" style={{ display: "inline-block", filter: "blur(0px)", transform: "none" } as CSSProperties} data-site-import-responsive="630">FINEST RICE</span></p>
+          <p className="framer-text framer-styles-preset-w9kn3e" dir="auto"><span data-fx-word="" className="[opacity:1] will-change-transform" style={{ display: "inline-block", filter: "blur(0px)", transform: "none" } as CSSProperties} data-site-import-responsive="629" /> <span data-fx-word="" className="[opacity:1] will-change-transform" style={{ display: "inline-block", filter: "blur(0px)", transform: "none" } as CSSProperties} data-site-import-responsive="630">GLUTEN FREE RICE</span></p>
         </div>
       </div>
       <div className="ssr-variant">
@@ -1706,20 +1668,19 @@ function ImportedSectionIntroduceSection() {
   );
 }
 
-const FIRST_PRODUCT_SLIDE = { slug: "calm-focus", className: "framer-98kjiw", src: sonaMasooriPackaging, srcSet: undefined as string | undefined, shadow: false };
+const FIRST_PRODUCT_SLIDE = { slug: "calm-focus", className: "framer-98kjiw", src: sonaMasooriPackaging, label: "Sona Masoori rice", shadow: false };
 const PRODUCT_SLIDES = [
   FIRST_PRODUCT_SLIDE,
-  { slug: "gut-balance", className: "framer-1j9k9hh", src: ponniPackaging, srcSet: undefined, shadow: true },
-  { slug: "glow", className: "framer-1qs3wq8", src: idliRicePackaging, srcSet: undefined, shadow: true },
+  { slug: "gut-balance", className: "framer-1j9k9hh", src: ponniPackaging, label: "Ponni rice", shadow: true },
+  { slug: "glow", className: "framer-1qs3wq8", src: idliRicePackaging, label: "Idli rice", shadow: true },
   {
     slug: "glow",
     className: "framer-vo0dng",
     src: unzippingIdliRiceBag,
-    srcSet: undefined,
+    label: "Opened Idli rice bag",
     shadow: true,
   },
 ];
-const PRODUCT_SLIDE_FILLS = ["framer-199ya20", "framer-441kts", "framer-eb6507", "framer-1v91fxi"];
 const PRODUCT_DETAILS = [
   "Our rice comes from Telangana and is carefully selected for authentic taste and dependable everyday quality. Each variety is described clearly so you can choose the grain that suits your cooking.",
   "Choose your preferred variety and bag size, then rinse and cook according to the instructions on the package. Sona Masoori suits everyday meals, Basmati works well for biryani and pulao, and Idli Rice is made for soft idlis and dosas.",
@@ -1747,20 +1708,39 @@ function ImportedSectionBuySection() {
   const [planChosen, setPlanChosen] = useState(false);
   const sectionRef = useRef<HTMLElement>(null);
   const galleryRef = useRef<HTMLDivElement>(null);
+  const purchasePanelRef = useRef<HTMLDivElement>(null);
+  const swipeStart = useRef<{ pointerId: number; x: number; y: number } | null>(null);
 
   function choosePlan(nextPlan: PlanType) {
     setPlan(nextPlan);
     setPlanChosen(true);
   }
 
+  function startSwipe(event: ReactPointerEvent<HTMLDivElement>) {
+    if (!event.isPrimary || event.button !== 0) return;
+    swipeStart.current = { pointerId: event.pointerId, x: event.clientX, y: event.clientY };
+    event.currentTarget.setPointerCapture(event.pointerId);
+  }
+
+  function finishSwipe(event: ReactPointerEvent<HTMLDivElement>) {
+    const start = swipeStart.current;
+    if (!start || start.pointerId !== event.pointerId) return;
+    swipeStart.current = null;
+    const distance = event.clientX - start.x;
+    if (Math.abs(distance) < 36 || Math.abs(distance) <= Math.abs(event.clientY - start.y)) return;
+    const step = distance < 0 ? 1 : -1;
+    setSlide((current) => (current + step + PRODUCT_SLIDES.length) % PRODUCT_SLIDES.length);
+  }
+
   useEffect(() => {
     const section = sectionRef.current;
     const gallery = galleryRef.current;
-    if (!section || !gallery || planChosen) return;
+    const purchasePanel = purchasePanelRef.current;
+    if (!section || !gallery || !purchasePanel || planChosen) return;
 
     const reducedMotion = window.matchMedia("(prefers-reduced-motion: reduce)");
     let visible = false;
-    let hovered = window.matchMedia("(hover: hover)").matches && section.matches(":hover");
+    let hovered = window.matchMedia("(hover: hover)").matches && purchasePanel.matches(":hover");
     let focused = section.contains(document.activeElement);
     let pressing = false;
     let timer: number | undefined;
@@ -1772,7 +1752,7 @@ function ImportedSectionBuySection() {
     };
 
     const observer = new IntersectionObserver(([entry]) => {
-      visible = entry.isIntersecting;
+      visible = entry.intersectionRatio >= 0.25;
       schedule();
     }, { threshold: 0.25 });
     observer.observe(gallery);
@@ -1804,8 +1784,8 @@ function ImportedSectionBuySection() {
       schedule();
     };
 
-    section.addEventListener("pointerenter", pointerEnter);
-    section.addEventListener("pointerleave", pointerLeave);
+    purchasePanel.addEventListener("pointerenter", pointerEnter);
+    purchasePanel.addEventListener("pointerleave", pointerLeave);
     section.addEventListener("focusin", focusIn);
     section.addEventListener("focusout", focusOut);
     section.addEventListener("pointerdown", pointerDown);
@@ -1817,8 +1797,8 @@ function ImportedSectionBuySection() {
     return () => {
       window.clearTimeout(timer);
       observer.disconnect();
-      section.removeEventListener("pointerenter", pointerEnter);
-      section.removeEventListener("pointerleave", pointerLeave);
+      purchasePanel.removeEventListener("pointerenter", pointerEnter);
+      purchasePanel.removeEventListener("pointerleave", pointerLeave);
       section.removeEventListener("focusin", focusIn);
       section.removeEventListener("focusout", focusOut);
       section.removeEventListener("pointerdown", pointerDown);
@@ -1843,27 +1823,25 @@ function ImportedSectionBuySection() {
         <div className="ssr-variant">
           <div ref={galleryRef} className="framer-wtclw1-container [z-index:1] [@media(max-width:679.98px)]:[order:0] [@media(min-width:680px)_and_(max-width:1199.98px)]:[order:0] will-change-transform [opacity:1]" style={{ transform: "none" }}>
             <div className="framer-L6REA framer-Jf64E framer-1vhsrli items-center flex-col flex-nowrap place-content-center [overflow:var(--overflow-clip-fallback,clip)] [opacity:1]" style={{ width: "100%" }}>
-              <div className="framer-14bx2df items-center aspect-square flex-none flex-row flex-nowrap place-content-center [overflow:var(--overflow-clip-fallback,clip)] [will-change:var(--framer-will-change-override,transform)] [opacity:1]" style={{ backgroundColor: "var(--token-7dec4550-2ba6-4025-bfd1-f0cbf4c0a7c9, rgb(247, 247, 247))", borderRadius: "25px" }}>
-                <div key={slide} className={`${activeSlide.className} ${activeSlide.shadow ? "[box-shadow:rgba(0,_0,_0,_0.15)_0px_5px_5px_0px]" : ""} [opacity:1]`} style={{ borderRadius: "25px" }}>
+              <div onPointerDown={startSwipe} onPointerUp={finishSwipe} onLostPointerCapture={() => { swipeStart.current = null; }} className="framer-14bx2df oi-product-gallery-image items-center aspect-square flex-none flex-row flex-nowrap place-content-center [overflow:var(--overflow-clip-fallback,clip)] [will-change:var(--framer-will-change-override,transform)] [opacity:1]" style={{ backgroundColor: "var(--token-7dec4550-2ba6-4025-bfd1-f0cbf4c0a7c9, rgb(247, 247, 247))", borderRadius: "25px" }}>
+                <div key={slide} className={`oi-product-gallery-slide ${activeSlide.className} ${activeSlide.shadow ? "[box-shadow:rgba(0,_0,_0,_0.15)_0px_5px_5px_0px]" : ""} [opacity:1]`} style={{ borderRadius: "25px" }}>
                   <div className="[corner-shape:inherit]" style={{ position: "absolute", borderRadius: "inherit", inset: "0px" } as CSSProperties}>
-                    <img className="[corner-shape:inherit] [object-position:center_center] object-cover" style={{ display: "block", width: "100%", height: "100%", borderRadius: "inherit" } as CSSProperties} decoding="auto" width="900" height="900" sizes="max((min(100vw - 120px, 1200px) - 60px) / 2, 1px)" srcSet={activeSlide.srcSet} src={activeSlide.src} alt={product.name} />
+                    <img className="[corner-shape:inherit] [object-position:center_center] object-cover" style={{ display: "block", width: "100%", height: "100%", borderRadius: "inherit" } as CSSProperties} decoding="auto" width="900" height="900" sizes="max((min(100vw - 120px, 1200px) - 60px) / 2, 1px)" draggable={false} src={activeSlide.src} alt={activeSlide.label} />
                   </div>
                 </div>
               </div>
               <div className="framer-1n7incv items-center flex-none flex-row flex-nowrap place-content-center [overflow:visible] [opacity:1]">
-                <div className="framer-ryr2qn items-center flex-[1_0_0px] flex-row flex-nowrap place-content-center [overflow:var(--overflow-clip-fallback,clip)] [opacity:1]">
-                  <div className="framer-1flf8qw oi-product-gallery-step items-center flex-[1_0_0px] flex-row flex-nowrap place-content-center [overflow:var(--overflow-clip-fallback,clip)] [will-change:var(--framer-will-change-override,transform)] [opacity:1]" style={{ backgroundColor: "var(--token-7dec4550-2ba6-4025-bfd1-f0cbf4c0a7c9, rgb(247, 247, 247))", borderRadius: "11px" }} tabIndex={0} role="button" aria-label="Show Sona Masoori rice" aria-pressed={slide === 0} onClick={() => setSlide(0)} onKeyDown={activateOnKey(() => setSlide(0))}>
-                    {slide === 0 && <div className={`${PRODUCT_SLIDE_FILLS[0]} [transform:none] [opacity:1]`} style={{ backgroundColor: "var(--token-f08ec090-da0b-4cc1-81bf-083f98422979, rgba(0, 0, 0, 0.25))" }} />}
-                  </div>
-                  <div className="framer-vmnse3 oi-product-gallery-step items-center flex-[1_0_0px] flex-row flex-nowrap place-content-center [overflow:var(--overflow-clip-fallback,clip)] [will-change:var(--framer-will-change-override,transform)] [opacity:1]" style={{ backgroundColor: "var(--token-7dec4550-2ba6-4025-bfd1-f0cbf4c0a7c9, rgb(247, 247, 247))", borderRadius: "99px" }} tabIndex={0} role="button" aria-label="Show Ponni rice" aria-pressed={slide === 1} onClick={() => setSlide(1)} onKeyDown={activateOnKey(() => setSlide(1))}>
-                    {slide === 1 && <div className={`${PRODUCT_SLIDE_FILLS[1]} [transform:none] [opacity:1]`} style={{ backgroundColor: "var(--token-f08ec090-da0b-4cc1-81bf-083f98422979, rgba(0, 0, 0, 0.25))" }} />}
-                  </div>
-                  <div className="framer-16r64xr oi-product-gallery-step items-center flex-[1_0_0px] flex-row flex-nowrap place-content-center [overflow:var(--overflow-clip-fallback,clip)] [will-change:var(--framer-will-change-override,transform)] [opacity:1]" style={{ backgroundColor: "var(--token-7dec4550-2ba6-4025-bfd1-f0cbf4c0a7c9, rgb(247, 247, 247))", borderRadius: "11px" }} tabIndex={0} role="button" aria-label="Show Idli rice" aria-pressed={slide === 2} onClick={() => setSlide(2)} onKeyDown={activateOnKey(() => setSlide(2))}>
-                    {slide === 2 && <div className={`${PRODUCT_SLIDE_FILLS[2]} [transform:none] [opacity:1]`} style={{ backgroundColor: "var(--token-f08ec090-da0b-4cc1-81bf-083f98422979, rgba(0, 0, 0, 0.25))" }} />}
-                  </div>
-                  <div className="framer-plonj5 oi-product-gallery-step items-center flex-[1_0_0px] flex-row flex-nowrap place-content-center [overflow:var(--overflow-clip-fallback,clip)] [will-change:var(--framer-will-change-override,transform)] [opacity:1]" style={{ backgroundColor: "var(--token-7dec4550-2ba6-4025-bfd1-f0cbf4c0a7c9, rgb(247, 247, 247))", borderRadius: "11px" }} tabIndex={0} role="button" aria-label="Show opened Idli rice bag" aria-pressed={slide === 3} onClick={() => setSlide(3)} onKeyDown={activateOnKey(() => setSlide(3))}>
-                    {slide === 3 && <div className={`${PRODUCT_SLIDE_FILLS[3]} [transform:none] [opacity:1]`} style={{ backgroundColor: "var(--token-f08ec090-da0b-4cc1-81bf-083f98422979, rgba(0, 0, 0, 0.25))" }} />}
-                  </div>
+                <div className="framer-ryr2qn items-center flex-[1_0_0px] flex-row flex-nowrap place-content-center" role="group" aria-label="Choose a rice bag image">
+                  {PRODUCT_SLIDES.map(({ label }, index) => (
+                    <button
+                      key={label}
+                      type="button"
+                      className="oi-product-gallery-step"
+                      aria-label={`Show ${label}`}
+                      aria-pressed={slide === index}
+                      onClick={() => setSlide(index)}
+                    />
+                  ))}
                 </div>
                 <div className="framer-1n8oqsr [opacity:1]" style={{ "--extracted-r6o4lv": "var(--token-2d481a32-3657-4b5d-beb2-8e8433a83f75, rgba(0, 0, 0, 0.3))", "--framer-link-text-color": "rgb(0, 153, 255)", "--framer-link-text-decoration": "underline", transform: "none" } as CSSProperties} data-framer-component-type="RichTextContainer">
                   <p className="framer-text framer-styles-preset-wqeyn7" style={{ "--framer-text-color": "var(--extracted-r6o4lv, var(--token-2d481a32-3657-4b5d-beb2-8e8433a83f75, rgba(0, 0, 0, 0.3)))" } as CSSProperties} dir="auto">/ 0{slide + 1}</p>
@@ -1872,7 +1850,7 @@ function ImportedSectionBuySection() {
             </div>
           </div>
         </div>
-        <div className="framer-cttykf items-start content-start justify-center [overflow:visible] [@media(max-width:679.98px)]:[order:1] [@media(min-width:680px)_and_(max-width:1199.98px)]:[order:1] will-change-transform [opacity:1]" style={{ transform: "none" }}>
+        <div ref={purchasePanelRef} className="framer-cttykf items-start content-start justify-center [overflow:visible] [@media(max-width:679.98px)]:[order:1] [@media(min-width:680px)_and_(max-width:1199.98px)]:[order:1] will-change-transform [opacity:1]" style={{ transform: "none" }}>
           <div className="framer-adqs8w items-center flex-none flex-col flex-nowrap place-content-center [overflow:visible]">
             <div className="framer-degm7w items-center flex-none flex-row flex-nowrap place-content-center [overflow:var(--overflow-clip-fallback,clip)]">
               <div className="framer-xd39xg items-center flex-none flex-row flex-nowrap place-content-center [overflow:var(--overflow-clip-fallback,clip)]">

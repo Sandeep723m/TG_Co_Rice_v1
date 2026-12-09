@@ -132,8 +132,7 @@ export const HOME_FX: FxConfig = {
     inView("gnab8d", Z, Q),
     inView("5siw2a", Z, Q),
     // Features
-    inView("1yd27yv", Z, X, { media: DESKTOP_TABLET, base: { template: "translate(-50%, -50%)" } }),
-    inView("1yd27yv", Z, X, { media: PHONE, base: { template: "translateY(-50%)" } }),
+    { selector: ".oi-gi-card", appear: { from: Z, transition: X, trigger: "inView", threshold: 0 } },
     inView("sh66ud-container", Z, X),
     inView("xxou2q", Z, Q),
     inView("1bqz7b9", Z, YS),
