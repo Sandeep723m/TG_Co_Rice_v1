@@ -93,6 +93,11 @@ export function Index({ version = 1 }: { version?: 1 | 2 }) {
   );
 }
 
+function scrollLogoHome(event: React.MouseEvent<HTMLAnchorElement>) {
+  if (event.metaKey || event.ctrlKey || event.shiftKey || event.altKey) return;
+  if (window.location.pathname === "/version-2") window.scrollTo({ top: 0, behavior: "instant" });
+}
+
 function ImportedDivOfferNav({ version }: { version: 1 | 2 }) {
   return (
     <div className="framer-frk7oi items-center flex-none flex-col flex-nowrap place-content-center [left:0px] [order:-1000] [overflow:visible] [right:0px] [top:0px] [z-index:10] [opacity:1]" style={{ transform: "none", willChange: "transform" }} data-site-import-desktop-header="">
@@ -242,11 +247,11 @@ function ImportedDivOfferNav({ version }: { version: 1 | 2 }) {
           <nav data-fx-nav="desktop" className="framer-mV9bZ framer-Jf64E framer-opbmt framer-115fwyv framer-v-1sgftv0" style={{ "--border-bottom-width": "1px", "--border-color": "var(--oi-nav-border)", "--border-left-width": "0px", "--border-right-width": "0px", "--border-style": "solid", "--border-top-width": "0px", backdropFilter: "blur(5px)", background: "linear-gradient(180deg, var(--oi-nav-c1) 0%, var(--oi-nav-c2) 100%)", width: "100%", boxShadow: "0px 2px 3px 0px var(--oi-nav-shadow)", opacity: "1", willChange: "auto" } as CSSProperties} data-border="true">
             <div className="framer-1uparzb" style={{ opacity: "1" }}>
               <div className="framer-5m92od" style={{ opacity: "1" }}>
-                <div className="framer-10nqhn5" style={{ opacity: "1" }}>
+                <Link to="/version-2" aria-label="TG.CO Finest Rice home" onClick={scrollLogoHome} className="framer-10nqhn5" style={{ opacity: "1" }}>
                   <div style={{ position: "absolute", borderRadius: "inherit", cornerShape: "inherit", inset: "0px" } as CSSProperties}>
                     <img style={{ display: "block", width: "100%", height: "100%", borderRadius: "inherit", cornerShape: "inherit", objectPosition: "center center", objectFit: "contain" } as CSSProperties} decoding="auto" width="1536" height="1024" src={riceFarmerLogo} alt="" />
                   </div>
-                </div>
+                </Link>
                 <div className="framer-hr1tzd" style={{ opacity: "1" }}>
                   <div className="framer-1von1hs" style={{ transform: "none", opacity: "1" }} data-framer-component-type="RichTextContainer">
                     <p className="framer-text framer-styles-preset-wqeyn7" style={{ "--framer-text-alignment": "left" } as CSSProperties} dir="auto">
@@ -402,7 +407,7 @@ function ImportedDivOfferNav2({ version }: { version: 1 | 2 }) {
               menuButton.current?.focus();
             }} className="framer-mV9bZ framer-Jf64E framer-opbmt framer-115fwyv framer-v-1lacu8" style={{ "--border-bottom-width": "1px", "--border-color": "var(--oi-nav-border)", "--border-left-width": "0px", "--border-right-width": "0px", "--border-style": "solid", "--border-top-width": "0px", backdropFilter: "blur(5px)", background: "linear-gradient(180deg, var(--oi-nav-c1) 0%, var(--oi-nav-c2) 100%)", width: "100%", boxShadow: "0px 2px 3px 0px var(--oi-nav-shadow)", opacity: "1", willChange: "auto" } as CSSProperties} data-border="true">
             <div className="framer-1uparzb" style={{ opacity: "1" }}>
-              <div className="framer-5m92od" style={{ opacity: "1" }}>
+              <Link to="/version-2" aria-label="TG.CO Finest Rice home" className="framer-5m92od" onClick={(event) => { closeMenu(); scrollLogoHome(event); }} style={{ textDecoration: "none" }}>
                 <div className="framer-10nqhn5" style={{ opacity: "1" }}>
                   <div style={{ position: "absolute", borderRadius: "inherit", cornerShape: "inherit", inset: "0px" } as CSSProperties}>
                     <img style={{ display: "block", width: "100%", height: "100%", borderRadius: "inherit", cornerShape: "inherit", objectPosition: "center center", objectFit: "contain" } as CSSProperties} decoding="auto" width="1536" height="1024" src={riceFarmerLogo} alt="" />
@@ -413,7 +418,7 @@ function ImportedDivOfferNav2({ version }: { version: 1 | 2 }) {
                   <span>FINEST</span>
                   <span>RICE</span>
                 </span>
-              </div>
+              </Link>
               <div className="framer-ujfetw-container" style={{ opacity: "1" }}>
                 <a className="framer-6dH45 framer-FaBO9 framer-Jf64E framer-7z2klu framer-v-1a2u647 framer-wcun84" style={{ backdropFilter: "none", backgroundColor: "var(--token-a5917666-de48-475a-8244-858af9f157b1, rgb(0, 0, 0))", borderRadius: "99px", opacity: "1" } as CSSProperties} href="#products" onClick={closeMenu}>
                   <div className="framer-x7c3yg" style={{ "--framer-link-text-color": "rgb(0, 153, 255)", "--framer-link-text-decoration": "underline", "--extracted-r6o4lv": "var(--token-4d91f15a-be6f-4c68-8d25-3bf02a07afb6, rgb(255, 255, 255))", transform: "none", opacity: "1" } as CSSProperties} data-framer-component-type="RichTextContainer">
@@ -1062,11 +1067,11 @@ function ImportedSectionFeaturedSection() {
             </ul>
           </div>
           <div className="ssr-variant">
-            <div className="framer-hs2c7x flex-none [overflow:visible] [z-index:1] will-change-transform [opacity:1]" style={{ transform: "none", backgroundColor: "#075BFF" }}>
+            <Link to="/version-2" aria-label="TG.CO Finest Rice home" onClick={scrollLogoHome} className="framer-hs2c7x flex-none [overflow:visible] [z-index:1] will-change-transform [opacity:1]" style={{ transform: "none", backgroundColor: "#075BFF" }}>
               <div className="[corner-shape:inherit]" style={{ position: "absolute", borderRadius: "inherit", inset: "0px" } as CSSProperties}>
                 <img className="[corner-shape:inherit] [object-position:center_center] object-contain" style={{ display: "block", width: "100%", height: "100%", borderRadius: "inherit", filter: "brightness(0) invert(1)" } as CSSProperties} decoding="auto" width="1396" height="1127" src={riceFarmerStencil} alt="TG.CO rice farmer logo" />
               </div>
-            </div>
+            </Link>
           </div>
         </div>
         <div className="framer-5m9ix2 items-center flex-none flex-col flex-nowrap place-content-center [overflow:visible]">
@@ -2400,11 +2405,11 @@ function ImportedFooterFooterSection() {
           <div className="framer-fwqlt2 items-start content-start justify-center [overflow:var(--overflow-clip-fallback,clip)]">
             <div className="framer-q453km items-start flex-none flex-col flex-nowrap [overflow:var(--overflow-clip-fallback,clip)] [place-content:flex-start]">
               <div className="ssr-variant">
-                <div className="framer-8611ol aspect-[3.47806/1] flex-none [overflow:visible]">
+                <Link to="/version-2" aria-label="TG.CO Finest Rice home" onClick={scrollLogoHome} className="framer-8611ol aspect-[3.47806/1] flex-none [overflow:visible]" style={{ display: "block" }}>
                   <div className="[border-radius:inherit] [corner-shape:inherit] [inset:0px]" style={{ position: "absolute" }}>
                     <img className="[border-radius:inherit] [corner-shape:inherit] [object-position:center_center] object-contain" style={{ display: "block", width: "100%", height: "100%" }} decoding="auto" width="1536" height="1024" src={riceFarmerLogo} alt="Logo" />
                   </div>
-                </div>
+                </Link>
               </div>
               <div className="framer-1uze6q7 wrap-break-word [opacity:0.8] [word-break:break-word]" style={{ transform: "none" }} data-framer-component-type="RichTextContainer">
                 <p className="framer-text framer-styles-preset-51skty" style={{ "--framer-text-alignment": "left", "--framer-text-color": "var(--token-20520155-1f7c-48bb-bab4-b385c8b0875a, rgb(0, 0, 0))" } as CSSProperties} dir="auto">From Telangana’s fields to tables everywhere.</p>

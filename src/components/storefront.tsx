@@ -11,11 +11,11 @@ import type { OrderView } from "../lib/order-types";
 
 export function StoreNav({ hideShop = false }: { hideShop?: boolean }) {
   const { count } = useCart();
-  return <header className="store-nav"><Link to="/" className="store-wordmark" aria-label="TG.CO Finest Rice home"><img src={riceFarmerLogo} alt="TG.CO Finest Rice" /></Link><nav>{!hideShop && <Link to="/" hash="products">Shop</Link>}<Link to="/track-order" className="store-track-link">Track order</Link><Link to="/checkout" className="store-bag"><ShoppingBag size={17} /> Bag <span>{count}</span></Link></nav></header>;
+  return <header className="store-nav"><Link to="/version-2" className="store-wordmark" aria-label="TG.CO Finest Rice home"><img src={riceFarmerLogo} alt="TG.CO Finest Rice" /></Link><nav>{!hideShop && <Link to="/" hash="products">Shop</Link>}<Link to="/track-order" className="store-track-link">Track order</Link><Link to="/checkout" className="store-bag"><ShoppingBag size={17} /> Bag <span>{count}</span></Link></nav></header>;
 }
 
 export function StoreFrame({ children, hideShop = false, homepageFooter = false, pageClassName = "" }: { children: ReactNode; hideShop?: boolean; homepageFooter?: boolean; pageClassName?: string }) {
-  return <div className={`store-page${homepageFooter ? " tracking-page" : ""}${pageClassName ? ` ${pageClassName}` : ""}`}><StoreNav hideShop={hideShop} />{children}{homepageFooter ? <RiceHomeFooter /> : <footer className="store-footer"><Link to="/" className="store-footer-logo" aria-label="TG.CO Finest Rice home"><img src={riceFarmerLogo} alt="TG.CO Finest Rice" /></Link><span>From Telangana, with care.</span></footer>}</div>;
+  return <div className={`store-page${homepageFooter ? " tracking-page" : ""}${pageClassName ? ` ${pageClassName}` : ""}`}><StoreNav hideShop={hideShop} />{children}{homepageFooter ? <RiceHomeFooter /> : <footer className="store-footer"><Link to="/version-2" className="store-footer-logo" aria-label="TG.CO Finest Rice home"><img src={riceFarmerLogo} alt="TG.CO Finest Rice" /></Link><span>From Telangana, with care.</span></footer>}</div>;
 }
 
 export const RICE_FOOTER_LINKS = {
@@ -46,7 +46,7 @@ export const RICE_FOOTER_LINKS = {
 function RiceHomeFooter() {
   return <footer className="rice-home-footer">
     <div className="rice-footer-top">
-      <div className="rice-footer-brand"><Link to="/" aria-label="TG.CO Finest Rice home"><img src={riceFarmerLogo} alt="TG.CO Finest Rice" /></Link><p>From Telangana’s fields to tables everywhere.</p></div>
+      <div className="rice-footer-brand"><Link to="/version-2" aria-label="TG.CO Finest Rice home"><img src={riceFarmerLogo} alt="TG.CO Finest Rice" /></Link><p>From Telangana’s fields to tables everywhere.</p></div>
       <Link className="rice-footer-product" to="/" hash="products"><span className="rice-footer-product-mark"><img src={regularBag} alt="" /></span><span><strong>TG.CO Finest Rice</strong><small>Explore our rice</small></span><b aria-hidden="true">›</b></Link>
       <div className="rice-footer-trust"><span>Trusted By</span><div><img src="/site-assets/3e86127cbfae5eee.avif" alt="Trusted brand" /><img src="/site-assets/2be8954f60e86e37.avif" alt="Quality mark" /><img src="/site-assets/c3fc84c02217b695.avif" alt="Certification mark" /></div></div>
     </div>
