@@ -1,5 +1,5 @@
 import { useSyncExternalStore } from "react";
-import type { PlanType } from "./catalog";
+import { findCatalogProduct, type PlanType } from "./catalog";
 import { MAX_QTY, type CartLine } from "./pricing";
 
 const KEY = "onething-cart-v1";
@@ -11,7 +11,7 @@ function read(): CartLine[] {
   if (lines) return lines;
   try {
     const parsed = JSON.parse(window.localStorage.getItem(KEY) ?? "[]");
-    lines = Array.isArray(parsed) ? parsed.filter((l) => l && typeof l.slug === "string") : [];
+    lines = Array.isArray(parsed) ? parsed.filter((l) => l && findCatalogProduct(l.slug)) : [];
   } catch {
     lines = [];
   }

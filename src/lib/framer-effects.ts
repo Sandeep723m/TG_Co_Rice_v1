@@ -560,7 +560,7 @@ function createTicker(container: HTMLElement, def: FxTicker, kick: () => void): 
     const first = items[0];
     const last = items[items.length - 1];
     if (!first || !last) return 0;
-    const gapAfterSet = items.length > 1
+    const gapAfterSet = items[1]
       ? Math.max(0, items[1].offsetLeft - first.offsetLeft - first.offsetWidth)
       : 0;
     return last.offsetLeft + last.offsetWidth - first.offsetLeft + gapAfterSet;

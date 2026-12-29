@@ -11,5 +11,5 @@ export const Route = createFileRoute("/products/$slug")({
 
 function ProductPage() {
   const { slug } = Route.useParams();
-  return <ProductDetail slug={slug} />;
+  return <ProductDetail key={slug} slug={slug} />;
 }

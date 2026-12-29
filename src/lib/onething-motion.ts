@@ -68,11 +68,8 @@ export const SHARED_FX: FxEffect[] = [
   { selector: ".framer-frk7oi", appear: { from: { opacity: 0.001, y: -40 }, transition: spring(1.5, 0), trigger: "load" } },
 ];
 
-const DRAGGABLE_TICKER = { velocity: 50, draggable: true };
-
 const SHARED_TICKERS = [
   { selector: ".framer-4dylj7", velocity: 50, reverse: true },
-  { selector: ".framer-n19f5h", ...DRAGGABLE_TICKER },
 ];
 
 const NAV_SCROLL = {
@@ -103,7 +100,6 @@ export const HOME_FX: FxConfig = {
     { selector: ".framer-1jdyhh2", words: { ...WORDS, trigger: "load" } },
     { selector: ".framer-1k1cdsc", appear: { from: { scale: 1.2 }, transition: spring(5, 0), trigger: "load" } },
     // Benefits / reviews
-    inView("1p9x1rh", Z, X),
     inView("ontxra", { x: -50, scale: 1.1, rotate: -3 }, X),
     inView("1tksyyx", { x: 50, scale: 1.1, rotate: -3 }, X),
     inView("11rqlki", RS, X),
@@ -127,19 +123,6 @@ export const HOME_FX: FxConfig = {
     inView("h5fqza-container", Z, AS),
     inView("8xmbf5-container", Z, AS),
     inView("1lp7ogs-container", Z, AS),
-    inView("1dhwyb7", Z, Q),
-    inView("4k6tby", Z, Q),
-    inView("gnab8d", Z, Q),
-    inView("5siw2a", Z, Q),
-    // Features
-    { selector: ".oi-gi-card", appear: { from: Z, transition: X, trigger: "inView", threshold: 0 } },
-    inView("sh66ud-container", Z, X),
-    inView("xxou2q", Z, Q),
-    inView("1bqz7b9", Z, YS),
-    inView("1s7d1l1-container", Z, Q),
-    inView("632zwq-container", Z, YS),
-    inView("qlbbaw", Z, X, { media: DESKTOP_TABLET, base: { template: "translate(-50%, -50%)" } }),
-    inView("qlbbaw", Z, X, { media: PHONE, base: { template: "translateY(-50%)" } }),
     // Introduce
     { selector: ".framer-bhp2dn", appear: { from: { opacity: 0.001, y: 50 }, transition: spring(2, 0.2, 0.4), trigger: "load" } },
     ...introGummy("jiq8l1", -59, "all"),
@@ -165,7 +148,6 @@ export const HOME_FX: FxConfig = {
   ],
   tickers: [
     ...SHARED_TICKERS,
-    { selector: ".oi-benefits-track", ...DRAGGABLE_TICKER },
     { selector: ".framer-p63ssa", velocity: 50, draggable: true },
   ],
   scrollClasses: [
