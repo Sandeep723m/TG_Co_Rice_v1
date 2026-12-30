@@ -119,7 +119,7 @@ export const HOME_FX: FxConfig = {
     inView("17r1a85-container", Z, X),
     inView("6h0wqm-container", Z, X),
     { selector: ".framer-1vwkisw", media: DESKTOP_TABLET, scrollTransform: { from: { scale: 0.22, x: -100, y: -340 }, to: {}, spring: { type: "spring", stiffness: 500, damping: 60, mass: 1 } } },
-    { selector: ".framer-1vwkisw", media: PHONE, scrollTransform: { from: { scale: 0.22, y: -460 }, to: {}, spring: { type: "spring", stiffness: 500, damping: 60, mass: 1 } } },
+    { selector: ".framer-1vwkisw", media: PHONE, scrollTransform: { from: { scale: 0.22, y: -260 }, to: {}, spring: { type: "spring", stiffness: 500, damping: 60, mass: 1 } } },
     inView("h5fqza-container", Z, AS),
     inView("8xmbf5-container", Z, AS),
     inView("1lp7ogs-container", Z, AS),

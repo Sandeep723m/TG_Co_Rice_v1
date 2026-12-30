@@ -1641,7 +1641,7 @@ function ImportedSectionIntroduceSection() {
           </div>
         </div>
         <div className="framer-6izyhc wrap-break-word [word-break:break-word] [z-index:2]" style={{ transform: "none" }} data-framer-component-type="RichTextContainer">
-          <p className="framer-text framer-styles-preset-w9kn3e" dir="auto"><span data-fx-word="" className="[opacity:1] will-change-transform" style={{ display: "inline-block", filter: "blur(0px)", transform: "none" } as CSSProperties} data-site-import-responsive="629" /> <span data-fx-word="" className="[opacity:1] will-change-transform" style={{ display: "inline-block", filter: "blur(0px)", transform: "none" } as CSSProperties} data-site-import-responsive="630">GLUTEN FREE RICE</span></p>
+          <p className="framer-text framer-styles-preset-w9kn3e" dir="auto"><span data-fx-word="" className="[opacity:1] will-change-transform" style={{ display: "inline-block", filter: "blur(0px)", transform: "none" } as CSSProperties} data-site-import-responsive="629" /> <span data-fx-word="" className="[opacity:1] will-change-transform" style={{ display: "inline-block", filter: "blur(0px)", transform: "none" } as CSSProperties} data-site-import-responsive="630">LOW GI RICE</span></p>
         </div>
       </div>
       <div className="ssr-variant">
@@ -2285,10 +2285,10 @@ function ImportedSectionFAQSection() {
 }
 
 const sampleReviews = [
-  { name: "Anitha R.", location: "Hyderabad, Telangana", image: anithaPhoto, alt: "Woman holding TG.CO Regular Rice in her kitchen", text: "The rice stays soft until lunch, even when I pack it early." },
+  { name: "Anitha R.", location: "Hyderabad, Telangana", image: anithaPhoto, alt: "Woman holding TG.CO Regular Rice in her kitchen", text: "I’ve cut back on sugar in my payasam. This rice cooks down so nicely with milk and cardamom." },
   { name: "Suresh K.", location: "Vijayawada, Andhra Pradesh", image: sureshPhoto, alt: "Man holding Dosa Nookalu beside a wet grinder", text: "I soak the nookalu overnight. It grinds smoothly in my little mixer." },
   { name: "Farah S.", location: "Warangal, Telangana", image: farahPhoto, alt: "Woman showing a plate of homemade lemon rice", text: "A little less water gave me just the texture I wanted for lemon rice." },
-  { name: "Lakshmi M.", location: "Guntur, Andhra Pradesh", image: lakshmiPhoto, alt: "Woman enjoying a dosa with chutney beside a bag of Dosa Nookalu", text: "I get crisp edges on my dosas with this batter, even on my old tawa." },
+  { name: "Lakshmi M.", location: "Guntur, Andhra Pradesh", image: lakshmiPhoto, alt: "Woman enjoying a dosa with chutney beside a bag of Dosa Nookalu", text: "I prefer low-sugar breakfasts. My favourite is a crisp dosa made with this nookalu." },
   { name: "Ravi P.", location: "Karimnagar, Telangana", image: raviPhoto, alt: "Couple sharing rice and dal at home", text: "The 5 kg bag suits the two of us. We have it with rasam most days." },
 ];
 

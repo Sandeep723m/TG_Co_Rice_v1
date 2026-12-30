@@ -5511,7 +5511,7 @@ html body { background: rgb(255, 255, 255); }
 #main .oi-hero-field {
   --oi-hero-ink: #fffdf2;
   --oi-hero-image-position: center;
-  --oi-hero-contrast: linear-gradient(to right, #11240bc2, #11240ba6 32%, #11240b72 48%, transparent 72%);
+  --oi-hero-contrast: radial-gradient(ellipse at center, #102409bc 0%, #10240991 30%, #10240915 78%, transparent 100%);
   display: grid;
   grid-template-columns: minmax(0, 1fr);
   align-content: center;
@@ -5530,7 +5530,7 @@ html body { background: rgb(255, 255, 255); }
 #main .oi-hero-field .framer-6yab4 {
   display: grid;
   grid-template-columns: minmax(0, 1fr);
-  justify-items: start;
+  justify-items: center;
   width: min(100%, 1200px);
   height: auto;
   margin-inline: auto;
@@ -5538,7 +5538,7 @@ html body { background: rgb(255, 255, 255); }
 }
 
 #main .oi-hero-field .framer-v2n02v {
-  align-items: flex-start;
+  align-items: center;
   gap: 12px;
 }
 
@@ -5547,7 +5547,7 @@ html body { background: rgb(255, 255, 255); }
   --framer-font-weight: 600;
   --framer-line-height: 1.04em;
   color: var(--oi-hero-ink);
-  text-align: left;
+  text-align: center;
 }
 
 .oi-hero-origin-badge {
@@ -5562,10 +5562,11 @@ html body { background: rgb(255, 255, 255); }
 }
 
 .oi-hero-description {
+  text-wrap: balance;
   margin: 0;
   color: var(--oi-hero-ink);
   font: 500 clamp(15px, 2vw, 18px)/1.5 Switzer, "Switzer Placeholder", sans-serif;
-  text-align: left;
+  text-align: center;
 }
 
 .oi-hero-product-card {
@@ -5646,10 +5647,9 @@ html body { background: rgb(255, 255, 255); }
 
 @media (max-width: 679.98px) {
   #main .oi-hero-field {
-    align-content: start;
     min-height: max(520px, calc(100svh - var(--oi-ribbon-height)));
     --oi-hero-image-position: 76% center;
-    --oi-hero-contrast: linear-gradient(to bottom, #11240be0, #11240bb8 43%, transparent 80%);
+    --oi-hero-contrast: linear-gradient(to bottom, #11240b24, #11240ba8 32%, #11240ba8 65%, transparent 97%);
   }
 }
 
