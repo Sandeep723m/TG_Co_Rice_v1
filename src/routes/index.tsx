@@ -1278,7 +1278,7 @@ function RiceQualitiesSection() {
           <div className="ssr-variant">
             <div className={`framer-1vwkisw aspect-square flex-none [overflow:visible] [z-index:8] [@media(max-width:679.98px)]:[order:0] [@media(min-width:680px)_and_(max-width:1199.98px)]:[order:0] will-change-transform [opacity:1]`}>
               <div className="[corner-shape:inherit]" style={{ position: "absolute", borderRadius: "inherit", inset: "0px" } as CSSProperties}>
-                <img className="[corner-shape:inherit] [object-position:center_center] object-contain" style={{ display: "block", width: "100%", height: "100%", borderRadius: "0px" } as CSSProperties} decoding="auto" width="1278" height="1230" sizes="425px" src={shortGrainBowl} alt="Cream-coloured short-grain rice in a wooden bowl" />
+                <img className="[corner-shape:inherit] [object-position:center_center] object-contain" style={{ display: "block", width: "100%", height: "100%", borderRadius: "0px" } as CSSProperties} decoding="auto" width="1254" height="1254" sizes="425px" src={shortGrainBowl} alt="Slender, uncooked RNR rice grains in a wooden bowl" />
               </div>
             </div>
           </div>
