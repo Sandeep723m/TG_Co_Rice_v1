@@ -1,4 +1,4 @@
-import { FileText, ArrowLeft, ArrowRight, ChevronRight, Menu, X } from "lucide-react";
+import { Star, Wheat, FileText, ArrowLeft, ArrowRight, ChevronRight, Menu, X } from "lucide-react";
 import timelinePrepare from "../assets/Pasted 2026-12-09 at 9.08.49 AM.png";
 import timelinePlant from "../assets/timeline/plant.jpg";
 import greenRiceField from "../assets/Pasted 2026-12-09 at 9.09.00 AM.png";
@@ -20,11 +20,6 @@ import storyField from "../assets/Golden Rice Field Under a Hazy Sky.png";
 import storyHarvest from "../assets/harvesting time.png";
 import whiteWheatEmblem from "../assets/White Stylised Wheat Emblem.png";
 import heroRiceBag from "../assets/tgco-low-sugar-gi-hero.png";
-import anithaPhoto from "../assets/testimonials/anitha.jpg";
-import sureshPhoto from "../assets/testimonials/suresh.jpg";
-import farahPhoto from "../assets/testimonials/farah.jpg";
-import lakshmiPhoto from "../assets/testimonials/lakshmi.jpg";
-import raviPhoto from "../assets/testimonials/ravi.jpg";
 import testimonialPortraitOne from "../assets/testimonials/portrait-one.jpg";
 import testimonialPortraitTwo from "../assets/testimonials/portrait-two.jpg";
 import testimonialPortraitThree from "../assets/testimonials/portrait-three.jpg";
@@ -2285,11 +2280,11 @@ function ImportedSectionFAQSection() {
 }
 
 const sampleReviews = [
-  { name: "Anitha R.", location: "Hyderabad, Telangana", image: anithaPhoto, alt: "Woman holding TG.CO Regular Rice in her kitchen", text: "I’ve cut back on sugar in my payasam. This rice cooks down so nicely with milk and cardamom." },
-  { name: "Suresh K.", location: "Vijayawada, Andhra Pradesh", image: sureshPhoto, alt: "Man holding Dosa Nookalu beside a wet grinder", text: "I soak the nookalu overnight. It grinds smoothly in my little mixer." },
-  { name: "Farah S.", location: "Warangal, Telangana", image: farahPhoto, alt: "Woman showing a plate of homemade lemon rice", text: "A little less water gave me just the texture I wanted for lemon rice." },
-  { name: "Lakshmi M.", location: "Guntur, Andhra Pradesh", image: lakshmiPhoto, alt: "Woman enjoying a dosa with chutney beside a bag of Dosa Nookalu", text: "I prefer low-sugar breakfasts. My favourite is a crisp dosa made with this nookalu." },
-  { name: "Ravi P.", location: "Karimnagar, Telangana", image: raviPhoto, alt: "Couple sharing rice and dal at home", text: "The 5 kg bag suits the two of us. We have it with rasam most days." },
+  { name: "Anitha R.", location: "Hyderabad, Telangana", title: "Creamy payasam with less sugar", product: "Regular Rice", text: "I’ve cut back on sugar in my payasam. This rice cooks down so nicely with milk and cardamom." },
+  { name: "Suresh K.", location: "Vijayawada, Andhra Pradesh", title: "Easy to grind at home", product: "Dosa Nookalu", text: "I soak the nookalu overnight. It grinds smoothly in my little mixer." },
+  { name: "Farah S.", location: "Warangal, Telangana", title: "Just right for lemon rice", product: "Regular Rice", text: "A little less water gave me just the texture I wanted for lemon rice." },
+  { name: "Lakshmi M.", location: "Guntur, Andhra Pradesh", title: "Crisp breakfast dosas", product: "Dosa Nookalu", text: "I prefer low-sugar breakfasts. My favourite is a crisp dosa made with this nookalu." },
+  { name: "Ravi P.", location: "Karimnagar, Telangana", title: "Our everyday rice", product: "Regular Rice", text: "The 5 kg bag suits the two of us. We have it with rasam most days." },
 ];
 
 function ReviewCarousel() {
@@ -2379,14 +2374,18 @@ function ReviewCarousel() {
       <div ref={viewport} className="framer-n19f5h oi-review-track">
         <ul aria-label="Rice reviews">
           {Array.from({ length: sets }, (_, set) =>
-            sampleReviews.map(({ name, location, image, alt, text }) => (
+            sampleReviews.map(({ name, location, title, product, text }) => (
               <li key={set + name} aria-hidden={set > 0 || undefined}>
-                <img src={image} alt={alt} width={768} height={768} loading="eager" fetchPriority="low" draggable={false} />
-                <div className="oi-review-caption">
-                  <span className="oi-review-stars" role="img" aria-label="5 out of 5 stars">★★★★★</span>
-                  <blockquote>“{text}”</blockquote>
-                  <div className="oi-review-meta"><strong>{name}</strong><small>{location}</small></div>
+                <div className="oi-review-author">
+                  <span aria-hidden="true">{name.split(" ").map((part) => part[0]).join("")}</span>
+                  <div><strong>{name}</strong><small>{location}</small></div>
                 </div>
+                <div className="oi-review-stars" role="img" aria-label="5 out of 5 stars">
+                  {[1, 2, 3, 4, 5].map((star) => <Star key={star} size={17} fill="currentColor" aria-hidden="true" />)}
+                </div>
+                <h3>{title}</h3>
+                <blockquote>{text}</blockquote>
+                <div className="oi-review-product"><Wheat size={16} aria-hidden="true" />{product}</div>
               </li>
             ))
           )}
